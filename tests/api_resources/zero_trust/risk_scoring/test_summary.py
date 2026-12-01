@@ -20,14 +20,25 @@ class TestSummary:
     @parametrize
     def test_method_get(self, client: Cloudflare) -> None:
         summary = client.zero_trust.risk_scoring.summary.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+        )
+        assert_matches_type(Optional[SummaryGetResponse], summary, path=["response"])
+
+    @parametrize
+    def test_method_get_with_all_params(self, client: Cloudflare) -> None:
+        summary = client.zero_trust.risk_scoring.summary.get(
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+            direction="asc",
+            order_by="last_event",
+            page=1,
+            per_page=1,
         )
         assert_matches_type(Optional[SummaryGetResponse], summary, path=["response"])
 
     @parametrize
     def test_raw_response_get(self, client: Cloudflare) -> None:
         response = client.zero_trust.risk_scoring.summary.with_raw_response.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
 
         assert response.is_closed is True
@@ -38,7 +49,7 @@ class TestSummary:
     @parametrize
     def test_streaming_response_get(self, client: Cloudflare) -> None:
         with client.zero_trust.risk_scoring.summary.with_streaming_response.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -64,14 +75,25 @@ class TestAsyncSummary:
     @parametrize
     async def test_method_get(self, async_client: AsyncCloudflare) -> None:
         summary = await async_client.zero_trust.risk_scoring.summary.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+        )
+        assert_matches_type(Optional[SummaryGetResponse], summary, path=["response"])
+
+    @parametrize
+    async def test_method_get_with_all_params(self, async_client: AsyncCloudflare) -> None:
+        summary = await async_client.zero_trust.risk_scoring.summary.get(
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+            direction="asc",
+            order_by="last_event",
+            page=1,
+            per_page=1,
         )
         assert_matches_type(Optional[SummaryGetResponse], summary, path=["response"])
 
     @parametrize
     async def test_raw_response_get(self, async_client: AsyncCloudflare) -> None:
         response = await async_client.zero_trust.risk_scoring.summary.with_raw_response.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
 
         assert response.is_closed is True
@@ -82,7 +104,7 @@ class TestAsyncSummary:
     @parametrize
     async def test_streaming_response_get(self, async_client: AsyncCloudflare) -> None:
         async with async_client.zero_trust.risk_scoring.summary.with_streaming_response.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"

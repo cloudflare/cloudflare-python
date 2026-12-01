@@ -119,6 +119,11 @@ class TestScripts:
                 },
                 "observability": {
                     "enabled": True,
+                    "agents": {
+                        "enabled": True,
+                        "head_sampling_rate": 0.1,
+                        "persist": True,
+                    },
                     "head_sampling_rate": 0.1,
                     "issues": {"enabled": True},
                     "logs": {
@@ -454,6 +459,11 @@ class TestAsyncScripts:
                 },
                 "observability": {
                     "enabled": True,
+                    "agents": {
+                        "enabled": True,
+                        "head_sampling_rate": 0.1,
+                        "persist": True,
+                    },
                     "head_sampling_rate": 0.1,
                     "issues": {"enabled": True},
                     "logs": {

@@ -26,6 +26,7 @@ class TestTop:
     @parametrize
     def test_method_ases_with_all_params(self, client: Cloudflare) -> None:
         top = client.radar.dns.top.ases(
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             cache_hit=[True],
             continent=["string"],
@@ -78,6 +79,7 @@ class TestTop:
     @parametrize
     def test_method_locations_with_all_params(self, client: Cloudflare) -> None:
         top = client.radar.dns.top.locations(
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             cache_hit=[True],
             continent=["string"],
@@ -137,6 +139,7 @@ class TestAsyncTop:
     @parametrize
     async def test_method_ases_with_all_params(self, async_client: AsyncCloudflare) -> None:
         top = await async_client.radar.dns.top.ases(
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             cache_hit=[True],
             continent=["string"],
@@ -189,6 +192,7 @@ class TestAsyncTop:
     @parametrize
     async def test_method_locations_with_all_params(self, async_client: AsyncCloudflare) -> None:
         top = await async_client.radar.dns.top.locations(
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             cache_hit=[True],
             continent=["string"],

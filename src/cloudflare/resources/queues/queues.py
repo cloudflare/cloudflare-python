@@ -42,7 +42,7 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ..._wrappers import ResultWrapper
-from ...pagination import SyncSinglePage, AsyncSinglePage
+from ...pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
 from .subscriptions import (
     SubscriptionsResource,
     AsyncSubscriptionsResource,
@@ -52,7 +52,7 @@ from .subscriptions import (
     AsyncSubscriptionsResourceWithStreamingResponse,
 )
 from ..._base_client import AsyncPaginator, make_request_options
-from ...types.queues import queue_edit_params, queue_create_params, queue_update_params
+from ...types.queues import queue_edit_params, queue_list_params, queue_create_params, queue_update_params
 from ...types.queues.queue import Queue
 from ...types.queues.queue_delete_response import QueueDeleteResponse
 from ...types.queues.queue_get_metrics_response import QueueGetMetricsResponse
@@ -205,18 +205,25 @@ class QueuesResource(SyncAPIResource):
         self,
         *,
         account_id: str,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncSinglePage[Queue]:
+    ) -> SyncV4PagePaginationArray[Queue]:
         """
         Returns the queues owned by an account.
 
         Args:
           account_id: A Resource identifier.
+
+          page: Page number of queues, starting at 1.
+
+          per_page: Number of queues per page. Takes precedence over the legacy perPage query
+              parameter.
 
           extra_headers: Send extra headers
 
@@ -230,9 +237,19 @@ class QueuesResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         return self._get_api_list(
             path_template("/accounts/{account_id}/queues", account_id=account_id),
-            page=SyncSinglePage[Queue],
+            page=SyncV4PagePaginationArray[Queue],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    queue_list_params.QueueListParams,
+                ),
             ),
             model=Queue,
         )
@@ -568,18 +585,25 @@ class AsyncQueuesResource(AsyncAPIResource):
         self,
         *,
         account_id: str,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[Queue, AsyncSinglePage[Queue]]:
+    ) -> AsyncPaginator[Queue, AsyncV4PagePaginationArray[Queue]]:
         """
         Returns the queues owned by an account.
 
         Args:
           account_id: A Resource identifier.
+
+          page: Page number of queues, starting at 1.
+
+          per_page: Number of queues per page. Takes precedence over the legacy perPage query
+              parameter.
 
           extra_headers: Send extra headers
 
@@ -593,9 +617,19 @@ class AsyncQueuesResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         return self._get_api_list(
             path_template("/accounts/{account_id}/queues", account_id=account_id),
-            page=AsyncSinglePage[Queue],
+            page=AsyncV4PagePaginationArray[Queue],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    queue_list_params.QueueListParams,
+                ),
             ),
             model=Queue,
         )

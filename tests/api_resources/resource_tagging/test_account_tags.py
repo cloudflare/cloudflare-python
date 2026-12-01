@@ -149,6 +149,8 @@ class TestAccountTags:
     def test_method_delete(self, client: Cloudflare) -> None:
         account_tag = client.resource_tagging.account_tags.delete(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="worker",
         )
         assert account_tag is None
 
@@ -156,6 +158,9 @@ class TestAccountTags:
     def test_method_delete_with_all_params(self, client: Cloudflare) -> None:
         account_tag = client.resource_tagging.account_tags.delete(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="worker",
+            worker_id="3f72a691-44b3-4c11-8642-c18a88ddaa5e",
             if_match='"v1:RBNvo1WzZ4oRRq0W9-hkng"',
         )
         assert account_tag is None
@@ -164,6 +169,8 @@ class TestAccountTags:
     def test_raw_response_delete(self, client: Cloudflare) -> None:
         response = client.resource_tagging.account_tags.with_raw_response.delete(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="worker",
         )
 
         assert response.is_closed is True
@@ -175,6 +182,8 @@ class TestAccountTags:
     def test_streaming_response_delete(self, client: Cloudflare) -> None:
         with client.resource_tagging.account_tags.with_streaming_response.delete(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="worker",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -189,6 +198,8 @@ class TestAccountTags:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             client.resource_tagging.account_tags.with_raw_response.delete(
                 account_id="",
+                resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+                resource_type="worker",
             )
 
     @parametrize
@@ -382,6 +393,8 @@ class TestAsyncAccountTags:
     async def test_method_delete(self, async_client: AsyncCloudflare) -> None:
         account_tag = await async_client.resource_tagging.account_tags.delete(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="worker",
         )
         assert account_tag is None
 
@@ -389,6 +402,9 @@ class TestAsyncAccountTags:
     async def test_method_delete_with_all_params(self, async_client: AsyncCloudflare) -> None:
         account_tag = await async_client.resource_tagging.account_tags.delete(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="worker",
+            worker_id="3f72a691-44b3-4c11-8642-c18a88ddaa5e",
             if_match='"v1:RBNvo1WzZ4oRRq0W9-hkng"',
         )
         assert account_tag is None
@@ -397,6 +413,8 @@ class TestAsyncAccountTags:
     async def test_raw_response_delete(self, async_client: AsyncCloudflare) -> None:
         response = await async_client.resource_tagging.account_tags.with_raw_response.delete(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="worker",
         )
 
         assert response.is_closed is True
@@ -408,6 +426,8 @@ class TestAsyncAccountTags:
     async def test_streaming_response_delete(self, async_client: AsyncCloudflare) -> None:
         async with async_client.resource_tagging.account_tags.with_streaming_response.delete(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="worker",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -422,6 +442,8 @@ class TestAsyncAccountTags:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             await async_client.resource_tagging.account_tags.with_raw_response.delete(
                 account_id="",
+                resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+                resource_type="worker",
             )
 
     @parametrize

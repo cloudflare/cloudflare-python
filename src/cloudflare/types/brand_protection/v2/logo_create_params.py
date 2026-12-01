@@ -14,17 +14,18 @@ class LogoCreateParams(TypedDict, total=False):
     """Base64 encoded image data.
 
     Can include data URI prefix (e.g., 'data:image/png;base64,...') or just the
-    base64 string.
+    base64 string. Supported formats: PNG, JPEG, GIF, WebP, BMP, and SVG. ICO is
+    also accepted when the data includes a `data:image/x-icon;base64,` prefix.
     """
 
     similarity_threshold: Required[float]
     """Minimum similarity score (0-1) required for visual matches"""
 
     tag: Required[str]
-    """Unique identifier for the logo query"""
+    """Name of the logo query. Must be unique among the account's logo queries."""
 
     search_lookback: bool
     """
-    If true, search historic scanned images for matches above the similarity
-    threshold
+    If true, also search previously scanned images for matches above the similarity
+    threshold. Defaults to `true`.
     """

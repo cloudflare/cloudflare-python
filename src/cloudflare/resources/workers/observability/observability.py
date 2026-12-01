@@ -28,6 +28,22 @@ from .destinations import (
     DestinationsResourceWithStreamingResponse,
     AsyncDestinationsResourceWithStreamingResponse,
 )
+from .agents.agents import (
+    AgentsResource,
+    AsyncAgentsResource,
+    AgentsResourceWithRawResponse,
+    AsyncAgentsResourceWithRawResponse,
+    AgentsResourceWithStreamingResponse,
+    AsyncAgentsResourceWithStreamingResponse,
+)
+from .issues.issues import (
+    IssuesResource,
+    AsyncIssuesResource,
+    IssuesResourceWithRawResponse,
+    AsyncIssuesResourceWithRawResponse,
+    IssuesResourceWithStreamingResponse,
+    AsyncIssuesResourceWithStreamingResponse,
+)
 from .shared_queries import (
     SharedQueriesResource,
     AsyncSharedQueriesResource,
@@ -44,6 +60,14 @@ class ObservabilityResource(SyncAPIResource):
     @cached_property
     def telemetry(self) -> TelemetryResource:
         return TelemetryResource(self._client)
+
+    @cached_property
+    def agents(self) -> AgentsResource:
+        return AgentsResource(self._client)
+
+    @cached_property
+    def issues(self) -> IssuesResource:
+        return IssuesResource(self._client)
 
     @cached_property
     def destinations(self) -> DestinationsResource:
@@ -81,6 +105,14 @@ class AsyncObservabilityResource(AsyncAPIResource):
     @cached_property
     def telemetry(self) -> AsyncTelemetryResource:
         return AsyncTelemetryResource(self._client)
+
+    @cached_property
+    def agents(self) -> AsyncAgentsResource:
+        return AsyncAgentsResource(self._client)
+
+    @cached_property
+    def issues(self) -> AsyncIssuesResource:
+        return AsyncIssuesResource(self._client)
 
     @cached_property
     def destinations(self) -> AsyncDestinationsResource:
@@ -123,6 +155,14 @@ class ObservabilityResourceWithRawResponse:
         return TelemetryResourceWithRawResponse(self._observability.telemetry)
 
     @cached_property
+    def agents(self) -> AgentsResourceWithRawResponse:
+        return AgentsResourceWithRawResponse(self._observability.agents)
+
+    @cached_property
+    def issues(self) -> IssuesResourceWithRawResponse:
+        return IssuesResourceWithRawResponse(self._observability.issues)
+
+    @cached_property
     def destinations(self) -> DestinationsResourceWithRawResponse:
         return DestinationsResourceWithRawResponse(self._observability.destinations)
 
@@ -142,6 +182,14 @@ class AsyncObservabilityResourceWithRawResponse:
     @cached_property
     def telemetry(self) -> AsyncTelemetryResourceWithRawResponse:
         return AsyncTelemetryResourceWithRawResponse(self._observability.telemetry)
+
+    @cached_property
+    def agents(self) -> AsyncAgentsResourceWithRawResponse:
+        return AsyncAgentsResourceWithRawResponse(self._observability.agents)
+
+    @cached_property
+    def issues(self) -> AsyncIssuesResourceWithRawResponse:
+        return AsyncIssuesResourceWithRawResponse(self._observability.issues)
 
     @cached_property
     def destinations(self) -> AsyncDestinationsResourceWithRawResponse:
@@ -165,6 +213,14 @@ class ObservabilityResourceWithStreamingResponse:
         return TelemetryResourceWithStreamingResponse(self._observability.telemetry)
 
     @cached_property
+    def agents(self) -> AgentsResourceWithStreamingResponse:
+        return AgentsResourceWithStreamingResponse(self._observability.agents)
+
+    @cached_property
+    def issues(self) -> IssuesResourceWithStreamingResponse:
+        return IssuesResourceWithStreamingResponse(self._observability.issues)
+
+    @cached_property
     def destinations(self) -> DestinationsResourceWithStreamingResponse:
         return DestinationsResourceWithStreamingResponse(self._observability.destinations)
 
@@ -184,6 +240,14 @@ class AsyncObservabilityResourceWithStreamingResponse:
     @cached_property
     def telemetry(self) -> AsyncTelemetryResourceWithStreamingResponse:
         return AsyncTelemetryResourceWithStreamingResponse(self._observability.telemetry)
+
+    @cached_property
+    def agents(self) -> AsyncAgentsResourceWithStreamingResponse:
+        return AsyncAgentsResourceWithStreamingResponse(self._observability.agents)
+
+    @cached_property
+    def issues(self) -> AsyncIssuesResourceWithStreamingResponse:
+        return AsyncIssuesResourceWithStreamingResponse(self._observability.issues)
 
     @cached_property
     def destinations(self) -> AsyncDestinationsResourceWithStreamingResponse:

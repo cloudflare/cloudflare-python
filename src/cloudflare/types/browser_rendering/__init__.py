@@ -11,13 +11,17 @@ from .crawl_create_params import CrawlCreateParams as CrawlCreateParams
 from .json_create_response import JsonCreateResponse as JsonCreateResponse
 from .link_create_response import LinkCreateResponse as LinkCreateResponse
 from .scrape_create_params import ScrapeCreateParams as ScrapeCreateParams
+from .script_create_params import ScriptCreateParams as ScriptCreateParams
 from .content_create_params import ContentCreateParams as ContentCreateParams
 from .crawl_create_response import CrawlCreateResponse as CrawlCreateResponse
 from .crawl_delete_response import CrawlDeleteResponse as CrawlDeleteResponse
+from .script_execute_params import ScriptExecuteParams as ScriptExecuteParams
 from .markdown_create_params import MarkdownCreateParams as MarkdownCreateParams
 from .scrape_create_response import ScrapeCreateResponse as ScrapeCreateResponse
+from .script_create_response import ScriptCreateResponse as ScriptCreateResponse
 from .snapshot_create_params import SnapshotCreateParams as SnapshotCreateParams
 from .content_create_response import ContentCreateResponse as ContentCreateResponse
+from .script_execute_response import ScriptExecuteResponse as ScriptExecuteResponse
 from .markdown_create_response import MarkdownCreateResponse as MarkdownCreateResponse
 from .screenshot_create_params import ScreenshotCreateParams as ScreenshotCreateParams
 from .snapshot_create_response import SnapshotCreateResponse as SnapshotCreateResponse

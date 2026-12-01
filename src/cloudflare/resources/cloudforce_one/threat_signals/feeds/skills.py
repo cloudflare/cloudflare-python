@@ -61,7 +61,12 @@ class SkillsResource(SyncAPIResource):
         """Replaces the ordered custom skills assigned to a Threat Signals feed.
 
         Requires a
-        paid Threat Signals subscription.
+        paid Threat Signals subscription. Adding an active Custom Skill that would put
+        the feed above its per-feed limit
+        (`cfone.threat.threat_signals_active_skills_per_feed`) returns 403 with
+        `errors[0].reason` `threat_signals_feed_skill_limit`, and
+        `errors[0].feed_custom_skill_limit` and `errors[0].feed_custom_skill_count` give
+        the limit and current count. Removing or reordering skills is always allowed.
 
         Args:
           feed_id: UUID of the Threat Signals feed
@@ -184,7 +189,12 @@ class AsyncSkillsResource(AsyncAPIResource):
         """Replaces the ordered custom skills assigned to a Threat Signals feed.
 
         Requires a
-        paid Threat Signals subscription.
+        paid Threat Signals subscription. Adding an active Custom Skill that would put
+        the feed above its per-feed limit
+        (`cfone.threat.threat_signals_active_skills_per_feed`) returns 403 with
+        `errors[0].reason` `threat_signals_feed_skill_limit`, and
+        `errors[0].feed_custom_skill_limit` and `errors[0].feed_custom_skill_count` give
+        the limit and current count. Removing or reordering skills is always allowed.
 
         Args:
           feed_id: UUID of the Threat Signals feed

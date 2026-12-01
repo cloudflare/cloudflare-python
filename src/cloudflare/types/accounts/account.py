@@ -72,7 +72,10 @@ class Account(BaseModel):
     """Identifier"""
 
     name: str
-    """Account name"""
+    """Account name.
+
+    When creating or updating an account, the name is limited to 65 UTF-8 bytes.
+    """
 
     type: Literal["standard", "enterprise"]
 

@@ -26,33 +26,6 @@ class WidgetCreateParams(TypedDict, total=False):
     it easier to identify your widget, and where it is used.
     """
 
-    direction: Literal["asc", "desc"]
-    """Direction to order widgets."""
-
-    filter: str
-    """Filter widgets by field.
-
-    The `name` field uses case-insensitive substring matching; `sitekey` uses exact
-    matching. Format: `field:value`
-
-    Supported fields:
-
-    - `name` - Filter by widget name (e.g., `filter=name:login-form`)
-    - `sitekey` - Filter by sitekey (e.g., `filter=sitekey:0x4AAA`)
-
-    Returns 400 Bad Request if the field is unsupported or format is invalid. An
-    empty filter value returns all results.
-    """
-
-    order: Literal["id", "sitekey", "name", "created_on", "modified_on"]
-    """Field to order widgets by."""
-
-    page: float
-    """Page number of paginated results."""
-
-    per_page: float
-    """Number of items per page."""
-
     bot_fight_mode: bool
     """
     If bot_fight_mode is set to `true`, Cloudflare issues computationally expensive

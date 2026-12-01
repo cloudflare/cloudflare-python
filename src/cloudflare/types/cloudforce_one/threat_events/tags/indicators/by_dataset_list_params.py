@@ -21,8 +21,10 @@ class ByDatasetListParams(TypedDict, total=False):
     indicator_type: Annotated[str, PropertyInfo(alias="indicatorType")]
 
     page: float
+    """Page number (default 1). page × pageSize may not exceed 10000."""
 
     page_size: Annotated[float, PropertyInfo(alias="pageSize")]
+    """Results per page (default 100, maximum 1000; larger values are clamped)."""
 
     related_event: Annotated[SequenceNotStr[str], PropertyInfo(alias="relatedEvent")]
     """Filter indicators by related event UUID(s).

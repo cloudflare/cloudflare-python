@@ -16,7 +16,11 @@ class QueryListResponseItem(BaseModel):
     """Account ID"""
 
     alert_enabled: bool
-    """Deprecated: saved-query alerting and rules were removed. Always false."""
+    """Send an hourly notification when new events match this saved view.
+
+    Receive it by adding the view to a Threat Events saved query notification
+    policy.
+    """
 
     alert_rollup_enabled: bool
     """Deprecated: saved-query alerting and rules were removed. Always false."""

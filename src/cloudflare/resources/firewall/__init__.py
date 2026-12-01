@@ -48,6 +48,14 @@ from .access_rules import (
     AccessRulesResourceWithStreamingResponse,
     AsyncAccessRulesResourceWithStreamingResponse,
 )
+from .payload_logging import (
+    PayloadLoggingResource,
+    AsyncPayloadLoggingResource,
+    PayloadLoggingResourceWithRawResponse,
+    AsyncPayloadLoggingResourceWithRawResponse,
+    PayloadLoggingResourceWithStreamingResponse,
+    AsyncPayloadLoggingResourceWithStreamingResponse,
+)
 
 __all__ = [
     "LockdownsResource",
@@ -74,6 +82,12 @@ __all__ = [
     "AsyncUARulesResourceWithRawResponse",
     "UARulesResourceWithStreamingResponse",
     "AsyncUARulesResourceWithStreamingResponse",
+    "PayloadLoggingResource",
+    "AsyncPayloadLoggingResource",
+    "PayloadLoggingResourceWithRawResponse",
+    "AsyncPayloadLoggingResourceWithRawResponse",
+    "PayloadLoggingResourceWithStreamingResponse",
+    "AsyncPayloadLoggingResourceWithStreamingResponse",
     "WAFResource",
     "AsyncWAFResource",
     "WAFResourceWithRawResponse",

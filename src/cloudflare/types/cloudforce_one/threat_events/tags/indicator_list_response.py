@@ -85,3 +85,12 @@ class IndicatorListResponse(BaseModel):
     indicators: List[Indicator]
 
     pagination: Pagination
+
+    failed_shard_count: Optional[float] = FieldInfo(alias="failedShardCount", default=None)
+    """Number of shards that failed or timed out. Present only with partialResults."""
+
+    partial_results: Optional[bool] = FieldInfo(alias="partialResults", default=None)
+    """Present and true when one or more shards failed or timed out.
+
+    Indicators from those shards may be missing from this page and from totalCount.
+    """

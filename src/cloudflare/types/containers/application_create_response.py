@@ -131,7 +131,7 @@ class CcScheduledApplicationDurableObjects(BaseModel):
 
 
 class CcScheduledApplicationHealthErrorEvent(BaseModel):
-    """An event within a Placement or a Job."""
+    """An event within a Placement."""
 
     id: str
 
@@ -199,7 +199,7 @@ class CcScheduledApplicationHealthErrorEvent(BaseModel):
 
 class CcScheduledApplicationHealthError(BaseModel):
     event: CcScheduledApplicationHealthErrorEvent
-    """An event within a Placement or a Job."""
+    """An event within a Placement."""
 
     instance_id: str
     """

@@ -20,16 +20,30 @@ class TestRiskScoring:
     @parametrize
     def test_method_get(self, client: Cloudflare) -> None:
         risk_scoring = client.zero_trust.risk_scoring.get(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+        )
+        assert_matches_type(Optional[RiskScoringGetResponse], risk_scoring, path=["response"])
+
+    @parametrize
+    def test_method_get_with_all_params(self, client: Cloudflare) -> None:
+        risk_scoring = client.zero_trust.risk_scoring.get(
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+            direction="asc",
+            order_by="timestamp",
+            page=1,
+            per_page=1,
+            time_zone="America/Chicago",
+            timestamp={"between": "1790812800:1790899200"},
         )
         assert_matches_type(Optional[RiskScoringGetResponse], risk_scoring, path=["response"])
 
     @parametrize
     def test_raw_response_get(self, client: Cloudflare) -> None:
         response = client.zero_trust.risk_scoring.with_raw_response.get(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
 
         assert response.is_closed is True
@@ -40,8 +54,8 @@ class TestRiskScoring:
     @parametrize
     def test_streaming_response_get(self, client: Cloudflare) -> None:
         with client.zero_trust.risk_scoring.with_streaming_response.get(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -55,29 +69,29 @@ class TestRiskScoring:
     def test_path_params_get(self, client: Cloudflare) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             client.zero_trust.risk_scoring.with_raw_response.get(
-                user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
                 account_id="",
             )
 
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `user_id` but received ''"):
             client.zero_trust.risk_scoring.with_raw_response.get(
                 user_id="",
-                account_id="account_id",
+                account_id="0ee7ea44703746e777422a5a11d797b9",
             )
 
     @parametrize
     def test_method_reset(self, client: Cloudflare) -> None:
         risk_scoring = client.zero_trust.risk_scoring.reset(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
         assert_matches_type(object, risk_scoring, path=["response"])
 
     @parametrize
     def test_raw_response_reset(self, client: Cloudflare) -> None:
         response = client.zero_trust.risk_scoring.with_raw_response.reset(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
 
         assert response.is_closed is True
@@ -88,8 +102,8 @@ class TestRiskScoring:
     @parametrize
     def test_streaming_response_reset(self, client: Cloudflare) -> None:
         with client.zero_trust.risk_scoring.with_streaming_response.reset(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -103,14 +117,14 @@ class TestRiskScoring:
     def test_path_params_reset(self, client: Cloudflare) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             client.zero_trust.risk_scoring.with_raw_response.reset(
-                user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
                 account_id="",
             )
 
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `user_id` but received ''"):
             client.zero_trust.risk_scoring.with_raw_response.reset(
                 user_id="",
-                account_id="account_id",
+                account_id="0ee7ea44703746e777422a5a11d797b9",
             )
 
 
@@ -122,16 +136,30 @@ class TestAsyncRiskScoring:
     @parametrize
     async def test_method_get(self, async_client: AsyncCloudflare) -> None:
         risk_scoring = await async_client.zero_trust.risk_scoring.get(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+        )
+        assert_matches_type(Optional[RiskScoringGetResponse], risk_scoring, path=["response"])
+
+    @parametrize
+    async def test_method_get_with_all_params(self, async_client: AsyncCloudflare) -> None:
+        risk_scoring = await async_client.zero_trust.risk_scoring.get(
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+            direction="asc",
+            order_by="timestamp",
+            page=1,
+            per_page=1,
+            time_zone="America/Chicago",
+            timestamp={"between": "1790812800:1790899200"},
         )
         assert_matches_type(Optional[RiskScoringGetResponse], risk_scoring, path=["response"])
 
     @parametrize
     async def test_raw_response_get(self, async_client: AsyncCloudflare) -> None:
         response = await async_client.zero_trust.risk_scoring.with_raw_response.get(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
 
         assert response.is_closed is True
@@ -142,8 +170,8 @@ class TestAsyncRiskScoring:
     @parametrize
     async def test_streaming_response_get(self, async_client: AsyncCloudflare) -> None:
         async with async_client.zero_trust.risk_scoring.with_streaming_response.get(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -157,29 +185,29 @@ class TestAsyncRiskScoring:
     async def test_path_params_get(self, async_client: AsyncCloudflare) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             await async_client.zero_trust.risk_scoring.with_raw_response.get(
-                user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
                 account_id="",
             )
 
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `user_id` but received ''"):
             await async_client.zero_trust.risk_scoring.with_raw_response.get(
                 user_id="",
-                account_id="account_id",
+                account_id="0ee7ea44703746e777422a5a11d797b9",
             )
 
     @parametrize
     async def test_method_reset(self, async_client: AsyncCloudflare) -> None:
         risk_scoring = await async_client.zero_trust.risk_scoring.reset(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
         assert_matches_type(object, risk_scoring, path=["response"])
 
     @parametrize
     async def test_raw_response_reset(self, async_client: AsyncCloudflare) -> None:
         response = await async_client.zero_trust.risk_scoring.with_raw_response.reset(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
 
         assert response.is_closed is True
@@ -190,8 +218,8 @@ class TestAsyncRiskScoring:
     @parametrize
     async def test_streaming_response_reset(self, async_client: AsyncCloudflare) -> None:
         async with async_client.zero_trust.risk_scoring.with_streaming_response.reset(
-            user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-            account_id="account_id",
+            user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -205,12 +233,12 @@ class TestAsyncRiskScoring:
     async def test_path_params_reset(self, async_client: AsyncCloudflare) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             await async_client.zero_trust.risk_scoring.with_raw_response.reset(
-                user_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                user_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
                 account_id="",
             )
 
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `user_id` but received ''"):
             await async_client.zero_trust.risk_scoring.with_raw_response.reset(
                 user_id="",
-                account_id="account_id",
+                account_id="0ee7ea44703746e777422a5a11d797b9",
             )

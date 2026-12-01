@@ -22,6 +22,3 @@ class WARPEditParams(TypedDict, total=False):
 
     name: str
     """A user-friendly name for the subnet."""
-
-    network: str
-    """The private IPv4 or IPv6 range defining the subnet, in CIDR notation."""

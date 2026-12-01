@@ -92,6 +92,20 @@ Methods:
 - <code title="delete /zones/{zone_id}/firewall/ua_rules/{ua_rule_id}">client.firewall.ua_rules.<a href="./src/cloudflare/resources/firewall/ua_rules.py">delete</a>(ua_rule_id, \*, zone_id) -> <a href="./src/cloudflare/types/firewall/ua_rule_delete_response.py">UARuleDeleteResponse</a></code>
 - <code title="get /zones/{zone_id}/firewall/ua_rules/{ua_rule_id}">client.firewall.ua_rules.<a href="./src/cloudflare/resources/firewall/ua_rules.py">get</a>(ua_rule_id, \*, zone_id) -> <a href="./src/cloudflare/types/firewall/ua_rule_get_response.py">UARuleGetResponse</a></code>
 
+## PayloadLogging
+
+Types:
+
+```python
+from cloudflare.types.firewall import PayloadLoggingKey
+```
+
+Methods:
+
+- <code title="put /{accounts_or_zones}/{account_or_zone_id}/firewall/payload_logging/key">client.firewall.payload_logging.<a href="./src/cloudflare/resources/firewall/payload_logging.py">update</a>(\*, account_id, zone_id, \*\*<a href="src/cloudflare/types/firewall/payload_logging_update_params.py">params</a>) -> <a href="./src/cloudflare/types/firewall/payload_logging_key.py">PayloadLoggingKey</a></code>
+- <code title="delete /{accounts_or_zones}/{account_or_zone_id}/firewall/payload_logging/key">client.firewall.payload_logging.<a href="./src/cloudflare/resources/firewall/payload_logging.py">delete</a>(\*, account_id, zone_id) -> <a href="./src/cloudflare/types/firewall/payload_logging_key.py">PayloadLoggingKey</a></code>
+- <code title="get /{accounts_or_zones}/{account_or_zone_id}/firewall/payload_logging/key">client.firewall.payload_logging.<a href="./src/cloudflare/resources/firewall/payload_logging.py">get</a>(\*, account_id, zone_id) -> <a href="./src/cloudflare/types/firewall/payload_logging_key.py">PayloadLoggingKey</a></code>
+
 ## WAF
 
 ### Overrides

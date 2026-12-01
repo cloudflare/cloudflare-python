@@ -32,7 +32,7 @@ class TestBots:
     @parametrize
     def test_method_list_with_all_params(self, client: Cloudflare) -> None:
         bot = client.radar.bots.list(
-            bot_category="SEARCH_ENGINE_CRAWLER",
+            bot_category="ACADEMIC_RESEARCH",
             bot_operator="botOperator",
             bot_verification_status="VERIFIED",
             format="JSON",
@@ -121,7 +121,7 @@ class TestBots:
             dimension="BOT",
             asn=["string"],
             bot=["string"],
-            bot_category=["SEARCH_ENGINE_CRAWLER"],
+            bot_category=["ACADEMIC_RESEARCH"],
             bot_kind=["AGENT"],
             bot_operator=["string"],
             bot_verification_status=["VERIFIED"],
@@ -171,7 +171,7 @@ class TestBots:
             agg_interval="1h",
             asn=["string"],
             bot=["string"],
-            bot_category=["SEARCH_ENGINE_CRAWLER"],
+            bot_category=["ACADEMIC_RESEARCH"],
             bot_kind=["AGENT"],
             bot_operator=["string"],
             bot_verification_status=["VERIFIED"],
@@ -219,7 +219,7 @@ class TestBots:
             agg_interval="1h",
             asn=["string"],
             bot=["string"],
-            bot_category=["SEARCH_ENGINE_CRAWLER"],
+            bot_category=["ACADEMIC_RESEARCH"],
             bot_kind=["AGENT"],
             bot_operator=["string"],
             bot_verification_status=["VERIFIED"],
@@ -272,7 +272,7 @@ class TestAsyncBots:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncCloudflare) -> None:
         bot = await async_client.radar.bots.list(
-            bot_category="SEARCH_ENGINE_CRAWLER",
+            bot_category="ACADEMIC_RESEARCH",
             bot_operator="botOperator",
             bot_verification_status="VERIFIED",
             format="JSON",
@@ -361,7 +361,7 @@ class TestAsyncBots:
             dimension="BOT",
             asn=["string"],
             bot=["string"],
-            bot_category=["SEARCH_ENGINE_CRAWLER"],
+            bot_category=["ACADEMIC_RESEARCH"],
             bot_kind=["AGENT"],
             bot_operator=["string"],
             bot_verification_status=["VERIFIED"],
@@ -411,7 +411,7 @@ class TestAsyncBots:
             agg_interval="1h",
             asn=["string"],
             bot=["string"],
-            bot_category=["SEARCH_ENGINE_CRAWLER"],
+            bot_category=["ACADEMIC_RESEARCH"],
             bot_kind=["AGENT"],
             bot_operator=["string"],
             bot_verification_status=["VERIFIED"],
@@ -459,7 +459,7 @@ class TestAsyncBots:
             agg_interval="1h",
             asn=["string"],
             bot=["string"],
-            bot_category=["SEARCH_ENGINE_CRAWLER"],
+            bot_category=["ACADEMIC_RESEARCH"],
             bot_kind=["AGENT"],
             bot_operator=["string"],
             bot_verification_status=["VERIFIED"],

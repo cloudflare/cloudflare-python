@@ -80,6 +80,14 @@ from .observability import (
     ObservabilityResourceWithStreamingResponse,
     AsyncObservabilityResourceWithStreamingResponse,
 )
+from .ohttp_gateway import (
+    OhttpGatewayResource,
+    AsyncOhttpGatewayResource,
+    OhttpGatewayResourceWithRawResponse,
+    AsyncOhttpGatewayResourceWithRawResponse,
+    OhttpGatewayResourceWithStreamingResponse,
+    AsyncOhttpGatewayResourceWithStreamingResponse,
+)
 from .subscriptions import (
     SubscriptionsResource,
     AsyncSubscriptionsResource,
@@ -194,6 +202,12 @@ __all__ = [
     "AsyncRatePlansResourceWithRawResponse",
     "RatePlansResourceWithStreamingResponse",
     "AsyncRatePlansResourceWithStreamingResponse",
+    "OhttpGatewayResource",
+    "AsyncOhttpGatewayResource",
+    "OhttpGatewayResourceWithRawResponse",
+    "AsyncOhttpGatewayResourceWithRawResponse",
+    "OhttpGatewayResourceWithStreamingResponse",
+    "AsyncOhttpGatewayResourceWithStreamingResponse",
     "EntitlementsResource",
     "AsyncEntitlementsResource",
     "EntitlementsResourceWithRawResponse",

@@ -59,8 +59,10 @@ __all__ = [
     "BindingWorkersBindingKindWasmModule",
     "BindingWorkersBindingKindVPCService",
     "BindingWorkersBindingKindVPCNetwork",
+    "BindingWorkersBindingKindWorkerLoader",
     "CacheOptions",
     "Container",
+    "Env",
     "Exports",
     "ExportsWorkersWorkerExport",
     "ExportsWorkersWorkerExportCache",
@@ -114,10 +116,10 @@ class VersionCreateParams(TypedDict, total=False):
     """
 
     bindings: Iterable[Binding]
-    """List of bindings attached to a Worker.
-
-    You can find more about bindings on our docs:
-    https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+    """
+    Bindings attached to the version, as an array of objects that each name
+    themselves. A create or patch request can send `bindings` or `env`, and a read
+    returns both. A request that sends both fails with error 10021.
     """
 
     cache_options: CacheOptions
@@ -136,16 +138,34 @@ class VersionCreateParams(TypedDict, total=False):
     """
 
     compatibility_flags: SequenceNotStr[str]
-    """Flags that enable or disable certain features in the Workers runtime.
+    """
+    Enables or disables specific Workers runtime features, such as upcoming features
+    or changes outside the `compatibility_date`.
 
-    Used to enable upcoming features or opt in or out of specific changes not
-    included in a `compatibility_date`.
+    Responses list only the flags this version sets explicitly and exclude behavior
+    that `compatibility_date` enables. Responses omit the field when the list is
+    empty, so a missing field means the version sets zero flags.
     """
 
     containers: Iterable[Container]
     """List of containers attached to a Worker.
 
     Containers can only be attached to Durable Object classes of this Worker script.
+    """
+
+    env: Dict[str, Env]
+    """Bindings attached to the version, as a map from binding name to binding.
+
+    Each value holds the same payload as the matching `bindings` entry, without
+    `name`. Reads derive `env` from `bindings`, so the two fields always list the
+    same bindings and `env` carries nothing extra. Reads omit secret values in both
+    fields.
+
+    A create or patch request can send `env` or `bindings`, and a request that sends
+    both fails with error 10021. To copy a version, drop `env` from the read before
+    sending it back, and use `inherit` bindings for secrets. In a patch, `env`
+    entries merge one binding at a time: set an entry to `null` to remove that
+    binding, while a `bindings` array replaces the whole set.
     """
 
     exports: Dict[str, Exports]
@@ -174,6 +194,11 @@ class VersionCreateParams(TypedDict, total=False):
 
     modules: Iterable[Module]
     """Code, sourcemaps, and other content used at runtime.
+
+    Source maps use content type `application/source-map`. Responses include them
+    only when requested with `include=modules,sourcemaps`. Workers stores the source
+    map fields used to remap stack traces, so a returned source map is equivalent to
+    the uploaded file but not byte-identical.
 
     This includes
     [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers)
@@ -852,6 +877,14 @@ class BindingWorkersBindingKindVPCNetwork(TypedDict, total=False):
     """UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id."""
 
 
+class BindingWorkersBindingKindWorkerLoader(TypedDict, total=False):
+    name: Required[str]
+    """A JavaScript variable name for the binding."""
+
+    type: Required[Literal["worker_loader"]]
+    """The kind of resource that the binding provides."""
+
+
 Binding: TypeAlias = Union[
     BindingWorkersBindingKindAI,
     BindingWorkersBindingKindAISearch,
@@ -891,6 +924,7 @@ Binding: TypeAlias = Union[
     BindingWorkersBindingKindWasmModule,
     BindingWorkersBindingKindVPCService,
     BindingWorkersBindingKindVPCNetwork,
+    BindingWorkersBindingKindWorkerLoader,
 ]
 
 
@@ -919,6 +953,23 @@ class Container(TypedDict, total=False):
 
     class_name: Required[str]
     """Select which Durable Object class should get this container attached."""
+
+
+class Env(  # type: ignore[call-arg]
+    TypedDict,
+    total=False,
+    extra_items=object,  # pyright: ignore[reportGeneralTypeIssues]
+):
+    """A single entry in the `env` map.
+
+    An entry holds the same payload
+    as an entry of `bindings` without the `name` property, because
+    the map key supplies the name. See `binding_item` for the payload
+    of each binding kind.
+    """
+
+    type: Required[str]
+    """The kind of resource that the binding provides."""
 
 
 class ExportsWorkersWorkerExportCache(TypedDict, total=False):

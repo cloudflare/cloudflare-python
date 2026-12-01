@@ -113,8 +113,6 @@ class WebhooksResource(SyncAPIResource):
         *,
         account_id: str,
         name: str,
-        url: str,
-        secret: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -122,8 +120,10 @@ class WebhooksResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[WebhookUpdateResponse]:
-        """
-        Update a webhook destination.
+        """Update a webhook destination.
+
+        Only `name` can be updated. `url` and `secret` are
+        immutable; to change them, delete the webhook and create a new one.
 
         Args:
           account_id: The account id
@@ -132,12 +132,6 @@ class WebhooksResource(SyncAPIResource):
 
           name: The name of the webhook destination. This will be included in the request body
               when you receive a webhook notification.
-
-          url: The POST endpoint to call when dispatching a notification.
-
-          secret: Optional secret that will be passed in the `cf-webhook-auth` header when
-              dispatching generic webhook notifications or formatted for supported
-              destinations. Secrets are not returned in any API response body.
 
           extra_headers: Send extra headers
 
@@ -157,14 +151,7 @@ class WebhooksResource(SyncAPIResource):
                 account_id=account_id,
                 webhook_id=webhook_id,
             ),
-            body=maybe_transform(
-                {
-                    "name": name,
-                    "url": url,
-                    "secret": secret,
-                },
-                webhook_update_params.WebhookUpdateParams,
-            ),
+            body=maybe_transform({"name": name}, webhook_update_params.WebhookUpdateParams),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -389,8 +376,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
         *,
         account_id: str,
         name: str,
-        url: str,
-        secret: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -398,8 +383,10 @@ class AsyncWebhooksResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[WebhookUpdateResponse]:
-        """
-        Update a webhook destination.
+        """Update a webhook destination.
+
+        Only `name` can be updated. `url` and `secret` are
+        immutable; to change them, delete the webhook and create a new one.
 
         Args:
           account_id: The account id
@@ -408,12 +395,6 @@ class AsyncWebhooksResource(AsyncAPIResource):
 
           name: The name of the webhook destination. This will be included in the request body
               when you receive a webhook notification.
-
-          url: The POST endpoint to call when dispatching a notification.
-
-          secret: Optional secret that will be passed in the `cf-webhook-auth` header when
-              dispatching generic webhook notifications or formatted for supported
-              destinations. Secrets are not returned in any API response body.
 
           extra_headers: Send extra headers
 
@@ -433,14 +414,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
                 account_id=account_id,
                 webhook_id=webhook_id,
             ),
-            body=await async_maybe_transform(
-                {
-                    "name": name,
-                    "url": url,
-                    "secret": secret,
-                },
-                webhook_update_params.WebhookUpdateParams,
-            ),
+            body=await async_maybe_transform({"name": name}, webhook_update_params.WebhookUpdateParams),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,

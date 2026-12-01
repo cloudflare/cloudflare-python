@@ -15,11 +15,18 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ..._base_client import make_request_options
-from ...types.realtime_kit import active_session_create_poll_params, active_session_kick_participants_params
+from ...types.realtime_kit import (
+    active_session_create_poll_params,
+    active_session_kick_participants_params,
+    active_session_mute_participants_params,
+    active_session_mute_all_participants_params,
+)
 from ...types.realtime_kit.active_session_create_poll_response import ActiveSessionCreatePollResponse
 from ...types.realtime_kit.active_session_kick_participants_response import ActiveSessionKickParticipantsResponse
+from ...types.realtime_kit.active_session_mute_participants_response import ActiveSessionMuteParticipantsResponse
 from ...types.realtime_kit.active_session_get_active_session_response import ActiveSessionGetActiveSessionResponse
 from ...types.realtime_kit.active_session_kick_all_participants_response import ActiveSessionKickAllParticipantsResponse
+from ...types.realtime_kit.active_session_mute_all_participants_response import ActiveSessionMuteAllParticipantsResponse
 
 __all__ = ["ActiveSessionResource", "AsyncActiveSessionResource"]
 
@@ -175,7 +182,8 @@ class ActiveSessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ActiveSessionKickAllParticipantsResponse:
         """
-        Kicks all participants from an active session for the given meeting ID.
+        Kicks all participants from an active session for the given meeting ID and ends
+        the session. Participants in connected breakout rooms are kicked as well.
 
         Args:
           account_id: The account identifier tag.
@@ -215,8 +223,7 @@ class ActiveSessionResource(SyncAPIResource):
         *,
         account_id: str,
         app_id: str,
-        custom_participant_ids: SequenceNotStr[str] | Omit = omit,
-        participant_ids: SequenceNotStr[str] | Omit = omit,
+        participant_ids: SequenceNotStr[str],
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -225,13 +232,16 @@ class ActiveSessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ActiveSessionKickParticipantsResponse:
         """
-        Kicks one or more participants from an active session using user ID or custom
-        participant ID.
+        Kicks one or more participants from an active session using their participant
+        IDs. Every connection of each participant is removed from the session.
 
         Args:
           account_id: The account identifier tag.
 
           app_id: The app identifier tag.
+
+          participant_ids: IDs of the participants to kick, as returned when the participants were added to
+              the meeting.
 
           extra_headers: Send extra headers
 
@@ -255,16 +265,127 @@ class ActiveSessionResource(SyncAPIResource):
                 meeting_id=meeting_id,
             ),
             body=maybe_transform(
-                {
-                    "custom_participant_ids": custom_participant_ids,
-                    "participant_ids": participant_ids,
-                },
+                {"participant_ids": participant_ids},
                 active_session_kick_participants_params.ActiveSessionKickParticipantsParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=ActiveSessionKickParticipantsResponse,
+        )
+
+    def mute_all_participants(
+        self,
+        meeting_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        allow_unmute: bool | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ActiveSessionMuteAllParticipantsResponse:
+        """
+        Mutes the microphone of all participants of an active session for the given
+        meeting ID.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          allow_unmute: This field is ignored. Muted participants can unmute themselves if their preset
+              allows them to produce audio.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not meeting_id:
+            raise ValueError(f"Expected a non-empty value for `meeting_id` but received {meeting_id!r}")
+        return self._post(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute-all",
+                account_id=account_id,
+                app_id=app_id,
+                meeting_id=meeting_id,
+            ),
+            body=maybe_transform(
+                {"allow_unmute": allow_unmute},
+                active_session_mute_all_participants_params.ActiveSessionMuteAllParticipantsParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ActiveSessionMuteAllParticipantsResponse,
+        )
+
+    def mute_participants(
+        self,
+        meeting_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        participant_ids: SequenceNotStr[str],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ActiveSessionMuteParticipantsResponse:
+        """
+        Mutes the microphone of one or more participants of an active session using
+        their participant IDs.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          participant_ids: IDs of the participants to mute, as returned when the participants were added to
+              the meeting.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not meeting_id:
+            raise ValueError(f"Expected a non-empty value for `meeting_id` but received {meeting_id!r}")
+        return self._post(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute",
+                account_id=account_id,
+                app_id=app_id,
+                meeting_id=meeting_id,
+            ),
+            body=maybe_transform(
+                {"participant_ids": participant_ids},
+                active_session_mute_participants_params.ActiveSessionMuteParticipantsParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ActiveSessionMuteParticipantsResponse,
         )
 
 
@@ -419,7 +540,8 @@ class AsyncActiveSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ActiveSessionKickAllParticipantsResponse:
         """
-        Kicks all participants from an active session for the given meeting ID.
+        Kicks all participants from an active session for the given meeting ID and ends
+        the session. Participants in connected breakout rooms are kicked as well.
 
         Args:
           account_id: The account identifier tag.
@@ -459,8 +581,7 @@ class AsyncActiveSessionResource(AsyncAPIResource):
         *,
         account_id: str,
         app_id: str,
-        custom_participant_ids: SequenceNotStr[str] | Omit = omit,
-        participant_ids: SequenceNotStr[str] | Omit = omit,
+        participant_ids: SequenceNotStr[str],
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -469,13 +590,16 @@ class AsyncActiveSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ActiveSessionKickParticipantsResponse:
         """
-        Kicks one or more participants from an active session using user ID or custom
-        participant ID.
+        Kicks one or more participants from an active session using their participant
+        IDs. Every connection of each participant is removed from the session.
 
         Args:
           account_id: The account identifier tag.
 
           app_id: The app identifier tag.
+
+          participant_ids: IDs of the participants to kick, as returned when the participants were added to
+              the meeting.
 
           extra_headers: Send extra headers
 
@@ -499,16 +623,127 @@ class AsyncActiveSessionResource(AsyncAPIResource):
                 meeting_id=meeting_id,
             ),
             body=await async_maybe_transform(
-                {
-                    "custom_participant_ids": custom_participant_ids,
-                    "participant_ids": participant_ids,
-                },
+                {"participant_ids": participant_ids},
                 active_session_kick_participants_params.ActiveSessionKickParticipantsParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=ActiveSessionKickParticipantsResponse,
+        )
+
+    async def mute_all_participants(
+        self,
+        meeting_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        allow_unmute: bool | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ActiveSessionMuteAllParticipantsResponse:
+        """
+        Mutes the microphone of all participants of an active session for the given
+        meeting ID.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          allow_unmute: This field is ignored. Muted participants can unmute themselves if their preset
+              allows them to produce audio.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not meeting_id:
+            raise ValueError(f"Expected a non-empty value for `meeting_id` but received {meeting_id!r}")
+        return await self._post(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute-all",
+                account_id=account_id,
+                app_id=app_id,
+                meeting_id=meeting_id,
+            ),
+            body=await async_maybe_transform(
+                {"allow_unmute": allow_unmute},
+                active_session_mute_all_participants_params.ActiveSessionMuteAllParticipantsParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ActiveSessionMuteAllParticipantsResponse,
+        )
+
+    async def mute_participants(
+        self,
+        meeting_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        participant_ids: SequenceNotStr[str],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ActiveSessionMuteParticipantsResponse:
+        """
+        Mutes the microphone of one or more participants of an active session using
+        their participant IDs.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          participant_ids: IDs of the participants to mute, as returned when the participants were added to
+              the meeting.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not meeting_id:
+            raise ValueError(f"Expected a non-empty value for `meeting_id` but received {meeting_id!r}")
+        return await self._post(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute",
+                account_id=account_id,
+                app_id=app_id,
+                meeting_id=meeting_id,
+            ),
+            body=await async_maybe_transform(
+                {"participant_ids": participant_ids},
+                active_session_mute_participants_params.ActiveSessionMuteParticipantsParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=ActiveSessionMuteParticipantsResponse,
         )
 
 
@@ -528,6 +763,12 @@ class ActiveSessionResourceWithRawResponse:
         self.kick_participants = to_raw_response_wrapper(
             active_session.kick_participants,
         )
+        self.mute_all_participants = to_raw_response_wrapper(
+            active_session.mute_all_participants,
+        )
+        self.mute_participants = to_raw_response_wrapper(
+            active_session.mute_participants,
+        )
 
 
 class AsyncActiveSessionResourceWithRawResponse:
@@ -545,6 +786,12 @@ class AsyncActiveSessionResourceWithRawResponse:
         )
         self.kick_participants = async_to_raw_response_wrapper(
             active_session.kick_participants,
+        )
+        self.mute_all_participants = async_to_raw_response_wrapper(
+            active_session.mute_all_participants,
+        )
+        self.mute_participants = async_to_raw_response_wrapper(
+            active_session.mute_participants,
         )
 
 
@@ -564,6 +811,12 @@ class ActiveSessionResourceWithStreamingResponse:
         self.kick_participants = to_streamed_response_wrapper(
             active_session.kick_participants,
         )
+        self.mute_all_participants = to_streamed_response_wrapper(
+            active_session.mute_all_participants,
+        )
+        self.mute_participants = to_streamed_response_wrapper(
+            active_session.mute_participants,
+        )
 
 
 class AsyncActiveSessionResourceWithStreamingResponse:
@@ -581,4 +834,10 @@ class AsyncActiveSessionResourceWithStreamingResponse:
         )
         self.kick_participants = async_to_streamed_response_wrapper(
             active_session.kick_participants,
+        )
+        self.mute_all_participants = async_to_streamed_response_wrapper(
+            active_session.mute_all_participants,
+        )
+        self.mute_participants = async_to_streamed_response_wrapper(
+            active_session.mute_participants,
         )

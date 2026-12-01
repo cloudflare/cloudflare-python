@@ -10,6 +10,7 @@ from ...._types import SequenceNotStr
 __all__ = [
     "WorkerEditParams",
     "Observability",
+    "ObservabilityAgents",
     "ObservabilityIssues",
     "ObservabilityLogs",
     "ObservabilityTraces",
@@ -20,6 +21,7 @@ __all__ = [
     "PreviewsBaseConfigEnv",
     "PreviewsBaseConfigLimits",
     "PreviewsBaseConfigObservability",
+    "PreviewsBaseConfigObservabilityAgents",
     "PreviewsBaseConfigObservabilityIssues",
     "PreviewsBaseConfigObservabilityLogs",
     "PreviewsBaseConfigObservabilityTraces",
@@ -64,6 +66,19 @@ class WorkerEditParams(TypedDict, total=False):
 
     previews_base_config: PreviewsBaseConfig
     """Template configuration used when creating new Previews for this Worker."""
+
+
+class ObservabilityAgents(TypedDict, total=False):
+    """Agents observability settings for the Worker."""
+
+    enabled: bool
+    """Whether Agents observability is enabled for the Worker."""
+
+    head_sampling_rate: float
+    """The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%)."""
+
+    persist: bool
+    """Whether Agents observability data is persisted for the Worker."""
 
 
 class ObservabilityIssues(TypedDict, total=False):
@@ -123,6 +138,9 @@ class ObservabilityTraces(TypedDict, total=False):
 
 class Observability(TypedDict, total=False):
     """Observability settings for the Worker."""
+
+    agents: Optional[ObservabilityAgents]
+    """Agents observability settings for the Worker."""
 
     enabled: bool
     """Whether observability is enabled for the Worker."""
@@ -203,6 +221,19 @@ class PreviewsBaseConfigLimits(TypedDict, total=False):
     """The number of subrequests this Worker can make per request."""
 
 
+class PreviewsBaseConfigObservabilityAgents(TypedDict, total=False):
+    """Agents observability settings for the Worker."""
+
+    enabled: bool
+    """Whether Agents observability is enabled for the Worker."""
+
+    head_sampling_rate: float
+    """The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%)."""
+
+    persist: bool
+    """Whether Agents observability data is persisted for the Worker."""
+
+
 class PreviewsBaseConfigObservabilityIssues(TypedDict, total=False):
     """Real-time Issues settings for the Worker."""
 
@@ -260,6 +291,9 @@ class PreviewsBaseConfigObservabilityTraces(TypedDict, total=False):
 
 class PreviewsBaseConfigObservability(TypedDict, total=False):
     """Observability settings used when creating new Previews."""
+
+    agents: Optional[PreviewsBaseConfigObservabilityAgents]
+    """Agents observability settings for the Worker."""
 
     enabled: bool
     """Whether observability is enabled for the Worker."""

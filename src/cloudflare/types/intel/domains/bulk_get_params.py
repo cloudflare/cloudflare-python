@@ -24,6 +24,14 @@ class BulkGetParams(TypedDict, total=False):
     deprecated `skip_ranking` (see below).
     """
 
+    skip_dns: bool
+    """Skip the DNS resolution-history lookup for faster responses.
+
+    Defaults to `false`. Set to `true` if you only need categorization data; no DNS
+    resolution history is returned for any domain. Matches the `skip_dns` parameter
+    on `/intel/domain`.
+    """
+
     skip_ranking: bool
     """
     **Deprecated.** Previously controlled whether the ranking lookup was skipped

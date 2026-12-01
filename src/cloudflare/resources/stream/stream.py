@@ -244,7 +244,8 @@ class StreamResource(SyncAPIResource):
           upload_metadata: Comma-separated key-value pairs following the TUS protocol specification. Values
               are Base-64 encoded. Supported keys: `name`, `requiresignedurls`,
               `allowedorigins`, `thumbnailtimestamppct`, `watermark`, `scheduleddeletion`,
-              `maxdurationseconds`.
+              `maxdurationseconds`, `encodingmode`. `encodingmode` accepts `default` or
+              `previewFirst`.
 
           extra_headers: Send extra headers
 
@@ -692,7 +693,8 @@ class AsyncStreamResource(AsyncAPIResource):
           upload_metadata: Comma-separated key-value pairs following the TUS protocol specification. Values
               are Base-64 encoded. Supported keys: `name`, `requiresignedurls`,
               `allowedorigins`, `thumbnailtimestamppct`, `watermark`, `scheduleddeletion`,
-              `maxdurationseconds`.
+              `maxdurationseconds`, `encodingmode`. `encodingmode` accepts `default` or
+              `previewFirst`.
 
           extra_headers: Send extra headers
 

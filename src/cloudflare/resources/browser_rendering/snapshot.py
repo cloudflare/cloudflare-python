@@ -83,10 +83,19 @@ class SnapshotResource(SyncAPIResource):
         authenticate: snapshot_create_params.Variant0Authenticate | Omit = omit,
         best_attempt: bool | Omit = omit,
         cookies: Iterable[snapshot_create_params.Variant0Cookie] | Omit = omit,
+        custom_ai: Iterable[snapshot_create_params.Variant0CustomAI] | Omit = omit,
+        elements: Iterable[snapshot_create_params.Variant0Element] | Omit = omit,
         emulate_media_type: str | Omit = omit,
-        formats: List[Literal["content", "screenshot", "markdown", "accessibilityTree"]] | Omit = omit,
+        exclude_external_links: bool | Omit = omit,
+        formats: List[
+            Literal["content", "screenshot", "markdown", "accessibilityTree", "pdf", "links", "scrape", "json"]
+        ]
+        | Omit = omit,
         goto_options: snapshot_create_params.Variant0GotoOptions | Omit = omit,
         html: str | Omit = omit,
+        interesting_only: bool | Omit = omit,
+        pdf_options: snapshot_create_params.Variant0PDFOptions | Omit = omit,
+        prompt: str | Omit = omit,
         reject_request_pattern: SequenceNotStr[str] | Omit = omit,
         reject_resource_types: List[
             Literal[
@@ -111,11 +120,16 @@ class SnapshotResource(SyncAPIResource):
             ]
         ]
         | Omit = omit,
+        response_format: snapshot_create_params.Variant0ResponseFormat | Omit = omit,
+        root: str | Omit = omit,
         screenshot_options: snapshot_create_params.Variant0ScreenshotOptions | Omit = omit,
+        scroll_page: bool | Omit = omit,
+        selector: str | Omit = omit,
         set_extra_http_headers: Dict[str, str] | Omit = omit,
         set_java_script_enabled: bool | Omit = omit,
         user_agent: str | Omit = omit,
         viewport: snapshot_create_params.Variant0Viewport | Omit = omit,
+        visible_links_only: bool | Omit = omit,
         wait_for_selector: snapshot_create_params.Variant0WaitForSelector | Omit = omit,
         wait_for_timeout: float | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -125,11 +139,16 @@ class SnapshotResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[SnapshotCreateResponse]:
-        """Returns the page's HTML content and screenshot.
-
-        Control page loading with
-        `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`,
-        `fullPage`, `clip` and others.
+        """
+        Capture at least two formats from one prepared page: HTML, screenshot, Markdown,
+        accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and
+        screenshot. Format-specific options use the same fields as standalone actions.
+        Scrape requires elements. An origin 304 returns HTTP 200 with an empty result
+        and meta.status 304, without captures or AI work, and is not cached. JSON
+        snapshots share one actionTimeout budget across navigation, captures, retries,
+        and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain
+        existing timeout behavior. Formats use a fixed capture order, not array order; a
+        live page may change between captures. Any format failure fails the request.
 
         Args:
           account_id: Account ID.
@@ -159,7 +178,13 @@ class SnapshotResource(SyncAPIResource):
 
           cookies: Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
 
+          custom_ai: Optional list of custom AI models to use for the request. The models will be
+              tried in the order provided, and in case a model returns an error, the next one
+              will be used as fallback.
+
           goto_options: Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+
+          pdf_options: Check [options](https://pptr.dev/api/puppeteer.pdfoptions).
 
           reject_request_pattern: Block undesired requests that match the provided regex patterns, eg.
               '/^.\\**\\..(css)'.
@@ -222,9 +247,18 @@ class SnapshotResource(SyncAPIResource):
         authenticate: snapshot_create_params.Variant1Authenticate | Omit = omit,
         best_attempt: bool | Omit = omit,
         cookies: Iterable[snapshot_create_params.Variant1Cookie] | Omit = omit,
+        custom_ai: Iterable[snapshot_create_params.Variant1CustomAI] | Omit = omit,
+        elements: Iterable[snapshot_create_params.Variant1Element] | Omit = omit,
         emulate_media_type: str | Omit = omit,
-        formats: List[Literal["content", "screenshot", "markdown", "accessibilityTree"]] | Omit = omit,
+        exclude_external_links: bool | Omit = omit,
+        formats: List[
+            Literal["content", "screenshot", "markdown", "accessibilityTree", "pdf", "links", "scrape", "json"]
+        ]
+        | Omit = omit,
         goto_options: snapshot_create_params.Variant1GotoOptions | Omit = omit,
+        interesting_only: bool | Omit = omit,
+        pdf_options: snapshot_create_params.Variant1PDFOptions | Omit = omit,
+        prompt: str | Omit = omit,
         reject_request_pattern: SequenceNotStr[str] | Omit = omit,
         reject_resource_types: List[
             Literal[
@@ -249,12 +283,17 @@ class SnapshotResource(SyncAPIResource):
             ]
         ]
         | Omit = omit,
+        response_format: snapshot_create_params.Variant1ResponseFormat | Omit = omit,
+        root: str | Omit = omit,
         screenshot_options: snapshot_create_params.Variant1ScreenshotOptions | Omit = omit,
+        scroll_page: bool | Omit = omit,
+        selector: str | Omit = omit,
         set_extra_http_headers: Dict[str, str] | Omit = omit,
         set_java_script_enabled: bool | Omit = omit,
         url: str | Omit = omit,
         user_agent: str | Omit = omit,
         viewport: snapshot_create_params.Variant1Viewport | Omit = omit,
+        visible_links_only: bool | Omit = omit,
         wait_for_selector: snapshot_create_params.Variant1WaitForSelector | Omit = omit,
         wait_for_timeout: float | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -264,11 +303,16 @@ class SnapshotResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[SnapshotCreateResponse]:
-        """Returns the page's HTML content and screenshot.
-
-        Control page loading with
-        `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`,
-        `fullPage`, `clip` and others.
+        """
+        Capture at least two formats from one prepared page: HTML, screenshot, Markdown,
+        accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and
+        screenshot. Format-specific options use the same fields as standalone actions.
+        Scrape requires elements. An origin 304 returns HTTP 200 with an empty result
+        and meta.status 304, without captures or AI work, and is not cached. JSON
+        snapshots share one actionTimeout budget across navigation, captures, retries,
+        and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain
+        existing timeout behavior. Formats use a fixed capture order, not array order; a
+        live page may change between captures. Any format failure fails the request.
 
         Args:
           account_id: Account ID.
@@ -298,7 +342,13 @@ class SnapshotResource(SyncAPIResource):
 
           cookies: Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
 
+          custom_ai: Optional list of custom AI models to use for the request. The models will be
+              tried in the order provided, and in case a model returns an error, the next one
+              will be used as fallback.
+
           goto_options: Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+
+          pdf_options: Check [options](https://pptr.dev/api/puppeteer.pdfoptions).
 
           reject_request_pattern: Block undesired requests that match the provided regex patterns, eg.
               '/^.\\**\\..(css)'.
@@ -369,12 +419,27 @@ class SnapshotResource(SyncAPIResource):
         cookies: Iterable[snapshot_create_params.Variant0Cookie]
         | Iterable[snapshot_create_params.Variant1Cookie]
         | Omit = omit,
+        custom_ai: Iterable[snapshot_create_params.Variant0CustomAI]
+        | Iterable[snapshot_create_params.Variant1CustomAI]
+        | Omit = omit,
+        elements: Iterable[snapshot_create_params.Variant0Element]
+        | Iterable[snapshot_create_params.Variant1Element]
+        | Omit = omit,
         emulate_media_type: str | Omit = omit,
-        formats: List[Literal["content", "screenshot", "markdown", "accessibilityTree"]] | Omit = omit,
+        exclude_external_links: bool | Omit = omit,
+        formats: List[
+            Literal["content", "screenshot", "markdown", "accessibilityTree", "pdf", "links", "scrape", "json"]
+        ]
+        | Omit = omit,
         goto_options: snapshot_create_params.Variant0GotoOptions
         | snapshot_create_params.Variant1GotoOptions
         | Omit = omit,
         html: str | Omit = omit,
+        interesting_only: bool | Omit = omit,
+        pdf_options: snapshot_create_params.Variant0PDFOptions
+        | snapshot_create_params.Variant1PDFOptions
+        | Omit = omit,
+        prompt: str | Omit = omit,
         reject_request_pattern: SequenceNotStr[str] | Omit = omit,
         reject_resource_types: List[
             Literal[
@@ -399,13 +464,20 @@ class SnapshotResource(SyncAPIResource):
             ]
         ]
         | Omit = omit,
+        response_format: snapshot_create_params.Variant0ResponseFormat
+        | snapshot_create_params.Variant1ResponseFormat
+        | Omit = omit,
+        root: str | Omit = omit,
         screenshot_options: snapshot_create_params.Variant0ScreenshotOptions
         | snapshot_create_params.Variant1ScreenshotOptions
         | Omit = omit,
+        scroll_page: bool | Omit = omit,
+        selector: str | Omit = omit,
         set_extra_http_headers: Dict[str, str] | Omit = omit,
         set_java_script_enabled: bool | Omit = omit,
         user_agent: str | Omit = omit,
         viewport: snapshot_create_params.Variant0Viewport | snapshot_create_params.Variant1Viewport | Omit = omit,
+        visible_links_only: bool | Omit = omit,
         wait_for_selector: snapshot_create_params.Variant0WaitForSelector
         | snapshot_create_params.Variant1WaitForSelector
         | Omit = omit,
@@ -432,17 +504,28 @@ class SnapshotResource(SyncAPIResource):
                     "authenticate": authenticate,
                     "best_attempt": best_attempt,
                     "cookies": cookies,
+                    "custom_ai": custom_ai,
+                    "elements": elements,
                     "emulate_media_type": emulate_media_type,
+                    "exclude_external_links": exclude_external_links,
                     "formats": formats,
                     "goto_options": goto_options,
                     "html": html,
+                    "interesting_only": interesting_only,
+                    "pdf_options": pdf_options,
+                    "prompt": prompt,
                     "reject_request_pattern": reject_request_pattern,
                     "reject_resource_types": reject_resource_types,
+                    "response_format": response_format,
+                    "root": root,
                     "screenshot_options": screenshot_options,
+                    "scroll_page": scroll_page,
+                    "selector": selector,
                     "set_extra_http_headers": set_extra_http_headers,
                     "set_java_script_enabled": set_java_script_enabled,
                     "user_agent": user_agent,
                     "viewport": viewport,
+                    "visible_links_only": visible_links_only,
                     "wait_for_selector": wait_for_selector,
                     "wait_for_timeout": wait_for_timeout,
                 },
@@ -524,10 +607,19 @@ class AsyncSnapshotResource(AsyncAPIResource):
         authenticate: snapshot_create_params.Variant0Authenticate | Omit = omit,
         best_attempt: bool | Omit = omit,
         cookies: Iterable[snapshot_create_params.Variant0Cookie] | Omit = omit,
+        custom_ai: Iterable[snapshot_create_params.Variant0CustomAI] | Omit = omit,
+        elements: Iterable[snapshot_create_params.Variant0Element] | Omit = omit,
         emulate_media_type: str | Omit = omit,
-        formats: List[Literal["content", "screenshot", "markdown", "accessibilityTree"]] | Omit = omit,
+        exclude_external_links: bool | Omit = omit,
+        formats: List[
+            Literal["content", "screenshot", "markdown", "accessibilityTree", "pdf", "links", "scrape", "json"]
+        ]
+        | Omit = omit,
         goto_options: snapshot_create_params.Variant0GotoOptions | Omit = omit,
         html: str | Omit = omit,
+        interesting_only: bool | Omit = omit,
+        pdf_options: snapshot_create_params.Variant0PDFOptions | Omit = omit,
+        prompt: str | Omit = omit,
         reject_request_pattern: SequenceNotStr[str] | Omit = omit,
         reject_resource_types: List[
             Literal[
@@ -552,11 +644,16 @@ class AsyncSnapshotResource(AsyncAPIResource):
             ]
         ]
         | Omit = omit,
+        response_format: snapshot_create_params.Variant0ResponseFormat | Omit = omit,
+        root: str | Omit = omit,
         screenshot_options: snapshot_create_params.Variant0ScreenshotOptions | Omit = omit,
+        scroll_page: bool | Omit = omit,
+        selector: str | Omit = omit,
         set_extra_http_headers: Dict[str, str] | Omit = omit,
         set_java_script_enabled: bool | Omit = omit,
         user_agent: str | Omit = omit,
         viewport: snapshot_create_params.Variant0Viewport | Omit = omit,
+        visible_links_only: bool | Omit = omit,
         wait_for_selector: snapshot_create_params.Variant0WaitForSelector | Omit = omit,
         wait_for_timeout: float | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -566,11 +663,16 @@ class AsyncSnapshotResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[SnapshotCreateResponse]:
-        """Returns the page's HTML content and screenshot.
-
-        Control page loading with
-        `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`,
-        `fullPage`, `clip` and others.
+        """
+        Capture at least two formats from one prepared page: HTML, screenshot, Markdown,
+        accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and
+        screenshot. Format-specific options use the same fields as standalone actions.
+        Scrape requires elements. An origin 304 returns HTTP 200 with an empty result
+        and meta.status 304, without captures or AI work, and is not cached. JSON
+        snapshots share one actionTimeout budget across navigation, captures, retries,
+        and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain
+        existing timeout behavior. Formats use a fixed capture order, not array order; a
+        live page may change between captures. Any format failure fails the request.
 
         Args:
           account_id: Account ID.
@@ -600,7 +702,13 @@ class AsyncSnapshotResource(AsyncAPIResource):
 
           cookies: Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
 
+          custom_ai: Optional list of custom AI models to use for the request. The models will be
+              tried in the order provided, and in case a model returns an error, the next one
+              will be used as fallback.
+
           goto_options: Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+
+          pdf_options: Check [options](https://pptr.dev/api/puppeteer.pdfoptions).
 
           reject_request_pattern: Block undesired requests that match the provided regex patterns, eg.
               '/^.\\**\\..(css)'.
@@ -663,9 +771,18 @@ class AsyncSnapshotResource(AsyncAPIResource):
         authenticate: snapshot_create_params.Variant1Authenticate | Omit = omit,
         best_attempt: bool | Omit = omit,
         cookies: Iterable[snapshot_create_params.Variant1Cookie] | Omit = omit,
+        custom_ai: Iterable[snapshot_create_params.Variant1CustomAI] | Omit = omit,
+        elements: Iterable[snapshot_create_params.Variant1Element] | Omit = omit,
         emulate_media_type: str | Omit = omit,
-        formats: List[Literal["content", "screenshot", "markdown", "accessibilityTree"]] | Omit = omit,
+        exclude_external_links: bool | Omit = omit,
+        formats: List[
+            Literal["content", "screenshot", "markdown", "accessibilityTree", "pdf", "links", "scrape", "json"]
+        ]
+        | Omit = omit,
         goto_options: snapshot_create_params.Variant1GotoOptions | Omit = omit,
+        interesting_only: bool | Omit = omit,
+        pdf_options: snapshot_create_params.Variant1PDFOptions | Omit = omit,
+        prompt: str | Omit = omit,
         reject_request_pattern: SequenceNotStr[str] | Omit = omit,
         reject_resource_types: List[
             Literal[
@@ -690,12 +807,17 @@ class AsyncSnapshotResource(AsyncAPIResource):
             ]
         ]
         | Omit = omit,
+        response_format: snapshot_create_params.Variant1ResponseFormat | Omit = omit,
+        root: str | Omit = omit,
         screenshot_options: snapshot_create_params.Variant1ScreenshotOptions | Omit = omit,
+        scroll_page: bool | Omit = omit,
+        selector: str | Omit = omit,
         set_extra_http_headers: Dict[str, str] | Omit = omit,
         set_java_script_enabled: bool | Omit = omit,
         url: str | Omit = omit,
         user_agent: str | Omit = omit,
         viewport: snapshot_create_params.Variant1Viewport | Omit = omit,
+        visible_links_only: bool | Omit = omit,
         wait_for_selector: snapshot_create_params.Variant1WaitForSelector | Omit = omit,
         wait_for_timeout: float | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -705,11 +827,16 @@ class AsyncSnapshotResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[SnapshotCreateResponse]:
-        """Returns the page's HTML content and screenshot.
-
-        Control page loading with
-        `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`,
-        `fullPage`, `clip` and others.
+        """
+        Capture at least two formats from one prepared page: HTML, screenshot, Markdown,
+        accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and
+        screenshot. Format-specific options use the same fields as standalone actions.
+        Scrape requires elements. An origin 304 returns HTTP 200 with an empty result
+        and meta.status 304, without captures or AI work, and is not cached. JSON
+        snapshots share one actionTimeout budget across navigation, captures, retries,
+        and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain
+        existing timeout behavior. Formats use a fixed capture order, not array order; a
+        live page may change between captures. Any format failure fails the request.
 
         Args:
           account_id: Account ID.
@@ -739,7 +866,13 @@ class AsyncSnapshotResource(AsyncAPIResource):
 
           cookies: Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
 
+          custom_ai: Optional list of custom AI models to use for the request. The models will be
+              tried in the order provided, and in case a model returns an error, the next one
+              will be used as fallback.
+
           goto_options: Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+
+          pdf_options: Check [options](https://pptr.dev/api/puppeteer.pdfoptions).
 
           reject_request_pattern: Block undesired requests that match the provided regex patterns, eg.
               '/^.\\**\\..(css)'.
@@ -810,12 +943,27 @@ class AsyncSnapshotResource(AsyncAPIResource):
         cookies: Iterable[snapshot_create_params.Variant0Cookie]
         | Iterable[snapshot_create_params.Variant1Cookie]
         | Omit = omit,
+        custom_ai: Iterable[snapshot_create_params.Variant0CustomAI]
+        | Iterable[snapshot_create_params.Variant1CustomAI]
+        | Omit = omit,
+        elements: Iterable[snapshot_create_params.Variant0Element]
+        | Iterable[snapshot_create_params.Variant1Element]
+        | Omit = omit,
         emulate_media_type: str | Omit = omit,
-        formats: List[Literal["content", "screenshot", "markdown", "accessibilityTree"]] | Omit = omit,
+        exclude_external_links: bool | Omit = omit,
+        formats: List[
+            Literal["content", "screenshot", "markdown", "accessibilityTree", "pdf", "links", "scrape", "json"]
+        ]
+        | Omit = omit,
         goto_options: snapshot_create_params.Variant0GotoOptions
         | snapshot_create_params.Variant1GotoOptions
         | Omit = omit,
         html: str | Omit = omit,
+        interesting_only: bool | Omit = omit,
+        pdf_options: snapshot_create_params.Variant0PDFOptions
+        | snapshot_create_params.Variant1PDFOptions
+        | Omit = omit,
+        prompt: str | Omit = omit,
         reject_request_pattern: SequenceNotStr[str] | Omit = omit,
         reject_resource_types: List[
             Literal[
@@ -840,13 +988,20 @@ class AsyncSnapshotResource(AsyncAPIResource):
             ]
         ]
         | Omit = omit,
+        response_format: snapshot_create_params.Variant0ResponseFormat
+        | snapshot_create_params.Variant1ResponseFormat
+        | Omit = omit,
+        root: str | Omit = omit,
         screenshot_options: snapshot_create_params.Variant0ScreenshotOptions
         | snapshot_create_params.Variant1ScreenshotOptions
         | Omit = omit,
+        scroll_page: bool | Omit = omit,
+        selector: str | Omit = omit,
         set_extra_http_headers: Dict[str, str] | Omit = omit,
         set_java_script_enabled: bool | Omit = omit,
         user_agent: str | Omit = omit,
         viewport: snapshot_create_params.Variant0Viewport | snapshot_create_params.Variant1Viewport | Omit = omit,
+        visible_links_only: bool | Omit = omit,
         wait_for_selector: snapshot_create_params.Variant0WaitForSelector
         | snapshot_create_params.Variant1WaitForSelector
         | Omit = omit,
@@ -873,17 +1028,28 @@ class AsyncSnapshotResource(AsyncAPIResource):
                     "authenticate": authenticate,
                     "best_attempt": best_attempt,
                     "cookies": cookies,
+                    "custom_ai": custom_ai,
+                    "elements": elements,
                     "emulate_media_type": emulate_media_type,
+                    "exclude_external_links": exclude_external_links,
                     "formats": formats,
                     "goto_options": goto_options,
                     "html": html,
+                    "interesting_only": interesting_only,
+                    "pdf_options": pdf_options,
+                    "prompt": prompt,
                     "reject_request_pattern": reject_request_pattern,
                     "reject_resource_types": reject_resource_types,
+                    "response_format": response_format,
+                    "root": root,
                     "screenshot_options": screenshot_options,
+                    "scroll_page": scroll_page,
+                    "selector": selector,
                     "set_extra_http_headers": set_extra_http_headers,
                     "set_java_script_enabled": set_java_script_enabled,
                     "user_agent": user_agent,
                     "viewport": viewport,
+                    "visible_links_only": visible_links_only,
                     "wait_for_selector": wait_for_selector,
                     "wait_for_timeout": wait_for_timeout,
                 },

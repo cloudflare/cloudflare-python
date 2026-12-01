@@ -54,6 +54,7 @@ class SearchResource(SyncAPIResource):
                 "ADM1S",
                 "ASNS",
                 "BOTS",
+                "BOT_OPERATORS",
                 "CERTIFICATE_AUTHORITIES",
                 "CERTIFICATE_LOGS",
                 "ORIGINS",
@@ -72,6 +73,7 @@ class SearchResource(SyncAPIResource):
                 "ADM1S",
                 "ASNS",
                 "BOTS",
+                "BOT_OPERATORS",
                 "CERTIFICATE_AUTHORITIES",
                 "CERTIFICATE_LOGS",
                 "ORIGINS",
@@ -94,11 +96,12 @@ class SearchResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SearchGlobalResponse:
         """
-        Searches for locations, autonomous systems, reports, bots, certificate logs,
-        certificate authorities, industries and verticals. Location names can be
-        localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag
-        (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported
-        (e.g., `pt-PT,pt;q=0.9,en;q=0.8`).
+        Searches for locations, autonomous systems, reports, bots, bot operators,
+        certificate logs, certificate authorities, industries and verticals. Location
+        names can be localized by sending an `Accept-Language` HTTP header with a BCP 47
+        language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is
+        supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include
+        an `entity` with details about the matched entity.
 
         Args:
           query: String used to perform the search operation.
@@ -174,6 +177,7 @@ class AsyncSearchResource(AsyncAPIResource):
                 "ADM1S",
                 "ASNS",
                 "BOTS",
+                "BOT_OPERATORS",
                 "CERTIFICATE_AUTHORITIES",
                 "CERTIFICATE_LOGS",
                 "ORIGINS",
@@ -192,6 +196,7 @@ class AsyncSearchResource(AsyncAPIResource):
                 "ADM1S",
                 "ASNS",
                 "BOTS",
+                "BOT_OPERATORS",
                 "CERTIFICATE_AUTHORITIES",
                 "CERTIFICATE_LOGS",
                 "ORIGINS",
@@ -214,11 +219,12 @@ class AsyncSearchResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SearchGlobalResponse:
         """
-        Searches for locations, autonomous systems, reports, bots, certificate logs,
-        certificate authorities, industries and verticals. Location names can be
-        localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag
-        (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported
-        (e.g., `pt-PT,pt;q=0.9,en;q=0.8`).
+        Searches for locations, autonomous systems, reports, bots, bot operators,
+        certificate logs, certificate authorities, industries and verticals. Location
+        names can be localized by sending an `Accept-Language` HTTP header with a BCP 47
+        language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is
+        supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include
+        an `entity` with details about the matched entity.
 
         Args:
           query: String used to perform the search operation.

@@ -50,8 +50,7 @@ class WebhooksResource(SyncAPIResource):
         self,
         *,
         account_id: str,
-        body_notification_url_1: str | Omit = omit,
-        body_notification_url_2: str | Omit = omit,
+        notification_url: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -65,9 +64,7 @@ class WebhooksResource(SyncAPIResource):
         Args:
           account_id: The account identifier tag.
 
-          body_notification_url_1: The URL where webhooks will be sent.
-
-          body_notification_url_2: The URL where webhooks will be sent.
+          notification_url: The URL where webhooks will be sent.
 
           extra_headers: Send extra headers
 
@@ -81,13 +78,7 @@ class WebhooksResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         return self._put(
             path_template("/accounts/{account_id}/stream/webhook", account_id=account_id),
-            body=maybe_transform(
-                {
-                    "body_notification_url_1": body_notification_url_1,
-                    "body_notification_url_2": body_notification_url_2,
-                },
-                webhook_update_params.WebhookUpdateParams,
-            ),
+            body=maybe_transform({"notification_url": notification_url}, webhook_update_params.WebhookUpdateParams),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -201,8 +192,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         self,
         *,
         account_id: str,
-        body_notification_url_1: str | Omit = omit,
-        body_notification_url_2: str | Omit = omit,
+        notification_url: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -216,9 +206,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         Args:
           account_id: The account identifier tag.
 
-          body_notification_url_1: The URL where webhooks will be sent.
-
-          body_notification_url_2: The URL where webhooks will be sent.
+          notification_url: The URL where webhooks will be sent.
 
           extra_headers: Send extra headers
 
@@ -233,11 +221,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         return await self._put(
             path_template("/accounts/{account_id}/stream/webhook", account_id=account_id),
             body=await async_maybe_transform(
-                {
-                    "body_notification_url_1": body_notification_url_1,
-                    "body_notification_url_2": body_notification_url_2,
-                },
-                webhook_update_params.WebhookUpdateParams,
+                {"notification_url": notification_url}, webhook_update_params.WebhookUpdateParams
             ),
             options=make_request_options(
                 extra_headers=extra_headers,

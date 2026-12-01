@@ -144,8 +144,6 @@ class StepUnionMember3Error(BaseModel):
 
 
 class StepUnionMember3(BaseModel):
-    end: datetime
-
     error: Optional[StepUnionMember3Error] = None
 
     finished: bool
@@ -155,6 +153,8 @@ class StepUnionMember3(BaseModel):
     start: datetime
 
     type: Literal["waitForEvent"]
+
+    end: Optional[datetime] = None
 
     event_type: Optional[str] = None
 

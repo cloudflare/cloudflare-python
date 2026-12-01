@@ -98,6 +98,12 @@ class LogsResource(SyncAPIResource):
 
           model: Model filter.
 
+          page: Page number, from 1. A high page reads every page before it again. To read
+              further back in a listing sorted by created_at, ask for page 1 again with a
+              created_at lt filter set to the created_at of the last log returned. Logs in the
+              same millisecond as that log can be left out: to include them, set the filter 1
+              ms later and drop the logs already returned.
+
           search: Free-text search over log metadata.
 
           extra_headers: Send extra headers
@@ -504,6 +510,12 @@ class AsyncLogsResource(AsyncAPIResource):
           gateway_id: Unique identifier of the AI Gateway within the account.
 
           model: Model filter.
+
+          page: Page number, from 1. A high page reads every page before it again. To read
+              further back in a listing sorted by created_at, ask for page 1 again with a
+              created_at lt filter set to the created_at of the last log returned. Logs in the
+              same millisecond as that log can be left out: to include them, set the filter 1
+              ms later and drop the logs already returned.
 
           search: Free-text search over log metadata.
 

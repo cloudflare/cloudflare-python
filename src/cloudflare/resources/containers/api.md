@@ -1,5 +1,15 @@
 # Containers
 
+Types:
+
+```python
+from cloudflare.types.containers import ContainerUsageResponse
+```
+
+Methods:
+
+- <code title="get /accounts/{account_id}/containers/usage">client.containers.<a href="./src/cloudflare/resources/containers/containers.py">usage</a>(\*, account_id) -> <a href="./src/cloudflare/types/containers/container_usage_response.py">ContainerUsageResponse</a></code>
+
 ## Applications
 
 Types:

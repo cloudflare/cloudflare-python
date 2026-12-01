@@ -371,7 +371,10 @@ class AccessEndUserPropsOAuthConfiguration(TypedDict, total=False):
 
 class AccessEndUserPropsDestinationAccessEndUserPublicDestination(TypedDict, total=False):
     uri: Required[str]
-    """The public hostname and optional path to secure."""
+    """The public hostname and optional path to secure.
+
+    Non-ASCII whitespace in the path must be percent-encoded.
+    """
 
     overrides: Iterable[DestinationOverrideParam]
     """Rules that override how Access handles requests to this destination.
@@ -654,6 +657,7 @@ class SelfHostedApplicationDestinationPublicDestination(TypedDict, total=False):
 
     Public destinations' URIs can include a domain and path with
     [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+    Non-ASCII whitespace in the path must be percent-encoded.
     """
 
 
@@ -1568,6 +1572,7 @@ class BrowserSSHApplicationDestinationPublicDestination(TypedDict, total=False):
 
     Public destinations' URIs can include a domain and path with
     [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+    Non-ASCII whitespace in the path must be percent-encoded.
     """
 
 
@@ -2210,6 +2215,7 @@ class BrowserVNCApplicationDestinationPublicDestination(TypedDict, total=False):
 
     Public destinations' URIs can include a domain and path with
     [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+    Non-ASCII whitespace in the path must be percent-encoded.
     """
 
 
@@ -4086,6 +4092,7 @@ class BrowserRDPApplicationDestinationPublicDestination(TypedDict, total=False):
 
     Public destinations' URIs can include a domain and path with
     [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+    Non-ASCII whitespace in the path must be percent-encoded.
     """
 
 
@@ -4640,6 +4647,7 @@ class McpServerApplicationDestinationPublicDestination(TypedDict, total=False):
 
     Public destinations' URIs can include a domain and path with
     [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+    Non-ASCII whitespace in the path must be percent-encoded.
     """
 
 
@@ -5180,6 +5188,7 @@ class McpServerPortalApplicationDestinationPublicDestination(TypedDict, total=Fa
 
     Public destinations' URIs can include a domain and path with
     [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+    Non-ASCII whitespace in the path must be percent-encoded.
     """
 
 

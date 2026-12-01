@@ -79,6 +79,10 @@ class ByDatasetResource(SyncAPIResource):
 
           tag_uuid: Tag UUID.
 
+          page: Page number (default 1). page × pageSize may not exceed 10000.
+
+          page_size: Results per page (default 100, maximum 1000; larger values are clamped).
+
           related_event: Filter indicators by related event UUID(s). Multiple UUIDs can be provided by
               repeating the parameter.
 
@@ -181,6 +185,10 @@ class AsyncByDatasetResource(AsyncAPIResource):
           dataset_id: Dataset UUID.
 
           tag_uuid: Tag UUID.
+
+          page: Page number (default 1). page × pageSize may not exceed 10000.
+
+          page_size: Results per page (default 100, maximum 1000; larger values are clamped).
 
           related_event: Filter indicators by related event UUID(s). Multiple UUIDs can be provided by
               repeating the parameter.

@@ -39,6 +39,7 @@ class TestOriginCACertificates:
             hostnames=["example.com", "*.example.com", "sub.example.com"],
             request_type="origin-rsa",
             requested_validity=5475,
+            zone_id="023e105f4ecef8ad9ca31a8372d0c353",
         )
         assert_matches_type(Optional[OriginCACertificate], origin_ca_certificate, path=["response"])
 
@@ -85,8 +86,6 @@ class TestOriginCACertificates:
     def test_method_list_with_all_params(self, client: Cloudflare) -> None:
         origin_ca_certificate = client.origin_ca_certificates.list(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
-            limit=10,
-            offset=10,
             page=1,
             per_page=5,
         )
@@ -228,6 +227,7 @@ class TestAsyncOriginCACertificates:
             hostnames=["example.com", "*.example.com", "sub.example.com"],
             request_type="origin-rsa",
             requested_validity=5475,
+            zone_id="023e105f4ecef8ad9ca31a8372d0c353",
         )
         assert_matches_type(Optional[OriginCACertificate], origin_ca_certificate, path=["response"])
 
@@ -274,8 +274,6 @@ class TestAsyncOriginCACertificates:
     async def test_method_list_with_all_params(self, async_client: AsyncCloudflare) -> None:
         origin_ca_certificate = await async_client.origin_ca_certificates.list(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
-            limit=10,
-            offset=10,
             page=1,
             per_page=5,
         )

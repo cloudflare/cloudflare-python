@@ -53,6 +53,12 @@ class DefaultEditParams(TypedDict, total=False):
     reauthentication.
     """
 
+    enable_netbt: bool
+    """
+    Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+    interface. (Windows only). NetBT is disabled by default for security reasons.
+    """
+
     exclude: Iterable[SplitTunnelExcludeParam]
     """List of routes excluded in the WARP client's tunnel.
 
@@ -77,19 +83,15 @@ class DefaultEditParams(TypedDict, total=False):
     Both 'exclude' and 'include' cannot be set in the same request.
     """
 
-    lan_allow_minutes: float
+    lan_allow_minutes: Optional[float]
     """The amount of time in minutes a user is allowed access to their LAN.
 
     A value of 0 will allow LAN access until the next WARP reconnection, such as a
-    reboot or a laptop waking from sleep. Note that this field is omitted from the
-    response if null or unset.
+    reboot or a laptop waking from sleep. Set to null to unset.
     """
 
-    lan_allow_subnet_size: float
-    """The size of the subnet for the local access network.
-
-    Note that this field is omitted from the response if null or unset.
-    """
+    lan_allow_subnet_size: Optional[float]
+    """The size of the subnet for the local access network. Set to null to unset."""
 
     register_interface_ip_with_dns: bool
     """

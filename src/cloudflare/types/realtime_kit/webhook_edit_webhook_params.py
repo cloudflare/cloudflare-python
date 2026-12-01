@@ -16,6 +16,7 @@ class WebhookEditWebhookParams(TypedDict, total=False):
     """The app identifier tag."""
 
     enabled: bool
+    """Omit to keep the current value."""
 
     events: List[
         Literal[

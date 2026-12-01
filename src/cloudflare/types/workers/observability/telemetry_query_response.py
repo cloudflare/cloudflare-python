@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Dict, List, Union, Optional
+from typing import TYPE_CHECKING, Dict, List, Union, Optional
 from datetime import datetime
 from typing_extensions import Literal, Annotated, TypeAlias
 
@@ -47,10 +47,12 @@ __all__ = [
     "EventsEventMetadata",
     "EventsEventWorkers",
     "EventsEventWorkersUnionMember0",
+    "EventsEventWorkersUnionMember0Gateway",
     "EventsEventWorkersUnionMember0Preview",
     "EventsEventWorkersUnionMember0ScriptVersion",
     "EventsEventWorkersUnionMember1",
     "EventsEventWorkersUnionMember1DiagnosticsChannelEvent",
+    "EventsEventWorkersUnionMember1Gateway",
     "EventsEventWorkersUnionMember1Preview",
     "EventsEventWorkersUnionMember1ScriptVersion",
     "EventsField",
@@ -61,10 +63,12 @@ __all__ = [
     "InvocationMetadata",
     "InvocationWorkers",
     "InvocationWorkersUnionMember0",
+    "InvocationWorkersUnionMember0Gateway",
     "InvocationWorkersUnionMember0Preview",
     "InvocationWorkersUnionMember0ScriptVersion",
     "InvocationWorkersUnionMember1",
     "InvocationWorkersUnionMember1DiagnosticsChannelEvent",
+    "InvocationWorkersUnionMember1Gateway",
     "InvocationWorkersUnionMember1Preview",
     "InvocationWorkersUnionMember1ScriptVersion",
     "Trace",
@@ -839,6 +843,22 @@ class EventsEventMetadata(BaseModel):
     """Request URL that triggered the Worker invocation."""
 
 
+class EventsEventWorkersUnionMember0Gateway(BaseModel):
+    request_id: str = FieldInfo(alias="requestId")
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
+
+
 class EventsEventWorkersUnionMember0Preview(BaseModel):
     id: Optional[str] = None
 
@@ -881,6 +901,8 @@ class EventsEventWorkersUnionMember0(BaseModel):
 
     execution_model: Optional[Literal["durableObject", "stateless"]] = FieldInfo(alias="executionModel", default=None)
 
+    gateway: Optional[EventsEventWorkersUnionMember0Gateway] = None
+
     outcome: Optional[str] = None
 
     preview: Optional[EventsEventWorkersUnionMember0Preview] = None
@@ -904,6 +926,22 @@ class EventsEventWorkersUnionMember1DiagnosticsChannelEvent(BaseModel):
     message: str
 
     timestamp: float
+
+
+class EventsEventWorkersUnionMember1Gateway(BaseModel):
+    request_id: str = FieldInfo(alias="requestId")
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
 
 
 class EventsEventWorkersUnionMember1Preview(BaseModel):
@@ -959,6 +997,8 @@ class EventsEventWorkersUnionMember1(BaseModel):
     event: Optional[Dict[str, object]] = None
 
     execution_model: Optional[Literal["durableObject", "stateless"]] = FieldInfo(alias="executionModel", default=None)
+
+    gateway: Optional[EventsEventWorkersUnionMember1Gateway] = None
 
     preview: Optional[EventsEventWorkersUnionMember1Preview] = None
 
@@ -1226,6 +1266,22 @@ class InvocationMetadata(BaseModel):
     """Request URL that triggered the Worker invocation."""
 
 
+class InvocationWorkersUnionMember0Gateway(BaseModel):
+    request_id: str = FieldInfo(alias="requestId")
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
+
+
 class InvocationWorkersUnionMember0Preview(BaseModel):
     id: Optional[str] = None
 
@@ -1268,6 +1324,8 @@ class InvocationWorkersUnionMember0(BaseModel):
 
     execution_model: Optional[Literal["durableObject", "stateless"]] = FieldInfo(alias="executionModel", default=None)
 
+    gateway: Optional[InvocationWorkersUnionMember0Gateway] = None
+
     outcome: Optional[str] = None
 
     preview: Optional[InvocationWorkersUnionMember0Preview] = None
@@ -1291,6 +1349,22 @@ class InvocationWorkersUnionMember1DiagnosticsChannelEvent(BaseModel):
     message: str
 
     timestamp: float
+
+
+class InvocationWorkersUnionMember1Gateway(BaseModel):
+    request_id: str = FieldInfo(alias="requestId")
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
 
 
 class InvocationWorkersUnionMember1Preview(BaseModel):
@@ -1346,6 +1420,8 @@ class InvocationWorkersUnionMember1(BaseModel):
     event: Optional[Dict[str, object]] = None
 
     execution_model: Optional[Literal["durableObject", "stateless"]] = FieldInfo(alias="executionModel", default=None)
+
+    gateway: Optional[InvocationWorkersUnionMember1Gateway] = None
 
     preview: Optional[InvocationWorkersUnionMember1Preview] = None
 

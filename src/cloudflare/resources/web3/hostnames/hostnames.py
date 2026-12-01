@@ -75,7 +75,7 @@ class HostnamesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Hostname:
         """
-        Create Web3 Hostname
+        Creates a new Web3 hostname for serving decentralized web content.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -131,7 +131,7 @@ class HostnamesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncSinglePage[Hostname]:
         """
-        List Web3 Hostnames
+        Lists all Web3 hostnames configured for the zone.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -168,7 +168,7 @@ class HostnamesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[HostnameDeleteResponse]:
         """
-        Delete Web3 Hostname
+        Deletes a Web3 hostname and its configuration from the zone.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -214,7 +214,7 @@ class HostnamesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Hostname:
         """
-        Edit Web3 Hostname
+        Updates a Web3 hostname configuration.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -269,7 +269,8 @@ class HostnamesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Hostname:
         """
-        Web3 Hostname Details
+        Retrieves details for a specific Web3 hostname, including its target gateway and
+        DNSLink settings.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -341,7 +342,7 @@ class AsyncHostnamesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Hostname:
         """
-        Create Web3 Hostname
+        Creates a new Web3 hostname for serving decentralized web content.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -397,7 +398,7 @@ class AsyncHostnamesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[Hostname, AsyncSinglePage[Hostname]]:
         """
-        List Web3 Hostnames
+        Lists all Web3 hostnames configured for the zone.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -434,7 +435,7 @@ class AsyncHostnamesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[HostnameDeleteResponse]:
         """
-        Delete Web3 Hostname
+        Deletes a Web3 hostname and its configuration from the zone.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -480,7 +481,7 @@ class AsyncHostnamesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Hostname:
         """
-        Edit Web3 Hostname
+        Updates a Web3 hostname configuration.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -535,7 +536,8 @@ class AsyncHostnamesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Hostname:
         """
-        Web3 Hostname Details
+        Retrieves details for a specific Web3 hostname, including its target gateway and
+        DNSLink settings.
 
         Args:
           zone_id: Specify the identifier of the hostname.

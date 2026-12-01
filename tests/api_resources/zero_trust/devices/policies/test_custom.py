@@ -52,6 +52,7 @@ class TestCustom:
                 }
             ],
             enable_device_credential_authentication=False,
+            enable_netbt=False,
             enabled=True,
             exclude=[
                 {
@@ -60,6 +61,13 @@ class TestCustom:
                 }
             ],
             exclude_office_ips=True,
+            fallback_domains=[
+                {
+                    "suffix": "example.com",
+                    "description": "Domain bypass for local development",
+                    "dns_server": ["1.1.1.1"],
+                }
+            ],
             global_acceleration={
                 "api_endpoints": ["198.51.100.1:443"],
                 "enabled": True,
@@ -261,6 +269,7 @@ class TestCustom:
                 }
             ],
             enable_device_credential_authentication=False,
+            enable_netbt=False,
             enabled=True,
             exclude=[
                 {
@@ -440,6 +449,7 @@ class TestAsyncCustom:
                 }
             ],
             enable_device_credential_authentication=False,
+            enable_netbt=False,
             enabled=True,
             exclude=[
                 {
@@ -448,6 +458,13 @@ class TestAsyncCustom:
                 }
             ],
             exclude_office_ips=True,
+            fallback_domains=[
+                {
+                    "suffix": "example.com",
+                    "description": "Domain bypass for local development",
+                    "dns_server": ["1.1.1.1"],
+                }
+            ],
             global_acceleration={
                 "api_endpoints": ["198.51.100.1:443"],
                 "enabled": True,
@@ -649,6 +666,7 @@ class TestAsyncCustom:
                 }
             ],
             enable_device_credential_authentication=False,
+            enable_netbt=False,
             enabled=True,
             exclude=[
                 {

@@ -4432,7 +4432,7 @@ class TestApplications:
             exact=True,
             name="name",
             page=0,
-            per_page=1000,
+            per_page=1,
             search="search",
             target_attributes="target_attributes",
         )
@@ -9092,7 +9092,7 @@ class TestAsyncApplications:
             exact=True,
             name="name",
             page=0,
-            per_page=1000,
+            per_page=1,
             search="search",
             target_attributes="target_attributes",
         )

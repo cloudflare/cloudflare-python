@@ -17,7 +17,7 @@ from ...._response import (
     async_to_streamed_response_wrapper,
 )
 from ...._wrappers import ResultWrapper
-from ....pagination import SyncSinglePage, AsyncSinglePage
+from ....pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
 from ...._base_client import AsyncPaginator, make_request_options
 from ....types.zero_trust.networks import (
     virtual_network_edit_params,
@@ -118,13 +118,15 @@ class VirtualNetworksResource(SyncAPIResource):
         is_default_network: bool | Omit = omit,
         is_deleted: bool | Omit = omit,
         name: str | Omit = omit,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncSinglePage[VirtualNetwork]:
+    ) -> SyncV4PagePaginationArray[VirtualNetwork]:
         """
         Lists and filters virtual networks in an account.
 
@@ -144,6 +146,10 @@ class VirtualNetworksResource(SyncAPIResource):
 
           name: A user-friendly name for the virtual network.
 
+          page: Page number of paginated results, starting at 1. Defaults to 1.
+
+          per_page: Number of virtual networks per page, up to 1000. Defaults to 1000.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -156,7 +162,7 @@ class VirtualNetworksResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         return self._get_api_list(
             path_template("/accounts/{account_id}/teamnet/virtual_networks", account_id=account_id),
-            page=SyncSinglePage[VirtualNetwork],
+            page=SyncV4PagePaginationArray[VirtualNetwork],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -169,6 +175,8 @@ class VirtualNetworksResource(SyncAPIResource):
                         "is_default_network": is_default_network,
                         "is_deleted": is_deleted,
                         "name": name,
+                        "page": page,
+                        "per_page": per_page,
                     },
                     virtual_network_list_params.VirtualNetworkListParams,
                 ),
@@ -427,13 +435,15 @@ class AsyncVirtualNetworksResource(AsyncAPIResource):
         is_default_network: bool | Omit = omit,
         is_deleted: bool | Omit = omit,
         name: str | Omit = omit,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[VirtualNetwork, AsyncSinglePage[VirtualNetwork]]:
+    ) -> AsyncPaginator[VirtualNetwork, AsyncV4PagePaginationArray[VirtualNetwork]]:
         """
         Lists and filters virtual networks in an account.
 
@@ -453,6 +463,10 @@ class AsyncVirtualNetworksResource(AsyncAPIResource):
 
           name: A user-friendly name for the virtual network.
 
+          page: Page number of paginated results, starting at 1. Defaults to 1.
+
+          per_page: Number of virtual networks per page, up to 1000. Defaults to 1000.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -465,7 +479,7 @@ class AsyncVirtualNetworksResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         return self._get_api_list(
             path_template("/accounts/{account_id}/teamnet/virtual_networks", account_id=account_id),
-            page=AsyncSinglePage[VirtualNetwork],
+            page=AsyncV4PagePaginationArray[VirtualNetwork],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -478,6 +492,8 @@ class AsyncVirtualNetworksResource(AsyncAPIResource):
                         "is_default_network": is_default_network,
                         "is_deleted": is_deleted,
                         "name": name,
+                        "page": page,
+                        "per_page": per_page,
                     },
                     virtual_network_list_params.VirtualNetworkListParams,
                 ),

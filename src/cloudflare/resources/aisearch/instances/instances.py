@@ -106,7 +106,7 @@ class InstancesResource(SyncAPIResource):
         source_params: Optional[instance_create_params.SourceParams] | Omit = omit,
         sync_interval: Literal[900, 1800, 3600, 7200, 14400, 21600, 43200, 86400] | Omit = omit,
         token_id: str | Omit = omit,
-        type: Optional[Literal["r2", "web-crawler"]] | Omit = omit,
+        type: Optional[Literal["r2", "web-crawler", "d1"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -146,13 +146,18 @@ class InstancesResource(SyncAPIResource):
 
           score_threshold: Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
 
+          source: The R2 bucket name for r2, the website URL for web-crawler, or the D1 database
+              ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1
+              Read permission. The d1 database cannot be changed after creation.
+
           sync_interval: Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800
               (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h).
               Defaults to 86400 (24h).
 
           type: Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer
               web-crawler and existing R2 bucket names infer r2. A missing or blank source
-              without a type uses managed upload-only storage.
+              without a type uses managed upload-only storage. d1 is never inferred; it
+              indexes the rows returned by source_params.d1.query.
 
           extra_headers: Send extra headers
 
@@ -279,9 +284,21 @@ class InstancesResource(SyncAPIResource):
 
           score_threshold: Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
 
+          source: The R2 bucket name for r2, the website URL for web-crawler, or the D1 database
+              ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1
+              Read permission. The d1 database cannot be changed after creation.
+
+          summarization: Deprecated and ignored during indexing and search; changing it still re-indexes
+              existing files on the next sync. Use indexing_options.file_summary instead.
+
+          summarization_model: Deprecated and ignored during indexing and search; changing it still re-indexes
+              existing files on the next sync. Use indexing_options.file_summary instead.
+
           sync_interval: Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800
               (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h).
               Defaults to 86400 (24h).
+
+          system_prompt_index_summarization: Deprecated and has no effect. Use indexing_options.file_summary instead.
 
           extra_headers: Send extra headers
 
@@ -746,7 +763,7 @@ class AsyncInstancesResource(AsyncAPIResource):
         source_params: Optional[instance_create_params.SourceParams] | Omit = omit,
         sync_interval: Literal[900, 1800, 3600, 7200, 14400, 21600, 43200, 86400] | Omit = omit,
         token_id: str | Omit = omit,
-        type: Optional[Literal["r2", "web-crawler"]] | Omit = omit,
+        type: Optional[Literal["r2", "web-crawler", "d1"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -786,13 +803,18 @@ class AsyncInstancesResource(AsyncAPIResource):
 
           score_threshold: Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
 
+          source: The R2 bucket name for r2, the website URL for web-crawler, or the D1 database
+              ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1
+              Read permission. The d1 database cannot be changed after creation.
+
           sync_interval: Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800
               (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h).
               Defaults to 86400 (24h).
 
           type: Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer
               web-crawler and existing R2 bucket names infer r2. A missing or blank source
-              without a type uses managed upload-only storage.
+              without a type uses managed upload-only storage. d1 is never inferred; it
+              indexes the rows returned by source_params.d1.query.
 
           extra_headers: Send extra headers
 
@@ -919,9 +941,21 @@ class AsyncInstancesResource(AsyncAPIResource):
 
           score_threshold: Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
 
+          source: The R2 bucket name for r2, the website URL for web-crawler, or the D1 database
+              ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1
+              Read permission. The d1 database cannot be changed after creation.
+
+          summarization: Deprecated and ignored during indexing and search; changing it still re-indexes
+              existing files on the next sync. Use indexing_options.file_summary instead.
+
+          summarization_model: Deprecated and ignored during indexing and search; changing it still re-indexes
+              existing files on the next sync. Use indexing_options.file_summary instead.
+
           sync_interval: Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800
               (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h).
               Defaults to 86400 (24h).
+
+          system_prompt_index_summarization: Deprecated and has no effect. Use indexing_options.file_summary instead.
 
           extra_headers: Send extra headers
 

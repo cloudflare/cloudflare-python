@@ -73,6 +73,7 @@ class VersionsResource(SyncAPIResource):
         compatibility_date: str | Omit = omit,
         compatibility_flags: SequenceNotStr[str] | Omit = omit,
         containers: Iterable[version_create_params.Container] | Omit = omit,
+        env: Dict[str, version_create_params.Env] | Omit = omit,
         exports: Dict[str, version_create_params.Exports] | Omit = omit,
         limits: version_create_params.Limits | Omit = omit,
         main_module: str | Omit = omit,
@@ -109,9 +110,9 @@ class VersionsResource(SyncAPIResource):
               files should be included as modules named `_headers` and `_redirects` with
               content type `text/plain`.
 
-          bindings: List of bindings attached to a Worker. You can find more about bindings on our
-              docs:
-              https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+          bindings: Bindings attached to the version, as an array of objects that each name
+              themselves. A create or patch request can send `bindings` or `env`, and a read
+              returns both. A request that sends both fails with error 10021.
 
           cache_options: Global CacheW configuration for the Worker. When caching is on, the platform
               provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the
@@ -120,12 +121,27 @@ class VersionsResource(SyncAPIResource):
           compatibility_date: Date indicating targeted support in the Workers runtime. Backwards incompatible
               fixes to the runtime following this date will not affect this Worker.
 
-          compatibility_flags: Flags that enable or disable certain features in the Workers runtime. Used to
-              enable upcoming features or opt in or out of specific changes not included in a
-              `compatibility_date`.
+          compatibility_flags: Enables or disables specific Workers runtime features, such as upcoming features
+              or changes outside the `compatibility_date`.
+
+              Responses list only the flags this version sets explicitly and exclude behavior
+              that `compatibility_date` enables. Responses omit the field when the list is
+              empty, so a missing field means the version sets zero flags.
 
           containers: List of containers attached to a Worker. Containers can only be attached to
               Durable Object classes of this Worker script.
+
+          env: Bindings attached to the version, as a map from binding name to binding. Each
+              value holds the same payload as the matching `bindings` entry, without `name`.
+              Reads derive `env` from `bindings`, so the two fields always list the same
+              bindings and `env` carries nothing extra. Reads omit secret values in both
+              fields.
+
+              A create or patch request can send `env` or `bindings`, and a request that sends
+              both fails with error 10021. To copy a version, drop `env` from the read before
+              sending it back, and use `inherit` bindings for secrets. In a patch, `env`
+              entries merge one binding at a time: set an entry to `null` to remove that
+              binding, while a `bindings` array replaces the whole set.
 
           exports: Declarative exports for the version, including Durable Object classes (with
               their `storage` backend) and named Worker entrypoints. On reads, tombstoned
@@ -142,6 +158,11 @@ class VersionsResource(SyncAPIResource):
               applied when the version is deployed.
 
           modules: Code, sourcemaps, and other content used at runtime.
+
+              Source maps use content type `application/source-map`. Responses include them
+              only when requested with `include=modules,sourcemaps`. Workers stores the source
+              map fields used to remap stack traces, so a returned source map is equivalent to
+              the uploaded file but not byte-identical.
 
               This includes
               [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers)
@@ -188,6 +209,7 @@ class VersionsResource(SyncAPIResource):
                     "compatibility_date": compatibility_date,
                     "compatibility_flags": compatibility_flags,
                     "containers": containers,
+                    "env": env,
                     "exports": exports,
                     "limits": limits,
                     "main_module": main_module,
@@ -328,7 +350,7 @@ class VersionsResource(SyncAPIResource):
         *,
         account_id: str,
         worker_id: str,
-        include: Literal["modules"] | Omit = omit,
+        include: Literal["modules", "modules,sourcemaps"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -347,9 +369,9 @@ class VersionsResource(SyncAPIResource):
           version_id: Identifier for the version, which can be a UUID, a UUID prefix (minimum length
               8), or the literal "latest" to operate on the most recently created version.
 
-          include: Whether to include the `modules` property of the version in the response, which
-              contains code and sourcemap content and may add several megabytes to the
-              response size.
+          include: Optional properties to include in the response. `modules` includes the `modules`
+              property, which contains code and may add several megabytes to the response
+              size. `modules,sourcemaps` also includes the version's source maps in `modules`.
 
           extra_headers: Send extra headers
 
@@ -439,7 +461,7 @@ class VersionsResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `worker_id` but received {worker_id!r}")
         if not version_id:
             raise ValueError(f"Expected a non-empty value for `version_id` but received {version_id!r}")
-        extra_headers = {"Accept": "application/vnd.google.protobuf", **(extra_headers or {})}
+        extra_headers = {"Accept": "application/protobuf", **(extra_headers or {})}
         return self._post(
             path_template(
                 "/accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}/profile",
@@ -496,6 +518,7 @@ class AsyncVersionsResource(AsyncAPIResource):
         compatibility_date: str | Omit = omit,
         compatibility_flags: SequenceNotStr[str] | Omit = omit,
         containers: Iterable[version_create_params.Container] | Omit = omit,
+        env: Dict[str, version_create_params.Env] | Omit = omit,
         exports: Dict[str, version_create_params.Exports] | Omit = omit,
         limits: version_create_params.Limits | Omit = omit,
         main_module: str | Omit = omit,
@@ -532,9 +555,9 @@ class AsyncVersionsResource(AsyncAPIResource):
               files should be included as modules named `_headers` and `_redirects` with
               content type `text/plain`.
 
-          bindings: List of bindings attached to a Worker. You can find more about bindings on our
-              docs:
-              https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+          bindings: Bindings attached to the version, as an array of objects that each name
+              themselves. A create or patch request can send `bindings` or `env`, and a read
+              returns both. A request that sends both fails with error 10021.
 
           cache_options: Global CacheW configuration for the Worker. When caching is on, the platform
               provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the
@@ -543,12 +566,27 @@ class AsyncVersionsResource(AsyncAPIResource):
           compatibility_date: Date indicating targeted support in the Workers runtime. Backwards incompatible
               fixes to the runtime following this date will not affect this Worker.
 
-          compatibility_flags: Flags that enable or disable certain features in the Workers runtime. Used to
-              enable upcoming features or opt in or out of specific changes not included in a
-              `compatibility_date`.
+          compatibility_flags: Enables or disables specific Workers runtime features, such as upcoming features
+              or changes outside the `compatibility_date`.
+
+              Responses list only the flags this version sets explicitly and exclude behavior
+              that `compatibility_date` enables. Responses omit the field when the list is
+              empty, so a missing field means the version sets zero flags.
 
           containers: List of containers attached to a Worker. Containers can only be attached to
               Durable Object classes of this Worker script.
+
+          env: Bindings attached to the version, as a map from binding name to binding. Each
+              value holds the same payload as the matching `bindings` entry, without `name`.
+              Reads derive `env` from `bindings`, so the two fields always list the same
+              bindings and `env` carries nothing extra. Reads omit secret values in both
+              fields.
+
+              A create or patch request can send `env` or `bindings`, and a request that sends
+              both fails with error 10021. To copy a version, drop `env` from the read before
+              sending it back, and use `inherit` bindings for secrets. In a patch, `env`
+              entries merge one binding at a time: set an entry to `null` to remove that
+              binding, while a `bindings` array replaces the whole set.
 
           exports: Declarative exports for the version, including Durable Object classes (with
               their `storage` backend) and named Worker entrypoints. On reads, tombstoned
@@ -565,6 +603,11 @@ class AsyncVersionsResource(AsyncAPIResource):
               applied when the version is deployed.
 
           modules: Code, sourcemaps, and other content used at runtime.
+
+              Source maps use content type `application/source-map`. Responses include them
+              only when requested with `include=modules,sourcemaps`. Workers stores the source
+              map fields used to remap stack traces, so a returned source map is equivalent to
+              the uploaded file but not byte-identical.
 
               This includes
               [`_headers`](https://developers.cloudflare.com/workers/static-assets/headers/#custom-headers)
@@ -611,6 +654,7 @@ class AsyncVersionsResource(AsyncAPIResource):
                     "compatibility_date": compatibility_date,
                     "compatibility_flags": compatibility_flags,
                     "containers": containers,
+                    "env": env,
                     "exports": exports,
                     "limits": limits,
                     "main_module": main_module,
@@ -751,7 +795,7 @@ class AsyncVersionsResource(AsyncAPIResource):
         *,
         account_id: str,
         worker_id: str,
-        include: Literal["modules"] | Omit = omit,
+        include: Literal["modules", "modules,sourcemaps"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -770,9 +814,9 @@ class AsyncVersionsResource(AsyncAPIResource):
           version_id: Identifier for the version, which can be a UUID, a UUID prefix (minimum length
               8), or the literal "latest" to operate on the most recently created version.
 
-          include: Whether to include the `modules` property of the version in the response, which
-              contains code and sourcemap content and may add several megabytes to the
-              response size.
+          include: Optional properties to include in the response. `modules` includes the `modules`
+              property, which contains code and may add several megabytes to the response
+              size. `modules,sourcemaps` also includes the version's source maps in `modules`.
 
           extra_headers: Send extra headers
 
@@ -862,7 +906,7 @@ class AsyncVersionsResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `worker_id` but received {worker_id!r}")
         if not version_id:
             raise ValueError(f"Expected a non-empty value for `version_id` but received {version_id!r}")
-        extra_headers = {"Accept": "application/vnd.google.protobuf", **(extra_headers or {})}
+        extra_headers = {"Accept": "application/protobuf", **(extra_headers or {})}
         return await self._post(
             path_template(
                 "/accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}/profile",

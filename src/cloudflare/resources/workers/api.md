@@ -166,10 +166,16 @@ Methods:
 
 ### Content
 
+Types:
+
+```python
+from cloudflare.types.workers.scripts import ContentGetResponse
+```
+
 Methods:
 
 - <code title="put /accounts/{account_id}/workers/scripts/{script_name}/content">client.workers.scripts.content.<a href="./src/cloudflare/resources/workers/scripts/content.py">update</a>(script_name, \*, account_id, \*\*<a href="src/cloudflare/types/workers/scripts/content_update_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/script.py">Script</a></code>
-- <code title="get /accounts/{account_id}/workers/scripts/{script_name}/content/v2">client.workers.scripts.content.<a href="./src/cloudflare/resources/workers/scripts/content.py">get</a>(script_name, \*, account_id) -> BinaryAPIResponse</code>
+- <code title="get /accounts/{account_id}/workers/scripts/{script_name}/content/v2">client.workers.scripts.content.<a href="./src/cloudflare/resources/workers/scripts/content.py">get</a>(script_name, \*, account_id) -> str</code>
 
 ### Settings
 
@@ -321,6 +327,80 @@ Methods:
 - <code title="post /accounts/{account_id}/workers/observability/telemetry/live-tail/heartbeat">client.workers.observability.telemetry.<a href="./src/cloudflare/resources/workers/observability/telemetry.py">live_tail_heartbeat</a>(\*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/telemetry_live_tail_heartbeat_params.py">params</a>) -> object</code>
 - <code title="post /accounts/{account_id}/workers/observability/telemetry/query">client.workers.observability.telemetry.<a href="./src/cloudflare/resources/workers/observability/telemetry.py">query</a>(\*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/telemetry_query_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/telemetry_query_response.py">TelemetryQueryResponse</a></code>
 - <code title="post /accounts/{account_id}/workers/observability/telemetry/values">client.workers.observability.telemetry.<a href="./src/cloudflare/resources/workers/observability/telemetry.py">values</a>(\*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/telemetry_values_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/telemetry_values_response.py">SyncSinglePage[TelemetryValuesResponse]</a></code>
+
+### Agents
+
+#### Traces
+
+Types:
+
+```python
+from cloudflare.types.workers.observability.agents import (
+    TraceListResponse,
+    TraceEventsResponse,
+    TraceGetResponse,
+)
+```
+
+Methods:
+
+- <code title="get /accounts/{account_id}/workers/observability/agents/traces">client.workers.observability.agents.traces.<a href="./src/cloudflare/resources/workers/observability/agents/traces.py">list</a>(\*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/agents/trace_list_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/agents/trace_list_response.py">SyncCursorPagination[TraceListResponse]</a></code>
+- <code title="get /accounts/{account_id}/workers/observability/agents/traces/{traceId}/events">client.workers.observability.agents.traces.<a href="./src/cloudflare/resources/workers/observability/agents/traces.py">events</a>(trace_id, \*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/agents/trace_events_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/agents/trace_events_response.py">TraceEventsResponse</a></code>
+- <code title="get /accounts/{account_id}/workers/observability/agents/traces/{traceId}">client.workers.observability.agents.traces.<a href="./src/cloudflare/resources/workers/observability/agents/traces.py">get</a>(trace_id, \*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/agents/trace_get_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/agents/trace_get_response.py">TraceGetResponse</a></code>
+
+### Issues
+
+Types:
+
+```python
+from cloudflare.types.workers.observability import (
+    IssueUpdateResponse,
+    IssueListResponse,
+    IssueAddResponse,
+    IssueGetResponse,
+    IssueGroupResponse,
+    IssueNotifyResponse,
+    IssueOccurrencesResponse,
+    IssueRemoveResponse,
+    IssueSummaryResponse,
+    IssueUngroupResponse,
+)
+```
+
+Methods:
+
+- <code title="patch /accounts/{account_id}/workers/observability/issues/{issueId}">client.workers.observability.issues.<a href="./src/cloudflare/resources/workers/observability/issues/issues.py">update</a>(issue_id, \*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/issue_update_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/issue_update_response.py">IssueUpdateResponse</a></code>
+- <code title="get /accounts/{account_id}/workers/observability/issues">client.workers.observability.issues.<a href="./src/cloudflare/resources/workers/observability/issues/issues.py">list</a>(\*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/issue_list_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/issue_list_response.py">SyncSinglePage[IssueListResponse]</a></code>
+- <code title="post /accounts/{account_id}/workers/observability/issues/groups/{groupId}/members">client.workers.observability.issues.<a href="./src/cloudflare/resources/workers/observability/issues/issues.py">add</a>(group_id, \*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/issue_add_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/issue_add_response.py">IssueAddResponse</a></code>
+- <code title="get /accounts/{account_id}/workers/observability/issues/{issueId}">client.workers.observability.issues.<a href="./src/cloudflare/resources/workers/observability/issues/issues.py">get</a>(issue_id, \*, account_id) -> <a href="./src/cloudflare/types/workers/observability/issue_get_response.py">IssueGetResponse</a></code>
+- <code title="post /accounts/{account_id}/workers/observability/issues/groups">client.workers.observability.issues.<a href="./src/cloudflare/resources/workers/observability/issues/issues.py">group</a>(\*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/issue_group_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/issue_group_response.py">IssueGroupResponse</a></code>
+- <code title="post /accounts/{account_id}/workers/observability/issues/{issueId}/notification-runs">client.workers.observability.issues.<a href="./src/cloudflare/resources/workers/observability/issues/issues.py">notify</a>(issue_id, \*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/issue_notify_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/issue_notify_response.py">IssueNotifyResponse</a></code>
+- <code title="get /accounts/{account_id}/workers/observability/issues/{issueId}/occurrences">client.workers.observability.issues.<a href="./src/cloudflare/resources/workers/observability/issues/issues.py">occurrences</a>(issue_id, \*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/issue_occurrences_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/issue_occurrences_response.py">IssueOccurrencesResponse</a></code>
+- <code title="delete /accounts/{account_id}/workers/observability/issues/groups/{groupId}/members/{issueId}">client.workers.observability.issues.<a href="./src/cloudflare/resources/workers/observability/issues/issues.py">remove</a>(issue_id, \*, account_id, group_id) -> <a href="./src/cloudflare/types/workers/observability/issue_remove_response.py">Optional[IssueRemoveResponse]</a></code>
+- <code title="get /accounts/{account_id}/workers/observability/issues/summary">client.workers.observability.issues.<a href="./src/cloudflare/resources/workers/observability/issues/issues.py">summary</a>(\*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/issue_summary_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/issue_summary_response.py">IssueSummaryResponse</a></code>
+- <code title="delete /accounts/{account_id}/workers/observability/issues/groups/{groupId}">client.workers.observability.issues.<a href="./src/cloudflare/resources/workers/observability/issues/issues.py">ungroup</a>(group_id, \*, account_id) -> <a href="./src/cloudflare/types/workers/observability/issue_ungroup_response.py">IssueUngroupResponse</a></code>
+
+#### Automations
+
+Types:
+
+```python
+from cloudflare.types.workers.observability.issues import (
+    AutomationCreateResponse,
+    AutomationUpdateResponse,
+    AutomationListResponse,
+    AutomationDeleteResponse,
+    AutomationGetResponse,
+)
+```
+
+Methods:
+
+- <code title="post /accounts/{account_id}/workers/observability/issues/automations">client.workers.observability.issues.automations.<a href="./src/cloudflare/resources/workers/observability/issues/automations.py">create</a>(\*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/issues/automation_create_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/issues/automation_create_response.py">AutomationCreateResponse</a></code>
+- <code title="put /accounts/{account_id}/workers/observability/issues/automations/{automationId}">client.workers.observability.issues.automations.<a href="./src/cloudflare/resources/workers/observability/issues/automations.py">update</a>(automation_id, \*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/issues/automation_update_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/issues/automation_update_response.py">AutomationUpdateResponse</a></code>
+- <code title="get /accounts/{account_id}/workers/observability/issues/automations">client.workers.observability.issues.automations.<a href="./src/cloudflare/resources/workers/observability/issues/automations.py">list</a>(\*, account_id, \*\*<a href="src/cloudflare/types/workers/observability/issues/automation_list_params.py">params</a>) -> <a href="./src/cloudflare/types/workers/observability/issues/automation_list_response.py">AutomationListResponse</a></code>
+- <code title="delete /accounts/{account_id}/workers/observability/issues/automations/{automationId}">client.workers.observability.issues.automations.<a href="./src/cloudflare/resources/workers/observability/issues/automations.py">delete</a>(automation_id, \*, account_id) -> <a href="./src/cloudflare/types/workers/observability/issues/automation_delete_response.py">AutomationDeleteResponse</a></code>
+- <code title="get /accounts/{account_id}/workers/observability/issues/automations/{automationId}">client.workers.observability.issues.automations.<a href="./src/cloudflare/resources/workers/observability/issues/automations.py">get</a>(automation_id, \*, account_id) -> <a href="./src/cloudflare/types/workers/observability/issues/automation_get_response.py">AutomationGetResponse</a></code>
 
 ### Destinations
 

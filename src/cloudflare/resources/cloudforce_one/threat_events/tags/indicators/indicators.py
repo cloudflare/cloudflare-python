@@ -91,6 +91,10 @@ class IndicatorsResource(SyncAPIResource):
               (isAnalytics=true). Analytics datasets do not expose tag associations, so
               'analytics' returns an empty result. Omit for 'all'.
 
+          page: Page number (default 1). page × pageSize may not exceed 10000.
+
+          page_size: Results per page (default 100, maximum 1000; larger values are clamped).
+
           related_event: Filter indicators by related event UUID(s). Multiple UUIDs can be provided by
               repeating the parameter.
 
@@ -196,6 +200,10 @@ class AsyncIndicatorsResource(AsyncAPIResource):
               (isAnalytics=false), or 'analytics' for readable analytics datasets
               (isAnalytics=true). Analytics datasets do not expose tag associations, so
               'analytics' returns an empty result. Omit for 'all'.
+
+          page: Page number (default 1). page × pageSize may not exceed 10000.
+
+          page_size: Results per page (default 100, maximum 1000; larger values are clamped).
 
           related_event: Filter indicators by related event UUID(s). Multiple UUIDs can be provided by
               repeating the parameter.

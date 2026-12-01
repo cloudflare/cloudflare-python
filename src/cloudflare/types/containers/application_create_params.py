@@ -60,9 +60,10 @@ class CcContainersCreateScheduledApplicationRequest(TypedDict, total=False):
     constraints: CcContainersCreateScheduledApplicationRequestConstraints
 
     durable_objects: CcContainersCreateScheduledApplicationRequestDurableObjects
-    """
-    Optionally associates this scheduler-backed application with a Durable Object
-    namespace.
+    """Associates this scheduler-backed application with a Durable Object namespace.
+
+    Required for default scheduling on private-network-only accounts unless the
+    account has a temporary standalone-application exception.
     """
 
     observability: CcContainersCreateScheduledApplicationRequestObservability

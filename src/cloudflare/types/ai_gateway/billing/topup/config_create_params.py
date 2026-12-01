@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Union
-from typing_extensions import Required, TypeAlias, TypedDict
+from typing_extensions import Literal, Required, TypeAlias, TypedDict
 
 __all__ = ["ConfigCreateParams", "Variant0", "Variant1"]
 
@@ -35,6 +35,12 @@ class Variant1(TypedDict, total=False):
 
     threshold: Required[int]
     """Balance threshold in cents that triggers auto top-up (min 500)."""
+
+    contract_version: Literal[2]
+    """Set to 2 to pin auto top-up to this card instead of the default.
+
+    Read when card setup starts; completion follows the setup.
+    """
 
     setup_intent_id: str
     """Successfully confirmed payment-method setup identifier."""

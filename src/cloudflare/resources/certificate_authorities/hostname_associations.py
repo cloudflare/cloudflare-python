@@ -64,6 +64,8 @@ class HostnameAssociationsResource(SyncAPIResource):
         Args:
           zone_id: Identifier.
 
+          hostnames: Unordered set of hostnames. Hostnames are stored as lowercase punycode.
+
           mtls_certificate_id: The UUID for a certificate that was uploaded to the mTLS Certificate Management
               endpoint. If no mtls_certificate_id is given, the hostnames will be associated
               to your active Cloudflare Managed CA.
@@ -186,6 +188,8 @@ class AsyncHostnameAssociationsResource(AsyncAPIResource):
 
         Args:
           zone_id: Identifier.
+
+          hostnames: Unordered set of hostnames. Hostnames are stored as lowercase punycode.
 
           mtls_certificate_id: The UUID for a certificate that was uploaded to the mTLS Certificate Management
               endpoint. If no mtls_certificate_id is given, the hostnames will be associated

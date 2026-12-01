@@ -11,6 +11,7 @@ from ...._models import BaseModel
 __all__ = [
     "Worker",
     "Observability",
+    "ObservabilityAgents",
     "ObservabilityIssues",
     "ObservabilityLogs",
     "ObservabilityTraces",
@@ -27,6 +28,7 @@ __all__ = [
     "PreviewsBaseConfigEnv",
     "PreviewsBaseConfigLimits",
     "PreviewsBaseConfigObservability",
+    "PreviewsBaseConfigObservabilityAgents",
     "PreviewsBaseConfigObservabilityIssues",
     "PreviewsBaseConfigObservabilityLogs",
     "PreviewsBaseConfigObservabilityTraces",
@@ -45,6 +47,19 @@ __all__ = [
     "PreviewsBaseConfigPlacementUnionMember7TargetHost",
     "PreviewsBaseConfigTailConsumer",
 ]
+
+
+class ObservabilityAgents(BaseModel):
+    """Agents observability settings for the Worker."""
+
+    enabled: Optional[bool] = None
+    """Whether Agents observability is enabled for the Worker."""
+
+    head_sampling_rate: Optional[float] = None
+    """The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%)."""
+
+    persist: Optional[bool] = None
+    """Whether Agents observability data is persisted for the Worker."""
 
 
 class ObservabilityIssues(BaseModel):
@@ -104,6 +119,9 @@ class ObservabilityTraces(BaseModel):
 
 class Observability(BaseModel):
     """Observability settings for the Worker."""
+
+    agents: Optional[ObservabilityAgents] = None
+    """Agents observability settings for the Worker."""
 
     enabled: Optional[bool] = None
     """Whether observability is enabled for the Worker."""
@@ -300,6 +318,19 @@ class PreviewsBaseConfigLimits(BaseModel):
     """The number of subrequests this Worker can make per request."""
 
 
+class PreviewsBaseConfigObservabilityAgents(BaseModel):
+    """Agents observability settings for the Worker."""
+
+    enabled: Optional[bool] = None
+    """Whether Agents observability is enabled for the Worker."""
+
+    head_sampling_rate: Optional[float] = None
+    """The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%)."""
+
+    persist: Optional[bool] = None
+    """Whether Agents observability data is persisted for the Worker."""
+
+
 class PreviewsBaseConfigObservabilityIssues(BaseModel):
     """Real-time Issues settings for the Worker."""
 
@@ -357,6 +388,9 @@ class PreviewsBaseConfigObservabilityTraces(BaseModel):
 
 class PreviewsBaseConfigObservability(BaseModel):
     """Observability settings used when creating new Previews."""
+
+    agents: Optional[PreviewsBaseConfigObservabilityAgents] = None
+    """Agents observability settings for the Worker."""
 
     enabled: Optional[bool] = None
     """Whether observability is enabled for the Worker."""

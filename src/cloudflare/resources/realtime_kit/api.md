@@ -5,13 +5,20 @@
 Types:
 
 ```python
-from cloudflare.types.realtime_kit import AppGetResponse, AppPostResponse
+from cloudflare.types.realtime_kit import (
+    AppGetResponse,
+    AppGetAppByIDResponse,
+    AppPostResponse,
+    AppUpdateAppByIDResponse,
+)
 ```
 
 Methods:
 
 - <code title="get /accounts/{account_id}/realtime/kit/apps">client.realtime_kit.apps.<a href="./src/cloudflare/resources/realtime_kit/apps.py">get</a>(\*, account_id, \*\*<a href="src/cloudflare/types/realtime_kit/app_get_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/app_get_response.py">AppGetResponse</a></code>
+- <code title="get /accounts/{account_id}/realtime/kit/apps/{app_id}">client.realtime_kit.apps.<a href="./src/cloudflare/resources/realtime_kit/apps.py">get_app_by_id</a>(app_id, \*, account_id) -> <a href="./src/cloudflare/types/realtime_kit/app_get_app_by_id_response.py">AppGetAppByIDResponse</a></code>
 - <code title="post /accounts/{account_id}/realtime/kit/apps">client.realtime_kit.apps.<a href="./src/cloudflare/resources/realtime_kit/apps.py">post</a>(\*, account_id, \*\*<a href="src/cloudflare/types/realtime_kit/app_post_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/app_post_response.py">AppPostResponse</a></code>
+- <code title="patch /accounts/{account_id}/realtime/kit/apps/{app_id}">client.realtime_kit.apps.<a href="./src/cloudflare/resources/realtime_kit/apps.py">update_app_by_id</a>(app_id, \*, account_id, \*\*<a href="src/cloudflare/types/realtime_kit/app_update_app_by_id_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/app_update_app_by_id_response.py">AppUpdateAppByIDResponse</a></code>
 
 ## Meetings
 
@@ -29,6 +36,8 @@ from cloudflare.types.realtime_kit import (
     MeetingGetMeetingParticipantsResponse,
     MeetingRefreshParticipantTokenResponse,
     MeetingReplaceMeetingByIDResponse,
+    MeetingReplaceParticipantResponse,
+    MeetingRevokeParticipantTokenResponse,
     MeetingUpdateMeetingByIDResponse,
 )
 ```
@@ -45,6 +54,8 @@ Methods:
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants">client.realtime_kit.meetings.<a href="./src/cloudflare/resources/realtime_kit/meetings.py">get_meeting_participants</a>(meeting_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/meeting_get_meeting_participants_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/meeting_get_meeting_participants_response.py">MeetingGetMeetingParticipantsResponse</a></code>
 - <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}/token">client.realtime_kit.meetings.<a href="./src/cloudflare/resources/realtime_kit/meetings.py">refresh_participant_token</a>(participant_id, \*, account_id, app_id, meeting_id, \*\*<a href="src/cloudflare/types/realtime_kit/meeting_refresh_participant_token_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/meeting_refresh_participant_token_response.py">MeetingRefreshParticipantTokenResponse</a></code>
 - <code title="put /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}">client.realtime_kit.meetings.<a href="./src/cloudflare/resources/realtime_kit/meetings.py">replace_meeting_by_id</a>(meeting_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/meeting_replace_meeting_by_id_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/meeting_replace_meeting_by_id_response.py">MeetingReplaceMeetingByIDResponse</a></code>
+- <code title="put /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}">client.realtime_kit.meetings.<a href="./src/cloudflare/resources/realtime_kit/meetings.py">replace_participant</a>(participant_id, \*, account_id, app_id, meeting_id, \*\*<a href="src/cloudflare/types/realtime_kit/meeting_replace_participant_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/meeting_replace_participant_response.py">MeetingReplaceParticipantResponse</a></code>
+- <code title="delete /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}/token">client.realtime_kit.meetings.<a href="./src/cloudflare/resources/realtime_kit/meetings.py">revoke_participant_token</a>(participant_id, \*, account_id, app_id, meeting_id) -> <a href="./src/cloudflare/types/realtime_kit/meeting_revoke_participant_token_response.py">MeetingRevokeParticipantTokenResponse</a></code>
 - <code title="patch /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}">client.realtime_kit.meetings.<a href="./src/cloudflare/resources/realtime_kit/meetings.py">update_meeting_by_id</a>(meeting_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/meeting_update_meeting_by_id_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/meeting_update_meeting_by_id_response.py">MeetingUpdateMeetingByIDResponse</a></code>
 
 ## Presets
@@ -134,6 +145,7 @@ from cloudflare.types.realtime_kit import (
     WebhookCreateWebhookResponse,
     WebhookDeleteWebhookResponse,
     WebhookEditWebhookResponse,
+    WebhookGetAllWebhooksResponse,
     WebhookGetWebhookByIDResponse,
     WebhookGetWebhooksResponse,
     WebhookReplaceWebhookResponse,
@@ -145,6 +157,7 @@ Methods:
 - <code title="post /accounts/{account_id}/realtime/kit/{app_id}/webhooks">client.realtime_kit.webhooks.<a href="./src/cloudflare/resources/realtime_kit/webhooks.py">create_webhook</a>(app_id, \*, account_id, \*\*<a href="src/cloudflare/types/realtime_kit/webhook_create_webhook_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/webhook_create_webhook_response.py">WebhookCreateWebhookResponse</a></code>
 - <code title="delete /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}">client.realtime_kit.webhooks.<a href="./src/cloudflare/resources/realtime_kit/webhooks.py">delete_webhook</a>(webhook_id, \*, account_id, app_id) -> <a href="./src/cloudflare/types/realtime_kit/webhook_delete_webhook_response.py">WebhookDeleteWebhookResponse</a></code>
 - <code title="patch /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}">client.realtime_kit.webhooks.<a href="./src/cloudflare/resources/realtime_kit/webhooks.py">edit_webhook</a>(webhook_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/webhook_edit_webhook_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/webhook_edit_webhook_response.py">WebhookEditWebhookResponse</a></code>
+- <code title="get /accounts/{account_id}/realtime/kit/{app_id}/webhooks/all">client.realtime_kit.webhooks.<a href="./src/cloudflare/resources/realtime_kit/webhooks.py">get_all_webhooks</a>(app_id, \*, account_id) -> <a href="./src/cloudflare/types/realtime_kit/webhook_get_all_webhooks_response.py">WebhookGetAllWebhooksResponse</a></code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}">client.realtime_kit.webhooks.<a href="./src/cloudflare/resources/realtime_kit/webhooks.py">get_webhook_by_id</a>(webhook_id, \*, account_id, app_id) -> <a href="./src/cloudflare/types/realtime_kit/webhook_get_webhook_by_id_response.py">WebhookGetWebhookByIDResponse</a></code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/webhooks">client.realtime_kit.webhooks.<a href="./src/cloudflare/resources/realtime_kit/webhooks.py">get_webhooks</a>(app_id, \*, account_id) -> <a href="./src/cloudflare/types/realtime_kit/webhook_get_webhooks_response.py">WebhookGetWebhooksResponse</a></code>
 - <code title="put /accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}">client.realtime_kit.webhooks.<a href="./src/cloudflare/resources/realtime_kit/webhooks.py">replace_webhook</a>(webhook_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/webhook_replace_webhook_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/webhook_replace_webhook_response.py">WebhookReplaceWebhookResponse</a></code>
@@ -159,6 +172,8 @@ from cloudflare.types.realtime_kit import (
     ActiveSessionGetActiveSessionResponse,
     ActiveSessionKickAllParticipantsResponse,
     ActiveSessionKickParticipantsResponse,
+    ActiveSessionMuteAllParticipantsResponse,
+    ActiveSessionMuteParticipantsResponse,
 )
 ```
 
@@ -168,6 +183,8 @@ Methods:
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session">client.realtime_kit.active_session.<a href="./src/cloudflare/resources/realtime_kit/active_session.py">get_active_session</a>(meeting_id, \*, account_id, app_id) -> <a href="./src/cloudflare/types/realtime_kit/active_session_get_active_session_response.py">ActiveSessionGetActiveSessionResponse</a></code>
 - <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/kick-all">client.realtime_kit.active_session.<a href="./src/cloudflare/resources/realtime_kit/active_session.py">kick_all_participants</a>(meeting_id, \*, account_id, app_id) -> <a href="./src/cloudflare/types/realtime_kit/active_session_kick_all_participants_response.py">ActiveSessionKickAllParticipantsResponse</a></code>
 - <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/kick">client.realtime_kit.active_session.<a href="./src/cloudflare/resources/realtime_kit/active_session.py">kick_participants</a>(meeting_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/active_session_kick_participants_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/active_session_kick_participants_response.py">ActiveSessionKickParticipantsResponse</a></code>
+- <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute-all">client.realtime_kit.active_session.<a href="./src/cloudflare/resources/realtime_kit/active_session.py">mute_all_participants</a>(meeting_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/active_session_mute_all_participants_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/active_session_mute_all_participants_response.py">ActiveSessionMuteAllParticipantsResponse</a></code>
+- <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute">client.realtime_kit.active_session.<a href="./src/cloudflare/resources/realtime_kit/active_session.py">mute_participants</a>(meeting_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/active_session_mute_participants_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/active_session_mute_participants_response.py">ActiveSessionMuteParticipantsResponse</a></code>
 
 ## Livestreams
 
@@ -179,8 +196,10 @@ from cloudflare.types.realtime_kit import (
     LivestreamGetAllLivestreamsResponse,
     LivestreamGetLivestreamAnalyticsCompleteResponse,
     LivestreamGetLivestreamAnalyticsDaywiseResponse,
+    LivestreamGetLivestreamSessionDetailsForMeetingResponse,
     LivestreamGetLivestreamSessionDetailsForSessionIDResponse,
     LivestreamGetLivestreamSessionForLivestreamIDResponse,
+    LivestreamGetLivestreamSessionsForSessionResponse,
     LivestreamGetMeetingActiveLivestreamsResponse,
     LivestreamGetOrgAnalyticsResponse,
     LivestreamStartLivestreamingAMeetingResponse,
@@ -194,8 +213,10 @@ Methods:
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/livestreams">client.realtime_kit.livestreams.<a href="./src/cloudflare/resources/realtime_kit/livestreams.py">get_all_livestreams</a>(app_id, \*, account_id, \*\*<a href="src/cloudflare/types/realtime_kit/livestream_get_all_livestreams_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/livestream_get_all_livestreams_response.py">LivestreamGetAllLivestreamsResponse</a></code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/analytics/livestreams/overall">client.realtime_kit.livestreams.<a href="./src/cloudflare/resources/realtime_kit/livestreams.py">get_livestream_analytics_complete</a>(app_id, \*, account_id, \*\*<a href="src/cloudflare/types/realtime_kit/livestream_get_livestream_analytics_complete_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/livestream_get_livestream_analytics_complete_response.py">LivestreamGetLivestreamAnalyticsCompleteResponse</a></code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/analytics/livestreams/daywise">client.realtime_kit.livestreams.<a href="./src/cloudflare/resources/realtime_kit/livestreams.py">get_livestream_analytics_daywise</a>(app_id, \*, account_id, \*\*<a href="src/cloudflare/types/realtime_kit/livestream_get_livestream_analytics_daywise_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/livestream_get_livestream_analytics_daywise_response.py">LivestreamGetLivestreamAnalyticsDaywiseResponse</a></code>
+- <code title="get /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/livestream">client.realtime_kit.livestreams.<a href="./src/cloudflare/resources/realtime_kit/livestreams.py">get_livestream_session_details_for_meeting</a>(meeting_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/livestream_get_livestream_session_details_for_meeting_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/livestream_get_livestream_session_details_for_meeting_response.py">LivestreamGetLivestreamSessionDetailsForMeetingResponse</a></code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/livestreams/sessions/{livestream-session-id}">client.realtime_kit.livestreams.<a href="./src/cloudflare/resources/realtime_kit/livestreams.py">get_livestream_session_details_for_session_id</a>(livestream_session_id, \*, account_id, app_id) -> <a href="./src/cloudflare/types/realtime_kit/livestream_get_livestream_session_details_for_session_id_response.py">LivestreamGetLivestreamSessionDetailsForSessionIDResponse</a></code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/livestreams/{livestream_id}">client.realtime_kit.livestreams.<a href="./src/cloudflare/resources/realtime_kit/livestreams.py">get_livestream_session_for_livestream_id</a>(livestream_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/livestream_get_livestream_session_for_livestream_id_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/livestream_get_livestream_session_for_livestream_id_response.py">LivestreamGetLivestreamSessionForLivestreamIDResponse</a></code>
+- <code title="get /accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/livestream-sessions">client.realtime_kit.livestreams.<a href="./src/cloudflare/resources/realtime_kit/livestreams.py">get_livestream_sessions_for_session</a>(session_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/livestream_get_livestream_sessions_for_session_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/livestream_get_livestream_sessions_for_session_response.py">LivestreamGetLivestreamSessionsForSessionResponse</a></code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-livestream">client.realtime_kit.livestreams.<a href="./src/cloudflare/resources/realtime_kit/livestreams.py">get_meeting_active_livestreams</a>(meeting_id, \*, account_id, app_id) -> <a href="./src/cloudflare/types/realtime_kit/livestream_get_meeting_active_livestreams_response.py">LivestreamGetMeetingActiveLivestreamsResponse</a></code>
 - <code title="get /accounts/{account_id}/realtime/kit/{app_id}/analytics/daywise">client.realtime_kit.livestreams.<a href="./src/cloudflare/resources/realtime_kit/livestreams.py">get_org_analytics</a>(app_id, \*, account_id, \*\*<a href="src/cloudflare/types/realtime_kit/livestream_get_org_analytics_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/livestream_get_org_analytics_response.py">LivestreamGetOrgAnalyticsResponse</a></code>
 - <code title="post /accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/livestreams">client.realtime_kit.livestreams.<a href="./src/cloudflare/resources/realtime_kit/livestreams.py">start_livestreaming_a_meeting</a>(meeting_id, \*, account_id, app_id, \*\*<a href="src/cloudflare/types/realtime_kit/livestream_start_livestreaming_a_meeting_params.py">params</a>) -> <a href="./src/cloudflare/types/realtime_kit/livestream_start_livestreaming_a_meeting_response.py">LivestreamStartLivestreamingAMeetingResponse</a></code>

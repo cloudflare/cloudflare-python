@@ -88,3 +88,16 @@ from cloudflare.types.security_center.insights import ContextGetResponse
 Methods:
 
 - <code title="get /accounts/{account_id}/security-center/insights/{issue_id}/context">client.security_center.insights.context.<a href="./src/cloudflare/resources/security_center/insights/context.py">get</a>(issue_id, \*, account_id) -> <a href="./src/cloudflare/types/security_center/insights/context_get_response.py">Optional[ContextGetResponse]</a></code>
+
+## State
+
+Types:
+
+```python
+from cloudflare.types.security_center import StateUpdateResponse, StateGetResponse
+```
+
+Methods:
+
+- <code title="put /accounts/{account_id}/security-center/state">client.security_center.state.<a href="./src/cloudflare/resources/security_center/state.py">update</a>(\*, account_id, \*\*<a href="src/cloudflare/types/security_center/state_update_params.py">params</a>) -> <a href="./src/cloudflare/types/security_center/state_update_response.py">Optional[StateUpdateResponse]</a></code>
+- <code title="get /accounts/{account_id}/security-center/state">client.security_center.state.<a href="./src/cloudflare/resources/security_center/state.py">get</a>(\*, account_id) -> <a href="./src/cloudflare/types/security_center/state_get_response.py">Optional[StateGetResponse]</a></code>

@@ -9,6 +9,7 @@ from .percentiles import Percentiles as Percentiles
 from .login_design import LoginDesign as LoginDesign
 from .network_path import NetworkPath as NetworkPath
 from .organization import Organization as Organization
+from .account_region import AccountRegion as AccountRegion
 from .azure_ad_param import AzureADParam as AzureADParam
 from .seat_edit_params import SeatEditParams as SeatEditParams
 from .identity_provider import IdentityProvider as IdentityProvider
@@ -16,12 +17,15 @@ from .login_design_param import LoginDesignParam as LoginDesignParam
 from .tunnel_list_params import TunnelListParams as TunnelListParams
 from .device_get_response import DeviceGetResponse as DeviceGetResponse
 from .generic_oauth_config import GenericOAuthConfig as GenericOAuthConfig
+from .region_update_params import RegionUpdateParams as RegionUpdateParams
 from .tunnel_list_response import TunnelListResponse as TunnelListResponse
+from .active_account_region import ActiveAccountRegion as ActiveAccountRegion
 from .gateway_list_response import GatewayListResponse as GatewayListResponse
 from .network_path_response import NetworkPathResponse as NetworkPathResponse
 from .identity_provider_type import IdentityProviderType as IdentityProviderType
 from .gateway_create_response import GatewayCreateResponse as GatewayCreateResponse
 from .identity_provider_param import IdentityProviderParam as IdentityProviderParam
+from .risk_scoring_get_params import RiskScoringGetParams as RiskScoringGetParams
 from .risk_scoring_get_response import RiskScoringGetResponse as RiskScoringGetResponse
 from .digital_experience_monitor import DigitalExperienceMonitor as DigitalExperienceMonitor
 from .generic_oauth_config_param import GenericOAuthConfigParam as GenericOAuthConfigParam

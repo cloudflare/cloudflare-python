@@ -29,6 +29,7 @@ class TestIPVersion:
     def test_method_get_with_all_params(self, client: Cloudflare) -> None:
         ip_version = client.radar.http.locations.ip_version.get(
             ip_version="IPv4",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             browser_family=["CHROME"],
@@ -90,6 +91,7 @@ class TestAsyncIPVersion:
     async def test_method_get_with_all_params(self, async_client: AsyncCloudflare) -> None:
         ip_version = await async_client.radar.http.locations.ip_version.get(
             ip_version="IPv4",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             browser_family=["CHROME"],

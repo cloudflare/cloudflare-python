@@ -17,8 +17,11 @@ from .preset_create_response import PresetCreateResponse as PresetCreateResponse
 from .preset_delete_response import PresetDeleteResponse as PresetDeleteResponse
 from .preset_update_response import PresetUpdateResponse as PresetUpdateResponse
 from .meeting_create_response import MeetingCreateResponse as MeetingCreateResponse
+from .app_get_app_by_id_response import AppGetAppByIDResponse as AppGetAppByIDResponse
+from .app_update_app_by_id_params import AppUpdateAppByIDParams as AppUpdateAppByIDParams
 from .session_get_sessions_params import SessionGetSessionsParams as SessionGetSessionsParams
 from .webhook_edit_webhook_params import WebhookEditWebhookParams as WebhookEditWebhookParams
+from .app_update_app_by_id_response import AppUpdateAppByIDResponse as AppUpdateAppByIDResponse
 from .session_get_sessions_response import SessionGetSessionsResponse as SessionGetSessionsResponse
 from .webhook_create_webhook_params import WebhookCreateWebhookParams as WebhookCreateWebhookParams
 from .webhook_edit_webhook_response import WebhookEditWebhookResponse as WebhookEditWebhookResponse
@@ -38,8 +41,10 @@ from .meeting_edit_participant_response import MeetingEditParticipantResponse as
 from .recording_get_recordings_response import RecordingGetRecordingsResponse as RecordingGetRecordingsResponse
 from .recording_start_recordings_params import RecordingStartRecordingsParams as RecordingStartRecordingsParams
 from .session_get_session_chat_response import SessionGetSessionChatResponse as SessionGetSessionChatResponse
+from .webhook_get_all_webhooks_response import WebhookGetAllWebhooksResponse as WebhookGetAllWebhooksResponse
 from .analytics_get_org_analytics_params import AnalyticsGetOrgAnalyticsParams as AnalyticsGetOrgAnalyticsParams
 from .meeting_get_meeting_by_id_response import MeetingGetMeetingByIDResponse as MeetingGetMeetingByIDResponse
+from .meeting_replace_participant_params import MeetingReplaceParticipantParams as MeetingReplaceParticipantParams
 from .preset_replace_preset_by_id_params import PresetReplacePresetByIDParams as PresetReplacePresetByIDParams
 from .session_get_session_details_params import SessionGetSessionDetailsParams as SessionGetSessionDetailsParams
 from .webhook_get_webhook_by_id_response import WebhookGetWebhookByIDResponse as WebhookGetWebhookByIDResponse
@@ -49,6 +54,7 @@ from .meeting_update_meeting_by_id_params import MeetingUpdateMeetingByIDParams 
 from .recording_start_recordings_response import RecordingStartRecordingsResponse as RecordingStartRecordingsResponse
 from .analytics_get_org_analytics_response import AnalyticsGetOrgAnalyticsResponse as AnalyticsGetOrgAnalyticsResponse
 from .meeting_replace_meeting_by_id_params import MeetingReplaceMeetingByIDParams as MeetingReplaceMeetingByIDParams
+from .meeting_replace_participant_response import MeetingReplaceParticipantResponse as MeetingReplaceParticipantResponse
 from .preset_replace_preset_by_id_response import PresetReplacePresetByIDResponse as PresetReplacePresetByIDResponse
 from .recording_get_one_recording_response import RecordingGetOneRecordingResponse as RecordingGetOneRecordingResponse
 from .session_get_session_details_response import SessionGetSessionDetailsResponse as SessionGetSessionDetailsResponse
@@ -71,6 +77,9 @@ from .session_get_session_transcripts_params import (
 )
 from .active_session_kick_participants_params import (
     ActiveSessionKickParticipantsParams as ActiveSessionKickParticipantsParams,
+)
+from .active_session_mute_participants_params import (
+    ActiveSessionMuteParticipantsParams as ActiveSessionMuteParticipantsParams,
 )
 from .livestream_get_all_livestreams_response import (
     LivestreamGetAllLivestreamsResponse as LivestreamGetAllLivestreamsResponse,
@@ -99,8 +108,14 @@ from .session_get_session_transcripts_response import (
 from .active_session_kick_participants_response import (
     ActiveSessionKickParticipantsResponse as ActiveSessionKickParticipantsResponse,
 )
+from .active_session_mute_participants_response import (
+    ActiveSessionMuteParticipantsResponse as ActiveSessionMuteParticipantsResponse,
+)
 from .meeting_get_meeting_participants_response import (
     MeetingGetMeetingParticipantsResponse as MeetingGetMeetingParticipantsResponse,
+)
+from .meeting_revoke_participant_token_response import (
+    MeetingRevokeParticipantTokenResponse as MeetingRevokeParticipantTokenResponse,
 )
 from .session_get_session_participants_response import (
     SessionGetSessionParticipantsResponse as SessionGetSessionParticipantsResponse,
@@ -111,6 +126,9 @@ from .active_session_get_active_session_response import (
 from .meeting_refresh_participant_token_response import (
     MeetingRefreshParticipantTokenResponse as MeetingRefreshParticipantTokenResponse,
 )
+from .active_session_mute_all_participants_params import (
+    ActiveSessionMuteAllParticipantsParams as ActiveSessionMuteAllParticipantsParams,
+)
 from .meeting_delete_meeting_participant_response import (
     MeetingDeleteMeetingParticipantResponse as MeetingDeleteMeetingParticipantResponse,
 )
@@ -119,6 +137,9 @@ from .recording_pause_resume_stop_recording_params import (
 )
 from .active_session_kick_all_participants_response import (
     ActiveSessionKickAllParticipantsResponse as ActiveSessionKickAllParticipantsResponse,
+)
+from .active_session_mute_all_participants_response import (
+    ActiveSessionMuteAllParticipantsResponse as ActiveSessionMuteAllParticipantsResponse,
 )
 from .recording_pause_resume_stop_recording_response import (
     RecordingPauseResumeStopRecordingResponse as RecordingPauseResumeStopRecordingResponse,
@@ -162,14 +183,26 @@ from .livestream_get_livestream_analytics_daywise_response import (
 from .livestream_get_livestream_analytics_complete_response import (
     LivestreamGetLivestreamAnalyticsCompleteResponse as LivestreamGetLivestreamAnalyticsCompleteResponse,
 )
+from .livestream_get_livestream_sessions_for_session_params import (
+    LivestreamGetLivestreamSessionsForSessionParams as LivestreamGetLivestreamSessionsForSessionParams,
+)
+from .livestream_get_livestream_sessions_for_session_response import (
+    LivestreamGetLivestreamSessionsForSessionResponse as LivestreamGetLivestreamSessionsForSessionResponse,
+)
 from .livestream_get_livestream_session_for_livestream_id_params import (
     LivestreamGetLivestreamSessionForLivestreamIDParams as LivestreamGetLivestreamSessionForLivestreamIDParams,
 )
 from .livestream_get_active_livestreams_for_livestream_id_response import (
     LivestreamGetActiveLivestreamsForLivestreamIDResponse as LivestreamGetActiveLivestreamsForLivestreamIDResponse,
 )
+from .livestream_get_livestream_session_details_for_meeting_params import (
+    LivestreamGetLivestreamSessionDetailsForMeetingParams as LivestreamGetLivestreamSessionDetailsForMeetingParams,
+)
 from .livestream_get_livestream_session_for_livestream_id_response import (
     LivestreamGetLivestreamSessionForLivestreamIDResponse as LivestreamGetLivestreamSessionForLivestreamIDResponse,
+)
+from .livestream_get_livestream_session_details_for_meeting_response import (
+    LivestreamGetLivestreamSessionDetailsForMeetingResponse as LivestreamGetLivestreamSessionDetailsForMeetingResponse,
 )
 from .livestream_get_livestream_session_details_for_session_id_response import (
     LivestreamGetLivestreamSessionDetailsForSessionIDResponse as LivestreamGetLivestreamSessionDetailsForSessionIDResponse,

@@ -84,6 +84,14 @@ from .environments import (
     AsyncEnvironmentsResourceWithStreamingResponse,
 )
 from ...types.zones import zone_edit_params, zone_list_params, zone_create_params
+from .ohttp_gateway import (
+    OhttpGatewayResource,
+    AsyncOhttpGatewayResource,
+    OhttpGatewayResourceWithRawResponse,
+    AsyncOhttpGatewayResourceWithRawResponse,
+    OhttpGatewayResourceWithStreamingResponse,
+    AsyncOhttpGatewayResourceWithStreamingResponse,
+)
 from .subscriptions import (
     SubscriptionsResource,
     AsyncSubscriptionsResource,
@@ -188,6 +196,10 @@ class ZonesResource(SyncAPIResource):
     @cached_property
     def rate_plans(self) -> RatePlansResource:
         return RatePlansResource(self._client)
+
+    @cached_property
+    def ohttp_gateway(self) -> OhttpGatewayResource:
+        return OhttpGatewayResource(self._client)
 
     @cached_property
     def entitlements(self) -> EntitlementsResource:
@@ -551,6 +563,10 @@ class AsyncZonesResource(AsyncAPIResource):
     @cached_property
     def rate_plans(self) -> AsyncRatePlansResource:
         return AsyncRatePlansResource(self._client)
+
+    @cached_property
+    def ohttp_gateway(self) -> AsyncOhttpGatewayResource:
+        return AsyncOhttpGatewayResource(self._client)
 
     @cached_property
     def entitlements(self) -> AsyncEntitlementsResource:
@@ -935,6 +951,10 @@ class ZonesResourceWithRawResponse:
         return RatePlansResourceWithRawResponse(self._zones.rate_plans)
 
     @cached_property
+    def ohttp_gateway(self) -> OhttpGatewayResourceWithRawResponse:
+        return OhttpGatewayResourceWithRawResponse(self._zones.ohttp_gateway)
+
+    @cached_property
     def entitlements(self) -> EntitlementsResourceWithRawResponse:
         return EntitlementsResourceWithRawResponse(self._zones.entitlements)
 
@@ -1010,6 +1030,10 @@ class AsyncZonesResourceWithRawResponse:
     @cached_property
     def rate_plans(self) -> AsyncRatePlansResourceWithRawResponse:
         return AsyncRatePlansResourceWithRawResponse(self._zones.rate_plans)
+
+    @cached_property
+    def ohttp_gateway(self) -> AsyncOhttpGatewayResourceWithRawResponse:
+        return AsyncOhttpGatewayResourceWithRawResponse(self._zones.ohttp_gateway)
 
     @cached_property
     def entitlements(self) -> AsyncEntitlementsResourceWithRawResponse:
@@ -1089,6 +1113,10 @@ class ZonesResourceWithStreamingResponse:
         return RatePlansResourceWithStreamingResponse(self._zones.rate_plans)
 
     @cached_property
+    def ohttp_gateway(self) -> OhttpGatewayResourceWithStreamingResponse:
+        return OhttpGatewayResourceWithStreamingResponse(self._zones.ohttp_gateway)
+
+    @cached_property
     def entitlements(self) -> EntitlementsResourceWithStreamingResponse:
         return EntitlementsResourceWithStreamingResponse(self._zones.entitlements)
 
@@ -1166,6 +1194,10 @@ class AsyncZonesResourceWithStreamingResponse:
     @cached_property
     def rate_plans(self) -> AsyncRatePlansResourceWithStreamingResponse:
         return AsyncRatePlansResourceWithStreamingResponse(self._zones.rate_plans)
+
+    @cached_property
+    def ohttp_gateway(self) -> AsyncOhttpGatewayResourceWithStreamingResponse:
+        return AsyncOhttpGatewayResourceWithStreamingResponse(self._zones.ohttp_gateway)
 
     @cached_property
     def entitlements(self) -> AsyncEntitlementsResourceWithStreamingResponse:

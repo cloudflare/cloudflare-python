@@ -505,7 +505,11 @@ class AccessOIDCConfig(TypedDict, total=False):
     """OAuth scopes"""
 
     token_url: str
-    """The token_endpoint URL of your IdP"""
+    """The token_endpoint URL of your IdP.
+
+    Updates that change its origin (scheme, host, or port) require client_secret in
+    the request. Path-only changes do not require client_secret.
+    """
 
 
 class AccessDuo(TypedDict, total=False):
@@ -838,7 +842,10 @@ class AccessSAMLConfig(TypedDict, total=False):
     """
 
     idp_public_certs: SequenceNotStr[str]
-    """X509 certificate to verify the signature in the SAML authentication response"""
+    """X509 certificate to verify the signature in the SAML authentication response.
+
+    Mutually exclusive with `metadata_url`.
+    """
 
     issuer_url: str
     """IdP Entity ID or Issuer URL"""
@@ -849,6 +856,13 @@ class AccessSAMLConfig(TypedDict, total=False):
     constructed SSO URL would exceed this length, the RelayState is stored
     server-side and a short nonce is passed to the IdP instead. Set this if your IdP
     enforces a URL length limit.
+    """
+
+    metadata_url: str
+    """
+    HTTPS URL of the IdP's SAML metadata document from which Access reads the
+    signing certificates used to verify SAML authentication responses. Mutually
+    exclusive with `idp_public_certs`.
     """
 
     sign_request: bool

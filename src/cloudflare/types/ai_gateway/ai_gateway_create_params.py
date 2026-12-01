@@ -73,6 +73,15 @@ class AIGatewayCreateParams(TypedDict, total=False):
 
     logpush_public_key: Optional[str]
 
+    multiprovider_enabled: bool
+    """Lets requests to a model use every provider that serves it.
+
+    When off, a model uses only the providers it launched with, so a provider added
+    later receives none of its traffic. A request that names providers (the
+    cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+    of them. Model aliases (custom/) are not restricted.
+    """
+
     otel: Optional[Iterable[Otel]]
 
     rate_limiting_technique: Optional[Literal["fixed", "sliding"]]

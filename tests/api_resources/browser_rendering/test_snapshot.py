@@ -72,7 +72,15 @@ class TestSnapshot:
                     "url": "url",
                 }
             ],
+            custom_ai=[
+                {
+                    "model": "model",
+                    "authorization": "authorization",
+                }
+            ],
+            elements=[{"selector": "selector"}],
             emulate_media_type="emulateMediaType",
+            exclude_external_links=True,
             formats=["content"],
             goto_options={
                 "referer": "referer",
@@ -81,8 +89,38 @@ class TestSnapshot:
                 "wait_until": "load",
             },
             html="html",
+            interesting_only=True,
+            pdf_options={
+                "display_header_footer": True,
+                "footer_template": "footerTemplate",
+                "format": "letter",
+                "header_template": "headerTemplate",
+                "height": "string",
+                "landscape": True,
+                "margin": {
+                    "bottom": "string",
+                    "left": "string",
+                    "right": "string",
+                    "top": "string",
+                },
+                "omit_background": True,
+                "outline": True,
+                "page_ranges": "pageRanges",
+                "prefer_css_page_size": True,
+                "print_background": True,
+                "scale": 0.1,
+                "tagged": True,
+                "timeout": 0,
+                "width": "string",
+            },
+            prompt="prompt",
             reject_request_pattern=["string"],
             reject_resource_types=["document"],
+            response_format={
+                "type": "type",
+                "json_schema": {"foo": "bar"},
+            },
+            root="root",
             screenshot_options={
                 "capture_beyond_viewport": True,
                 "clip": {
@@ -99,6 +137,8 @@ class TestSnapshot:
                 "quality": 0,
                 "type": "png",
             },
+            scroll_page=True,
+            selector="selector",
             set_extra_http_headers={"foo": "string"},
             set_java_script_enabled=True,
             user_agent="userAgent",
@@ -110,6 +150,7 @@ class TestSnapshot:
                 "is_landscape": True,
                 "is_mobile": True,
             },
+            visible_links_only=True,
             wait_for_selector={
                 "selector": "selector",
                 "hidden": True,
@@ -209,7 +250,15 @@ class TestSnapshot:
                     "url": "url",
                 }
             ],
+            custom_ai=[
+                {
+                    "model": "model",
+                    "authorization": "authorization",
+                }
+            ],
+            elements=[{"selector": "selector"}],
             emulate_media_type="emulateMediaType",
+            exclude_external_links=True,
             formats=["content"],
             goto_options={
                 "referer": "referer",
@@ -217,8 +266,38 @@ class TestSnapshot:
                 "timeout": 60000,
                 "wait_until": "load",
             },
+            interesting_only=True,
+            pdf_options={
+                "display_header_footer": True,
+                "footer_template": "footerTemplate",
+                "format": "letter",
+                "header_template": "headerTemplate",
+                "height": "string",
+                "landscape": True,
+                "margin": {
+                    "bottom": "string",
+                    "left": "string",
+                    "right": "string",
+                    "top": "string",
+                },
+                "omit_background": True,
+                "outline": True,
+                "page_ranges": "pageRanges",
+                "prefer_css_page_size": True,
+                "print_background": True,
+                "scale": 0.1,
+                "tagged": True,
+                "timeout": 0,
+                "width": "string",
+            },
+            prompt="prompt",
             reject_request_pattern=["string"],
             reject_resource_types=["document"],
+            response_format={
+                "type": "type",
+                "json_schema": {"foo": "bar"},
+            },
+            root="root",
             screenshot_options={
                 "capture_beyond_viewport": True,
                 "clip": {
@@ -235,6 +314,8 @@ class TestSnapshot:
                 "quality": 0,
                 "type": "png",
             },
+            scroll_page=True,
+            selector="selector",
             set_extra_http_headers={"foo": "string"},
             set_java_script_enabled=True,
             url="url",
@@ -247,6 +328,7 @@ class TestSnapshot:
                 "is_landscape": True,
                 "is_mobile": True,
             },
+            visible_links_only=True,
             wait_for_selector={
                 "selector": "selector",
                 "hidden": True,
@@ -352,7 +434,15 @@ class TestAsyncSnapshot:
                     "url": "url",
                 }
             ],
+            custom_ai=[
+                {
+                    "model": "model",
+                    "authorization": "authorization",
+                }
+            ],
+            elements=[{"selector": "selector"}],
             emulate_media_type="emulateMediaType",
+            exclude_external_links=True,
             formats=["content"],
             goto_options={
                 "referer": "referer",
@@ -361,8 +451,38 @@ class TestAsyncSnapshot:
                 "wait_until": "load",
             },
             html="html",
+            interesting_only=True,
+            pdf_options={
+                "display_header_footer": True,
+                "footer_template": "footerTemplate",
+                "format": "letter",
+                "header_template": "headerTemplate",
+                "height": "string",
+                "landscape": True,
+                "margin": {
+                    "bottom": "string",
+                    "left": "string",
+                    "right": "string",
+                    "top": "string",
+                },
+                "omit_background": True,
+                "outline": True,
+                "page_ranges": "pageRanges",
+                "prefer_css_page_size": True,
+                "print_background": True,
+                "scale": 0.1,
+                "tagged": True,
+                "timeout": 0,
+                "width": "string",
+            },
+            prompt="prompt",
             reject_request_pattern=["string"],
             reject_resource_types=["document"],
+            response_format={
+                "type": "type",
+                "json_schema": {"foo": "bar"},
+            },
+            root="root",
             screenshot_options={
                 "capture_beyond_viewport": True,
                 "clip": {
@@ -379,6 +499,8 @@ class TestAsyncSnapshot:
                 "quality": 0,
                 "type": "png",
             },
+            scroll_page=True,
+            selector="selector",
             set_extra_http_headers={"foo": "string"},
             set_java_script_enabled=True,
             user_agent="userAgent",
@@ -390,6 +512,7 @@ class TestAsyncSnapshot:
                 "is_landscape": True,
                 "is_mobile": True,
             },
+            visible_links_only=True,
             wait_for_selector={
                 "selector": "selector",
                 "hidden": True,
@@ -489,7 +612,15 @@ class TestAsyncSnapshot:
                     "url": "url",
                 }
             ],
+            custom_ai=[
+                {
+                    "model": "model",
+                    "authorization": "authorization",
+                }
+            ],
+            elements=[{"selector": "selector"}],
             emulate_media_type="emulateMediaType",
+            exclude_external_links=True,
             formats=["content"],
             goto_options={
                 "referer": "referer",
@@ -497,8 +628,38 @@ class TestAsyncSnapshot:
                 "timeout": 60000,
                 "wait_until": "load",
             },
+            interesting_only=True,
+            pdf_options={
+                "display_header_footer": True,
+                "footer_template": "footerTemplate",
+                "format": "letter",
+                "header_template": "headerTemplate",
+                "height": "string",
+                "landscape": True,
+                "margin": {
+                    "bottom": "string",
+                    "left": "string",
+                    "right": "string",
+                    "top": "string",
+                },
+                "omit_background": True,
+                "outline": True,
+                "page_ranges": "pageRanges",
+                "prefer_css_page_size": True,
+                "print_background": True,
+                "scale": 0.1,
+                "tagged": True,
+                "timeout": 0,
+                "width": "string",
+            },
+            prompt="prompt",
             reject_request_pattern=["string"],
             reject_resource_types=["document"],
+            response_format={
+                "type": "type",
+                "json_schema": {"foo": "bar"},
+            },
+            root="root",
             screenshot_options={
                 "capture_beyond_viewport": True,
                 "clip": {
@@ -515,6 +676,8 @@ class TestAsyncSnapshot:
                 "quality": 0,
                 "type": "png",
             },
+            scroll_page=True,
+            selector="selector",
             set_extra_http_headers={"foo": "string"},
             set_java_script_enabled=True,
             url="url",
@@ -527,6 +690,7 @@ class TestAsyncSnapshot:
                 "is_landscape": True,
                 "is_mobile": True,
             },
+            visible_links_only=True,
             wait_for_selector={
                 "selector": "selector",
                 "hidden": True,

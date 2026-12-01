@@ -16,6 +16,8 @@ class ActiveSessionKickParticipantsParams(TypedDict, total=False):
     app_id: Required[str]
     """The app identifier tag."""
 
-    custom_participant_ids: SequenceNotStr[str]
-
-    participant_ids: SequenceNotStr[str]
+    participant_ids: Required[SequenceNotStr[str]]
+    """
+    IDs of the participants to kick, as returned when the participants were added to
+    the meeting.
+    """

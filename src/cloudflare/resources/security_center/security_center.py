@@ -2,6 +2,14 @@
 
 from __future__ import annotations
 
+from .state import (
+    StateResource,
+    AsyncStateResource,
+    StateResourceWithRawResponse,
+    AsyncStateResourceWithRawResponse,
+    StateResourceWithStreamingResponse,
+    AsyncStateResourceWithStreamingResponse,
+)
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from .insights.insights import (
@@ -20,6 +28,14 @@ class SecurityCenterResource(SyncAPIResource):
     @cached_property
     def insights(self) -> InsightsResource:
         return InsightsResource(self._client)
+
+    @cached_property
+    def state(self) -> StateResource:
+        """
+        Account-level Security Insights configuration for enabling or disabling
+        scheduled security scans.
+        """
+        return StateResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> SecurityCenterResourceWithRawResponse:
@@ -45,6 +61,14 @@ class AsyncSecurityCenterResource(AsyncAPIResource):
     @cached_property
     def insights(self) -> AsyncInsightsResource:
         return AsyncInsightsResource(self._client)
+
+    @cached_property
+    def state(self) -> AsyncStateResource:
+        """
+        Account-level Security Insights configuration for enabling or disabling
+        scheduled security scans.
+        """
+        return AsyncStateResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncSecurityCenterResourceWithRawResponse:
@@ -74,6 +98,14 @@ class SecurityCenterResourceWithRawResponse:
     def insights(self) -> InsightsResourceWithRawResponse:
         return InsightsResourceWithRawResponse(self._security_center.insights)
 
+    @cached_property
+    def state(self) -> StateResourceWithRawResponse:
+        """
+        Account-level Security Insights configuration for enabling or disabling
+        scheduled security scans.
+        """
+        return StateResourceWithRawResponse(self._security_center.state)
+
 
 class AsyncSecurityCenterResourceWithRawResponse:
     def __init__(self, security_center: AsyncSecurityCenterResource) -> None:
@@ -82,6 +114,14 @@ class AsyncSecurityCenterResourceWithRawResponse:
     @cached_property
     def insights(self) -> AsyncInsightsResourceWithRawResponse:
         return AsyncInsightsResourceWithRawResponse(self._security_center.insights)
+
+    @cached_property
+    def state(self) -> AsyncStateResourceWithRawResponse:
+        """
+        Account-level Security Insights configuration for enabling or disabling
+        scheduled security scans.
+        """
+        return AsyncStateResourceWithRawResponse(self._security_center.state)
 
 
 class SecurityCenterResourceWithStreamingResponse:
@@ -92,6 +132,14 @@ class SecurityCenterResourceWithStreamingResponse:
     def insights(self) -> InsightsResourceWithStreamingResponse:
         return InsightsResourceWithStreamingResponse(self._security_center.insights)
 
+    @cached_property
+    def state(self) -> StateResourceWithStreamingResponse:
+        """
+        Account-level Security Insights configuration for enabling or disabling
+        scheduled security scans.
+        """
+        return StateResourceWithStreamingResponse(self._security_center.state)
+
 
 class AsyncSecurityCenterResourceWithStreamingResponse:
     def __init__(self, security_center: AsyncSecurityCenterResource) -> None:
@@ -100,3 +148,11 @@ class AsyncSecurityCenterResourceWithStreamingResponse:
     @cached_property
     def insights(self) -> AsyncInsightsResourceWithStreamingResponse:
         return AsyncInsightsResourceWithStreamingResponse(self._security_center.insights)
+
+    @cached_property
+    def state(self) -> AsyncStateResourceWithStreamingResponse:
+        """
+        Account-level Security Insights configuration for enabling or disabling
+        scheduled security scans.
+        """
+        return AsyncStateResourceWithStreamingResponse(self._security_center.state)

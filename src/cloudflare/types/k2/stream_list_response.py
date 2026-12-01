@@ -38,6 +38,8 @@ class HTTP(BaseModel):
 
 
 class WorkerBinding(BaseModel):
+    """Configures whether Workers bindings can produce records to the stream."""
+
     enabled: bool
     """Indicates whether Workers bindings can produce records to the stream."""
 
@@ -70,3 +72,4 @@ class StreamListResponse(BaseModel):
     """
 
     worker_binding: WorkerBinding
+    """Configures whether Workers bindings can produce records to the stream."""

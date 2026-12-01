@@ -16,6 +16,8 @@ __all__ = [
     "StorageConfigUnionMember1",
     "StorageConfigUnionMember2",
     "StorageConfigUnionMember3",
+    "StorageConfigUnionMember4",
+    "StorageConfigUnionMember5",
     "VideoConfig",
     "VideoConfigWatermark",
     "VideoConfigWatermarkSize",
@@ -120,6 +122,12 @@ class StorageConfigUnionMember0(TypedDict, total=False):
     Note that this field is not readable by clients, only writeable.
     """
 
+    account_id: str
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
     auth_method: Literal["KEY", "PASSWORD"]
     """Authentication method used for "sftp" type storage medium"""
 
@@ -154,7 +162,8 @@ class StorageConfigUnionMember0(TypedDict, total=False):
     secret: str
     """Secret key of the storage medium.
 
-    Similar to `access_key`, it is only writeable by clients, not readable.
+    Required for `aws` storage. Similar to `access_key`, it is only writeable by
+    clients, not readable.
     """
 
     type: Literal["gcs"]
@@ -167,6 +176,59 @@ class StorageConfigUnionMember1(TypedDict, total=False):
     access_key: Required[object]
 
     region: Required[object]
+
+    secret: Required[object]
+
+    account_id: str
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
+    auth_method: Literal["KEY", "PASSWORD"]
+    """Authentication method used for "sftp" type storage medium"""
+
+    bucket: str
+    """Name of the storage medium's bucket."""
+
+    host: str
+    """SSH destination server host for SFTP type storage medium"""
+
+    password: str
+    """
+    SSH destination server password for SFTP type storage medium when auth_method is
+    "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh
+    private key.
+    """
+
+    path: str
+    """Path relative to the bucket root at which the recording will be placed."""
+
+    port: float
+    """SSH destination server port for SFTP type storage medium"""
+
+    private_key: str
+    """
+    Private key used to login to destination SSH server for SFTP type storage
+    medium, when auth_method used is "KEY"
+    """
+
+    type: Literal["aws"]
+
+    username: str
+    """SSH destination server username for SFTP type storage medium"""
+
+
+class StorageConfigUnionMember2(TypedDict, total=False):
+    access_key: Required[object]
+
+    region: Required[object]
+
+    account_id: str
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
 
     auth_method: Literal["KEY", "PASSWORD"]
     """Authentication method used for "sftp" type storage medium"""
@@ -199,16 +261,17 @@ class StorageConfigUnionMember1(TypedDict, total=False):
     secret: str
     """Secret key of the storage medium.
 
-    Similar to `access_key`, it is only writeable by clients, not readable.
+    Required for `aws` storage. Similar to `access_key`, it is only writeable by
+    clients, not readable.
     """
 
-    type: Literal["aws", "azure", "digitalocean"]
+    type: Literal["azure", "digitalocean"]
 
     username: str
     """SSH destination server username for SFTP type storage medium"""
 
 
-class StorageConfigUnionMember2(TypedDict, total=False):
+class StorageConfigUnionMember3(TypedDict, total=False):
     private_key: Required[str]
     """
     Private key used to login to destination SSH server for SFTP type storage
@@ -221,6 +284,12 @@ class StorageConfigUnionMember2(TypedDict, total=False):
     Access key is not required for the `gcs` storage media type.
 
     Note that this field is not readable by clients, only writeable.
+    """
+
+    account_id: str
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
     """
 
     auth_method: Literal["KEY"]
@@ -250,17 +319,18 @@ class StorageConfigUnionMember2(TypedDict, total=False):
     secret: str
     """Secret key of the storage medium.
 
-    Similar to `access_key`, it is only writeable by clients, not readable.
+    Required for `aws` storage. Similar to `access_key`, it is only writeable by
+    clients, not readable.
     """
 
-    type: Literal["aws", "azure", "digitalocean", "gcs", "sftp"]
+    type: Literal["aws", "azure", "digitalocean", "gcs", "sftp", "cloudflare"]
     """Type of storage media."""
 
     username: str
     """SSH destination server username for SFTP type storage medium"""
 
 
-class StorageConfigUnionMember3(TypedDict, total=False):
+class StorageConfigUnionMember4(TypedDict, total=False):
     password: Required[str]
     """
     SSH destination server password for SFTP type storage medium when auth_method is
@@ -274,6 +344,12 @@ class StorageConfigUnionMember3(TypedDict, total=False):
     Access key is not required for the `gcs` storage media type.
 
     Note that this field is not readable by clients, only writeable.
+    """
+
+    account_id: str
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
     """
 
     auth_method: Literal["PASSWORD"]
@@ -302,18 +378,83 @@ class StorageConfigUnionMember3(TypedDict, total=False):
     secret: str
     """Secret key of the storage medium.
 
-    Similar to `access_key`, it is only writeable by clients, not readable.
+    Required for `aws` storage. Similar to `access_key`, it is only writeable by
+    clients, not readable.
     """
 
-    type: Literal["aws", "azure", "digitalocean", "gcs", "sftp"]
+    type: Literal["aws", "azure", "digitalocean", "gcs", "sftp", "cloudflare"]
     """Type of storage media."""
 
     username: str
     """SSH destination server username for SFTP type storage medium"""
 
 
+class StorageConfigUnionMember5(TypedDict, total=False):
+    access_key: Required[str]
+    """Access key of the storage medium.
+
+    Access key is not required for the `gcs` storage media type.
+
+    Note that this field is not readable by clients, only writeable.
+    """
+
+    account_id: Required[str]
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
+    auth_method: Literal["KEY", "PASSWORD"]
+    """Authentication method used for "sftp" type storage medium"""
+
+    bucket: str
+    """Name of the storage medium's bucket."""
+
+    host: str
+    """SSH destination server host for SFTP type storage medium"""
+
+    password: str
+    """
+    SSH destination server password for SFTP type storage medium when auth_method is
+    "PASSWORD". If auth_method is "KEY", this specifies the password for the ssh
+    private key.
+    """
+
+    path: str
+    """Path relative to the bucket root at which the recording will be placed."""
+
+    port: float
+    """SSH destination server port for SFTP type storage medium"""
+
+    private_key: str
+    """
+    Private key used to login to destination SSH server for SFTP type storage
+    medium, when auth_method used is "KEY"
+    """
+
+    region: str
+    """Region of the storage medium."""
+
+    secret: str
+    """Secret key of the storage medium.
+
+    Required for `aws` storage. Similar to `access_key`, it is only writeable by
+    clients, not readable.
+    """
+
+    type: Literal["cloudflare"]
+
+    username: str
+    """SSH destination server username for SFTP type storage medium"""
+
+
 StorageConfig: TypeAlias = Union[
-    StorageConfigUnionMember0, StorageConfigUnionMember1, StorageConfigUnionMember2, StorageConfigUnionMember3
+    StorageConfigUnionMember0,
+    StorageConfigUnionMember1,
+    StorageConfigUnionMember2,
+    StorageConfigUnionMember3,
+    StorageConfigUnionMember4,
+    StorageConfigUnionMember5,
 ]
 
 

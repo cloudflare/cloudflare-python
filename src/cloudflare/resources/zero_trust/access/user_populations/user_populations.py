@@ -77,8 +77,10 @@ class UserPopulationsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[UserPopulationCreateResponse]:
-        """
-        Creates a user population in an account.
+        """Creates a user population in an account.
+
+        Requires permission to update the
+        account's Access organization.
 
         Args:
           account_id: Identifier.
@@ -349,8 +351,10 @@ class AsyncUserPopulationsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[UserPopulationCreateResponse]:
-        """
-        Creates a user population in an account.
+        """Creates a user population in an account.
+
+        Requires permission to update the
+        account's Access organization.
 
         Args:
           account_id: Identifier.

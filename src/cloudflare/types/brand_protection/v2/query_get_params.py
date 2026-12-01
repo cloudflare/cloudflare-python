@@ -11,17 +11,22 @@ class QueryGetParams(TypedDict, total=False):
     account_id: Required[str]
 
     id: str
+    """ID of a domain query.
+
+    When set, `result` is that single query object instead of an array, and `page`
+    and `per_page` are ignored.
+    """
 
     page: int
-    """Optional page number for paginated list requests.
+    """Page number for paginated list requests.
 
-    Defaults to 1 when only per_page is supplied. Omit page and per_page to preserve
-    the legacy full-list response.
+    Defaults to 1 when only per_page is supplied. Omit page and per_page to return
+    every query.
     """
 
     per_page: int
-    """Optional number of queries per page for paginated list requests.
+    """Number of queries per page for paginated list requests.
 
     Defaults to 100 when only page is supplied. Maximum 100. Omit page and per_page
-    to preserve the legacy full-list response.
+    to return every query.
     """

@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import typing_extensions
 from typing import Any, Type, cast
-from typing_extensions import overload
+from typing_extensions import Literal, overload
 
 import httpx
 
@@ -92,6 +93,7 @@ class ConfigResource(SyncAPIResource):
         payment_method_id: str,
         setup_idempotency_key: str,
         threshold: int,
+        contract_version: Literal[2] | Omit = omit,
         setup_intent_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -118,6 +120,9 @@ class ConfigResource(SyncAPIResource):
 
           threshold: Balance threshold in cents that triggers auto top-up (min 500).
 
+          contract_version: Set to 2 to pin auto top-up to this card instead of the default. Read when card
+              setup starts; completion follows the setup.
+
           setup_intent_id: Successfully confirmed payment-method setup identifier.
 
           extra_headers: Send extra headers
@@ -143,6 +148,7 @@ class ConfigResource(SyncAPIResource):
         consent_version: str | Omit = omit,
         payment_method_id: str | Omit = omit,
         setup_idempotency_key: str | Omit = omit,
+        contract_version: Literal[2] | Omit = omit,
         setup_intent_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -164,6 +170,7 @@ class ConfigResource(SyncAPIResource):
                         "consent_version": consent_version,
                         "payment_method_id": payment_method_id,
                         "setup_idempotency_key": setup_idempotency_key,
+                        "contract_version": contract_version,
                         "setup_intent_id": setup_intent_id,
                     },
                     config_create_params.ConfigCreateParams,
@@ -220,6 +227,7 @@ class ConfigResource(SyncAPIResource):
             cast_to=cast(Type[object], ResultWrapper[object]),
         )
 
+    @typing_extensions.deprecated("deprecated")
     def get(
         self,
         *,
@@ -231,8 +239,10 @@ class ConfigResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConfigGetResponse:
-        """
-        Retrieve the current auto top-up threshold, amount, and any error state.
+        """Deprecated: use `auto_topup` from GET /topup/eligibility.
+
+        Retrieve the current
+        auto top-up threshold, amount, and any error state.
 
         Args:
           extra_headers: Send extra headers
@@ -324,6 +334,7 @@ class AsyncConfigResource(AsyncAPIResource):
         payment_method_id: str,
         setup_idempotency_key: str,
         threshold: int,
+        contract_version: Literal[2] | Omit = omit,
         setup_intent_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -350,6 +361,9 @@ class AsyncConfigResource(AsyncAPIResource):
 
           threshold: Balance threshold in cents that triggers auto top-up (min 500).
 
+          contract_version: Set to 2 to pin auto top-up to this card instead of the default. Read when card
+              setup starts; completion follows the setup.
+
           setup_intent_id: Successfully confirmed payment-method setup identifier.
 
           extra_headers: Send extra headers
@@ -375,6 +389,7 @@ class AsyncConfigResource(AsyncAPIResource):
         consent_version: str | Omit = omit,
         payment_method_id: str | Omit = omit,
         setup_idempotency_key: str | Omit = omit,
+        contract_version: Literal[2] | Omit = omit,
         setup_intent_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -396,6 +411,7 @@ class AsyncConfigResource(AsyncAPIResource):
                         "consent_version": consent_version,
                         "payment_method_id": payment_method_id,
                         "setup_idempotency_key": setup_idempotency_key,
+                        "contract_version": contract_version,
                         "setup_intent_id": setup_intent_id,
                     },
                     config_create_params.ConfigCreateParams,
@@ -452,6 +468,7 @@ class AsyncConfigResource(AsyncAPIResource):
             cast_to=cast(Type[object], ResultWrapper[object]),
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def get(
         self,
         *,
@@ -463,8 +480,10 @@ class AsyncConfigResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ConfigGetResponse:
-        """
-        Retrieve the current auto top-up threshold, amount, and any error state.
+        """Deprecated: use `auto_topup` from GET /topup/eligibility.
+
+        Retrieve the current
+        auto top-up threshold, amount, and any error state.
 
         Args:
           extra_headers: Send extra headers
@@ -500,8 +519,10 @@ class ConfigResourceWithRawResponse:
         self.delete = to_raw_response_wrapper(
             config.delete,
         )
-        self.get = to_raw_response_wrapper(
-            config.get,
+        self.get = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                config.get,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -515,8 +536,10 @@ class AsyncConfigResourceWithRawResponse:
         self.delete = async_to_raw_response_wrapper(
             config.delete,
         )
-        self.get = async_to_raw_response_wrapper(
-            config.get,
+        self.get = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                config.get,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -530,8 +553,10 @@ class ConfigResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             config.delete,
         )
-        self.get = to_streamed_response_wrapper(
-            config.get,
+        self.get = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                config.get,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -545,6 +570,8 @@ class AsyncConfigResourceWithStreamingResponse:
         self.delete = async_to_streamed_response_wrapper(
             config.delete,
         )
-        self.get = async_to_streamed_response_wrapper(
-            config.get,
+        self.get = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                config.get,  # pyright: ignore[reportDeprecated],
+            )
         )

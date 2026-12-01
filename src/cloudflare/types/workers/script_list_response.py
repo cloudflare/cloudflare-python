@@ -21,6 +21,7 @@ __all__ = [
     "ExportsWorkersDurableObjectExpectingTransferExport",
     "NamedHandler",
     "Observability",
+    "ObservabilityAgents",
     "ObservabilityIssues",
     "ObservabilityLogs",
     "ObservabilityTraces",
@@ -237,6 +238,22 @@ class NamedHandler(BaseModel):
     """The name of the export."""
 
 
+class ObservabilityAgents(BaseModel):
+    """Agents observability settings for the Worker."""
+
+    enabled: Optional[bool] = None
+    """Whether Agents observability is enabled for the Worker."""
+
+    head_sampling_rate: Optional[float] = None
+    """The sampling rate for Agents observability.
+
+    From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
+    """
+
+    persist: Optional[bool] = None
+    """Whether Agents observability data is persisted for the Worker."""
+
+
 class ObservabilityIssues(BaseModel):
     """Real-time Issues settings for the Worker."""
 
@@ -297,6 +314,9 @@ class Observability(BaseModel):
 
     enabled: bool
     """Whether observability is enabled for the Worker."""
+
+    agents: Optional[ObservabilityAgents] = None
+    """Agents observability settings for the Worker."""
 
     head_sampling_rate: Optional[float] = None
     """The sampling rate for incoming requests.

@@ -173,7 +173,6 @@ class WARPResource(SyncAPIResource):
         comment: str | Omit = omit,
         is_default_network: bool | Omit = omit,
         name: str | Omit = omit,
-        network: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -202,8 +201,6 @@ class WARPResource(SyncAPIResource):
 
           name: A user-friendly name for the subnet.
 
-          network: The private IPv4 or IPv6 range defining the subnet, in CIDR notation.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -225,7 +222,6 @@ class WARPResource(SyncAPIResource):
                     "comment": comment,
                     "is_default_network": is_default_network,
                     "name": name,
-                    "network": network,
                 },
                 warp_edit_params.WARPEditParams,
             ),
@@ -434,7 +430,6 @@ class AsyncWARPResource(AsyncAPIResource):
         comment: str | Omit = omit,
         is_default_network: bool | Omit = omit,
         name: str | Omit = omit,
-        network: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -463,8 +458,6 @@ class AsyncWARPResource(AsyncAPIResource):
 
           name: A user-friendly name for the subnet.
 
-          network: The private IPv4 or IPv6 range defining the subnet, in CIDR notation.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -486,7 +479,6 @@ class AsyncWARPResource(AsyncAPIResource):
                     "comment": comment,
                     "is_default_network": is_default_network,
                     "name": name,
-                    "network": network,
                 },
                 warp_edit_params.WARPEditParams,
             ),

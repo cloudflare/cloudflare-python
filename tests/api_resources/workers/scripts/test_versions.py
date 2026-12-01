@@ -162,8 +162,8 @@ class TestVersions:
             script_name="this-is_my_script-01",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             deployable=True,
-            page=0,
-            per_page=0,
+            page=1,
+            per_page=1,
         )
         assert_matches_type(SyncV4PagePagination[VersionListResponse], version, path=["response"])
 
@@ -413,8 +413,8 @@ class TestAsyncVersions:
             script_name="this-is_my_script-01",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             deployable=True,
-            page=0,
-            per_page=0,
+            page=1,
+            per_page=1,
         )
         assert_matches_type(AsyncV4PagePagination[VersionListResponse], version, path=["response"])
 

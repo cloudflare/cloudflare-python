@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Type, cast
+from typing import List, Type, cast
 from typing_extensions import Literal
 
 import httpx
@@ -51,9 +51,33 @@ class TemporaryCredentialsResource(SyncAPIResource):
         account_id: str,
         bucket: str,
         parent_access_key_id: str,
-        permission: Literal["admin-read-write", "admin-read-only", "object-read-write", "object-read-only"],
         ttl_seconds: float,
+        actions: List[
+            Literal[
+                "HeadBucket",
+                "HeadObject",
+                "GetObject",
+                "GetBucketLocation",
+                "ListObjectsV1",
+                "ListObjectsV2",
+                "ListMultipartUploads",
+                "ListParts",
+                "PutObject",
+                "DeleteObject",
+                "DeleteObjects",
+                "DeleteObjectsByPrefix",
+                "CopyObject",
+                "CreateMultipartUpload",
+                "UploadPart",
+                "UploadPartCopy",
+                "AbortMultipartUpload",
+                "CompleteMultipartUpload",
+            ]
+        ]
+        | Omit = omit,
         objects: SequenceNotStr[str] | Omit = omit,
+        permission: Literal["admin-read-write", "admin-read-only", "object-read-write", "object-read-only"]
+        | Omit = omit,
         prefixes: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -64,7 +88,8 @@ class TemporaryCredentialsResource(SyncAPIResource):
     ) -> TemporaryCredentialCreateResponse:
         """
         Creates temporary access credentials on a bucket that can be optionally scoped
-        to prefixes or objects.
+        to prefixes or objects. The credentials grant either a permission level or an
+        explicit list of S3 actions.
 
         Args:
           account_id: Cloudflare account ID that owns the R2 resource.
@@ -74,11 +99,18 @@ class TemporaryCredentialsResource(SyncAPIResource):
           parent_access_key_id: Access key ID of the parent R2 API token. The temporary credentials cannot
               exceed this token's permissions.
 
-          permission: Permissions allowed on the credentials.
-
           ttl_seconds: Lifetime of the temporary credentials in seconds, up to 604800 seconds (7 days).
 
+          actions: S3 actions allowed on the credentials; requests for any other action are denied.
+              For example, `["GetObject", "HeadObject"]` allows reading objects without
+              listing them. Exactly one of `permission` or `actions` must be provided. The
+              parent token must have Object Read & Write permission if any action writes, and
+              Object Read otherwise.
+
           objects: Optional object paths to scope the credentials to.
+
+          permission: Permissions allowed on the credentials. Exactly one of `permission` or `actions`
+              must be provided.
 
           prefixes: Optional prefix paths to scope the credentials to.
 
@@ -98,9 +130,10 @@ class TemporaryCredentialsResource(SyncAPIResource):
                 {
                     "bucket": bucket,
                     "parent_access_key_id": parent_access_key_id,
-                    "permission": permission,
                     "ttl_seconds": ttl_seconds,
+                    "actions": actions,
                     "objects": objects,
+                    "permission": permission,
                     "prefixes": prefixes,
                 },
                 temporary_credential_create_params.TemporaryCredentialCreateParams,
@@ -142,9 +175,33 @@ class AsyncTemporaryCredentialsResource(AsyncAPIResource):
         account_id: str,
         bucket: str,
         parent_access_key_id: str,
-        permission: Literal["admin-read-write", "admin-read-only", "object-read-write", "object-read-only"],
         ttl_seconds: float,
+        actions: List[
+            Literal[
+                "HeadBucket",
+                "HeadObject",
+                "GetObject",
+                "GetBucketLocation",
+                "ListObjectsV1",
+                "ListObjectsV2",
+                "ListMultipartUploads",
+                "ListParts",
+                "PutObject",
+                "DeleteObject",
+                "DeleteObjects",
+                "DeleteObjectsByPrefix",
+                "CopyObject",
+                "CreateMultipartUpload",
+                "UploadPart",
+                "UploadPartCopy",
+                "AbortMultipartUpload",
+                "CompleteMultipartUpload",
+            ]
+        ]
+        | Omit = omit,
         objects: SequenceNotStr[str] | Omit = omit,
+        permission: Literal["admin-read-write", "admin-read-only", "object-read-write", "object-read-only"]
+        | Omit = omit,
         prefixes: SequenceNotStr[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -155,7 +212,8 @@ class AsyncTemporaryCredentialsResource(AsyncAPIResource):
     ) -> TemporaryCredentialCreateResponse:
         """
         Creates temporary access credentials on a bucket that can be optionally scoped
-        to prefixes or objects.
+        to prefixes or objects. The credentials grant either a permission level or an
+        explicit list of S3 actions.
 
         Args:
           account_id: Cloudflare account ID that owns the R2 resource.
@@ -165,11 +223,18 @@ class AsyncTemporaryCredentialsResource(AsyncAPIResource):
           parent_access_key_id: Access key ID of the parent R2 API token. The temporary credentials cannot
               exceed this token's permissions.
 
-          permission: Permissions allowed on the credentials.
-
           ttl_seconds: Lifetime of the temporary credentials in seconds, up to 604800 seconds (7 days).
 
+          actions: S3 actions allowed on the credentials; requests for any other action are denied.
+              For example, `["GetObject", "HeadObject"]` allows reading objects without
+              listing them. Exactly one of `permission` or `actions` must be provided. The
+              parent token must have Object Read & Write permission if any action writes, and
+              Object Read otherwise.
+
           objects: Optional object paths to scope the credentials to.
+
+          permission: Permissions allowed on the credentials. Exactly one of `permission` or `actions`
+              must be provided.
 
           prefixes: Optional prefix paths to scope the credentials to.
 
@@ -189,9 +254,10 @@ class AsyncTemporaryCredentialsResource(AsyncAPIResource):
                 {
                     "bucket": bucket,
                     "parent_access_key_id": parent_access_key_id,
-                    "permission": permission,
                     "ttl_seconds": ttl_seconds,
+                    "actions": actions,
                     "objects": objects,
+                    "permission": permission,
                     "prefixes": prefixes,
                 },
                 temporary_credential_create_params.TemporaryCredentialCreateParams,

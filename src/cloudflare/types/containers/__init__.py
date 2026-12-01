@@ -9,6 +9,7 @@ from .registry_list_response import RegistryListResponse as RegistryListResponse
 from .application_edit_params import ApplicationEditParams as ApplicationEditParams
 from .application_list_params import ApplicationListParams as ApplicationListParams
 from .application_get_response import ApplicationGetResponse as ApplicationGetResponse
+from .container_usage_response import ContainerUsageResponse as ContainerUsageResponse
 from .registry_create_response import RegistryCreateResponse as RegistryCreateResponse
 from .registry_delete_response import RegistryDeleteResponse as RegistryDeleteResponse
 from .application_create_params import ApplicationCreateParams as ApplicationCreateParams

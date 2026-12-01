@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+from .namespace_edit_params import NamespaceEditParams as NamespaceEditParams
 from .namespace_get_response import NamespaceGetResponse as NamespaceGetResponse
 from .namespace_create_params import NamespaceCreateParams as NamespaceCreateParams
+from .namespace_edit_response import NamespaceEditResponse as NamespaceEditResponse
 from .namespace_list_response import NamespaceListResponse as NamespaceListResponse
+from .namespace_update_params import NamespaceUpdateParams as NamespaceUpdateParams
 from .namespace_create_response import NamespaceCreateResponse as NamespaceCreateResponse
+from .namespace_update_response import NamespaceUpdateResponse as NamespaceUpdateResponse

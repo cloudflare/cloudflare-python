@@ -33,7 +33,6 @@ class TestAccount:
             enforce_dns_only=False,
             zone_defaults={
                 "flatten_all_cnames": False,
-                "foundation_dns": False,
                 "internal_dns": {"reference_zone_id": "reference_zone_id"},
                 "multi_provider": False,
                 "nameservers": {"type": "cloudflare.standard"},
@@ -151,7 +150,6 @@ class TestAsyncAccount:
             enforce_dns_only=False,
             zone_defaults={
                 "flatten_all_cnames": False,
-                "foundation_dns": False,
                 "internal_dns": {"reference_zone_id": "reference_zone_id"},
                 "multi_provider": False,
                 "nameservers": {"type": "cloudflare.standard"},

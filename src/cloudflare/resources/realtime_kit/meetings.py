@@ -25,6 +25,7 @@ from ...types.realtime_kit import (
     meeting_add_participant_params,
     meeting_edit_participant_params,
     meeting_get_meeting_by_id_params,
+    meeting_replace_participant_params,
     meeting_update_meeting_by_id_params,
     meeting_replace_meeting_by_id_params,
     meeting_get_meeting_participants_params,
@@ -35,10 +36,12 @@ from ...types.realtime_kit.meeting_create_response import MeetingCreateResponse
 from ...types.realtime_kit.meeting_add_participant_response import MeetingAddParticipantResponse
 from ...types.realtime_kit.meeting_edit_participant_response import MeetingEditParticipantResponse
 from ...types.realtime_kit.meeting_get_meeting_by_id_response import MeetingGetMeetingByIDResponse
+from ...types.realtime_kit.meeting_replace_participant_response import MeetingReplaceParticipantResponse
 from ...types.realtime_kit.meeting_update_meeting_by_id_response import MeetingUpdateMeetingByIDResponse
 from ...types.realtime_kit.meeting_replace_meeting_by_id_response import MeetingReplaceMeetingByIDResponse
 from ...types.realtime_kit.meeting_get_meeting_participant_response import MeetingGetMeetingParticipantResponse
 from ...types.realtime_kit.meeting_get_meeting_participants_response import MeetingGetMeetingParticipantsResponse
+from ...types.realtime_kit.meeting_revoke_participant_token_response import MeetingRevokeParticipantTokenResponse
 from ...types.realtime_kit.meeting_refresh_participant_token_response import MeetingRefreshParticipantTokenResponse
 from ...types.realtime_kit.meeting_delete_meeting_participant_response import MeetingDeleteMeetingParticipantResponse
 
@@ -71,6 +74,7 @@ class MeetingsResource(SyncAPIResource):
         *,
         account_id: str,
         ai_config: meeting_create_params.AIConfig | Omit = omit,
+        enable_sip: bool | Omit = omit,
         live_stream_on_start: Optional[bool] | Omit = omit,
         persist_chat: bool | Omit = omit,
         record_on_start: Optional[bool] | Omit = omit,
@@ -96,6 +100,9 @@ class MeetingsResource(SyncAPIResource):
 
           ai_config: The AI Config allows you to customize the behavior of meeting transcriptions and
               summaries
+
+          enable_sip: Lets phones and SIP systems dial in to the meeting. The response includes the
+              SIP URI and credentials in `sip`. Ignored when replacing a meeting with `PUT`.
 
           live_stream_on_start: Specifies if the meeting should start getting livestreamed on start.
 
@@ -138,6 +145,7 @@ class MeetingsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "ai_config": ai_config,
+                    "enable_sip": enable_sip,
                     "live_stream_on_start": live_stream_on_start,
                     "persist_chat": persist_chat,
                     "record_on_start": record_on_start,
@@ -672,6 +680,7 @@ class MeetingsResource(SyncAPIResource):
         account_id: str,
         app_id: str,
         ai_config: meeting_replace_meeting_by_id_params.AIConfig | Omit = omit,
+        enable_sip: bool | Omit = omit,
         live_stream_on_start: Optional[bool] | Omit = omit,
         persist_chat: bool | Omit = omit,
         record_on_start: Optional[bool] | Omit = omit,
@@ -697,6 +706,9 @@ class MeetingsResource(SyncAPIResource):
 
           ai_config: The AI Config allows you to customize the behavior of meeting transcriptions and
               summaries
+
+          enable_sip: Lets phones and SIP systems dial in to the meeting. The response includes the
+              SIP URI and credentials in `sip`. Ignored when replacing a meeting with `PUT`.
 
           live_stream_on_start: Specifies if the meeting should start getting livestreamed on start.
 
@@ -744,6 +756,7 @@ class MeetingsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "ai_config": ai_config,
+                    "enable_sip": enable_sip,
                     "live_stream_on_start": live_stream_on_start,
                     "persist_chat": persist_chat,
                     "record_on_start": record_on_start,
@@ -761,6 +774,132 @@ class MeetingsResource(SyncAPIResource):
             cast_to=MeetingReplaceMeetingByIDResponse,
         )
 
+    def replace_participant(
+        self,
+        participant_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        meeting_id: str,
+        custom_participant_id: str,
+        preset_name: str,
+        name: Optional[str] | Omit = omit,
+        picture: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> MeetingReplaceParticipantResponse:
+        """
+        Replaces a participant's details for the given meeting and participant ID.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          custom_participant_id: Unique participant ID accepted by the replace participant API.
+
+          preset_name: Name of the preset to apply to this participant.
+
+          name: (Optional) Name of the participant.
+
+          picture: (Optional) A URL to a picture to be used for the participant.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not meeting_id:
+            raise ValueError(f"Expected a non-empty value for `meeting_id` but received {meeting_id!r}")
+        if not participant_id:
+            raise ValueError(f"Expected a non-empty value for `participant_id` but received {participant_id!r}")
+        return self._put(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}",
+                account_id=account_id,
+                app_id=app_id,
+                meeting_id=meeting_id,
+                participant_id=participant_id,
+            ),
+            body=maybe_transform(
+                {
+                    "custom_participant_id": custom_participant_id,
+                    "preset_name": preset_name,
+                    "name": name,
+                    "picture": picture,
+                },
+                meeting_replace_participant_params.MeetingReplaceParticipantParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=MeetingReplaceParticipantResponse,
+        )
+
+    def revoke_participant_token(
+        self,
+        participant_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        meeting_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> MeetingRevokeParticipantTokenResponse:
+        """
+        Revokes a previously issued participant authentication token without deleting
+        the participant. Other tokens issued to the participant remain valid.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not meeting_id:
+            raise ValueError(f"Expected a non-empty value for `meeting_id` but received {meeting_id!r}")
+        if not participant_id:
+            raise ValueError(f"Expected a non-empty value for `participant_id` but received {participant_id!r}")
+        return self._delete(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}/token",
+                account_id=account_id,
+                app_id=app_id,
+                meeting_id=meeting_id,
+                participant_id=participant_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=MeetingRevokeParticipantTokenResponse,
+        )
+
     def update_meeting_by_id(
         self,
         meeting_id: str,
@@ -768,6 +907,7 @@ class MeetingsResource(SyncAPIResource):
         account_id: str,
         app_id: str,
         ai_config: meeting_update_meeting_by_id_params.AIConfig | Omit = omit,
+        enable_sip: bool | Omit = omit,
         live_stream_on_start: bool | Omit = omit,
         persist_chat: bool | Omit = omit,
         record_on_start: bool | Omit = omit,
@@ -794,6 +934,10 @@ class MeetingsResource(SyncAPIResource):
 
           ai_config: The AI Config allows you to customize the behavior of meeting transcriptions and
               summaries
+
+          enable_sip: Turns SIP dial-in on or off. Turning it off deletes the SIP URI and credentials;
+              calls already in progress continue. Turning it on again creates a new SIP URI
+              and credentials.
 
           live_stream_on_start: Specifies if the meeting should start getting livestreamed on start.
 
@@ -844,6 +988,7 @@ class MeetingsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "ai_config": ai_config,
+                    "enable_sip": enable_sip,
                     "live_stream_on_start": live_stream_on_start,
                     "persist_chat": persist_chat,
                     "record_on_start": record_on_start,
@@ -889,6 +1034,7 @@ class AsyncMeetingsResource(AsyncAPIResource):
         *,
         account_id: str,
         ai_config: meeting_create_params.AIConfig | Omit = omit,
+        enable_sip: bool | Omit = omit,
         live_stream_on_start: Optional[bool] | Omit = omit,
         persist_chat: bool | Omit = omit,
         record_on_start: Optional[bool] | Omit = omit,
@@ -914,6 +1060,9 @@ class AsyncMeetingsResource(AsyncAPIResource):
 
           ai_config: The AI Config allows you to customize the behavior of meeting transcriptions and
               summaries
+
+          enable_sip: Lets phones and SIP systems dial in to the meeting. The response includes the
+              SIP URI and credentials in `sip`. Ignored when replacing a meeting with `PUT`.
 
           live_stream_on_start: Specifies if the meeting should start getting livestreamed on start.
 
@@ -956,6 +1105,7 @@ class AsyncMeetingsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "ai_config": ai_config,
+                    "enable_sip": enable_sip,
                     "live_stream_on_start": live_stream_on_start,
                     "persist_chat": persist_chat,
                     "record_on_start": record_on_start,
@@ -1492,6 +1642,7 @@ class AsyncMeetingsResource(AsyncAPIResource):
         account_id: str,
         app_id: str,
         ai_config: meeting_replace_meeting_by_id_params.AIConfig | Omit = omit,
+        enable_sip: bool | Omit = omit,
         live_stream_on_start: Optional[bool] | Omit = omit,
         persist_chat: bool | Omit = omit,
         record_on_start: Optional[bool] | Omit = omit,
@@ -1517,6 +1668,9 @@ class AsyncMeetingsResource(AsyncAPIResource):
 
           ai_config: The AI Config allows you to customize the behavior of meeting transcriptions and
               summaries
+
+          enable_sip: Lets phones and SIP systems dial in to the meeting. The response includes the
+              SIP URI and credentials in `sip`. Ignored when replacing a meeting with `PUT`.
 
           live_stream_on_start: Specifies if the meeting should start getting livestreamed on start.
 
@@ -1564,6 +1718,7 @@ class AsyncMeetingsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "ai_config": ai_config,
+                    "enable_sip": enable_sip,
                     "live_stream_on_start": live_stream_on_start,
                     "persist_chat": persist_chat,
                     "record_on_start": record_on_start,
@@ -1581,6 +1736,132 @@ class AsyncMeetingsResource(AsyncAPIResource):
             cast_to=MeetingReplaceMeetingByIDResponse,
         )
 
+    async def replace_participant(
+        self,
+        participant_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        meeting_id: str,
+        custom_participant_id: str,
+        preset_name: str,
+        name: Optional[str] | Omit = omit,
+        picture: Optional[str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> MeetingReplaceParticipantResponse:
+        """
+        Replaces a participant's details for the given meeting and participant ID.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          custom_participant_id: Unique participant ID accepted by the replace participant API.
+
+          preset_name: Name of the preset to apply to this participant.
+
+          name: (Optional) Name of the participant.
+
+          picture: (Optional) A URL to a picture to be used for the participant.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not meeting_id:
+            raise ValueError(f"Expected a non-empty value for `meeting_id` but received {meeting_id!r}")
+        if not participant_id:
+            raise ValueError(f"Expected a non-empty value for `participant_id` but received {participant_id!r}")
+        return await self._put(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}",
+                account_id=account_id,
+                app_id=app_id,
+                meeting_id=meeting_id,
+                participant_id=participant_id,
+            ),
+            body=await async_maybe_transform(
+                {
+                    "custom_participant_id": custom_participant_id,
+                    "preset_name": preset_name,
+                    "name": name,
+                    "picture": picture,
+                },
+                meeting_replace_participant_params.MeetingReplaceParticipantParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=MeetingReplaceParticipantResponse,
+        )
+
+    async def revoke_participant_token(
+        self,
+        participant_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        meeting_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> MeetingRevokeParticipantTokenResponse:
+        """
+        Revokes a previously issued participant authentication token without deleting
+        the participant. Other tokens issued to the participant remain valid.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not meeting_id:
+            raise ValueError(f"Expected a non-empty value for `meeting_id` but received {meeting_id!r}")
+        if not participant_id:
+            raise ValueError(f"Expected a non-empty value for `participant_id` but received {participant_id!r}")
+        return await self._delete(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}/token",
+                account_id=account_id,
+                app_id=app_id,
+                meeting_id=meeting_id,
+                participant_id=participant_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=MeetingRevokeParticipantTokenResponse,
+        )
+
     async def update_meeting_by_id(
         self,
         meeting_id: str,
@@ -1588,6 +1869,7 @@ class AsyncMeetingsResource(AsyncAPIResource):
         account_id: str,
         app_id: str,
         ai_config: meeting_update_meeting_by_id_params.AIConfig | Omit = omit,
+        enable_sip: bool | Omit = omit,
         live_stream_on_start: bool | Omit = omit,
         persist_chat: bool | Omit = omit,
         record_on_start: bool | Omit = omit,
@@ -1614,6 +1896,10 @@ class AsyncMeetingsResource(AsyncAPIResource):
 
           ai_config: The AI Config allows you to customize the behavior of meeting transcriptions and
               summaries
+
+          enable_sip: Turns SIP dial-in on or off. Turning it off deletes the SIP URI and credentials;
+              calls already in progress continue. Turning it on again creates a new SIP URI
+              and credentials.
 
           live_stream_on_start: Specifies if the meeting should start getting livestreamed on start.
 
@@ -1664,6 +1950,7 @@ class AsyncMeetingsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "ai_config": ai_config,
+                    "enable_sip": enable_sip,
                     "live_stream_on_start": live_stream_on_start,
                     "persist_chat": persist_chat,
                     "record_on_start": record_on_start,
@@ -1717,6 +2004,12 @@ class MeetingsResourceWithRawResponse:
         self.replace_meeting_by_id = to_raw_response_wrapper(
             meetings.replace_meeting_by_id,
         )
+        self.replace_participant = to_raw_response_wrapper(
+            meetings.replace_participant,
+        )
+        self.revoke_participant_token = to_raw_response_wrapper(
+            meetings.revoke_participant_token,
+        )
         self.update_meeting_by_id = to_raw_response_wrapper(
             meetings.update_meeting_by_id,
         )
@@ -1755,6 +2048,12 @@ class AsyncMeetingsResourceWithRawResponse:
         )
         self.replace_meeting_by_id = async_to_raw_response_wrapper(
             meetings.replace_meeting_by_id,
+        )
+        self.replace_participant = async_to_raw_response_wrapper(
+            meetings.replace_participant,
+        )
+        self.revoke_participant_token = async_to_raw_response_wrapper(
+            meetings.revoke_participant_token,
         )
         self.update_meeting_by_id = async_to_raw_response_wrapper(
             meetings.update_meeting_by_id,
@@ -1795,6 +2094,12 @@ class MeetingsResourceWithStreamingResponse:
         self.replace_meeting_by_id = to_streamed_response_wrapper(
             meetings.replace_meeting_by_id,
         )
+        self.replace_participant = to_streamed_response_wrapper(
+            meetings.replace_participant,
+        )
+        self.revoke_participant_token = to_streamed_response_wrapper(
+            meetings.revoke_participant_token,
+        )
         self.update_meeting_by_id = to_streamed_response_wrapper(
             meetings.update_meeting_by_id,
         )
@@ -1833,6 +2138,12 @@ class AsyncMeetingsResourceWithStreamingResponse:
         )
         self.replace_meeting_by_id = async_to_streamed_response_wrapper(
             meetings.replace_meeting_by_id,
+        )
+        self.replace_participant = async_to_streamed_response_wrapper(
+            meetings.replace_participant,
+        )
+        self.revoke_participant_token = async_to_streamed_response_wrapper(
+            meetings.revoke_participant_token,
         )
         self.update_meeting_by_id = async_to_streamed_response_wrapper(
             meetings.update_meeting_by_id,

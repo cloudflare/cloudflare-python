@@ -11,9 +11,11 @@ from .zone_tag_get_params import ZoneTagGetParams as ZoneTagGetParams
 from .summary_get_response import SummaryGetResponse as SummaryGetResponse
 from .zone_tag_get_response import ZoneTagGetResponse as ZoneTagGetResponse
 from .account_tag_get_params import AccountTagGetParams as AccountTagGetParams
+from .zone_tag_delete_params import ZoneTagDeleteParams as ZoneTagDeleteParams
 from .zone_tag_update_params import ZoneTagUpdateParams as ZoneTagUpdateParams
 from .account_tag_get_response import AccountTagGetResponse as AccountTagGetResponse
 from .zone_tag_update_response import ZoneTagUpdateResponse as ZoneTagUpdateResponse
+from .account_tag_delete_params import AccountTagDeleteParams as AccountTagDeleteParams
 from .account_tag_update_params import AccountTagUpdateParams as AccountTagUpdateParams
 from .account_tag_update_response import AccountTagUpdateResponse as AccountTagUpdateResponse
 from .resource_tagging_list_params import ResourceTaggingListParams as ResourceTaggingListParams

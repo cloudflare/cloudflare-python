@@ -64,6 +64,14 @@ from .gateway import (
     GatewayResourceWithStreamingResponse,
     AsyncGatewayResourceWithStreamingResponse,
 )
+from .regions import (
+    RegionsResource,
+    AsyncRegionsResource,
+    RegionsResourceWithRawResponse,
+    AsyncRegionsResourceWithRawResponse,
+    RegionsResourceWithStreamingResponse,
+    AsyncRegionsResourceWithStreamingResponse,
+)
 from .tunnels import (
     TunnelsResource,
     AsyncTunnelsResource,
@@ -184,6 +192,12 @@ __all__ = [
     "AsyncTunnelsResourceWithRawResponse",
     "TunnelsResourceWithStreamingResponse",
     "AsyncTunnelsResourceWithStreamingResponse",
+    "RegionsResource",
+    "AsyncRegionsResource",
+    "RegionsResourceWithRawResponse",
+    "AsyncRegionsResourceWithRawResponse",
+    "RegionsResourceWithStreamingResponse",
+    "AsyncRegionsResourceWithStreamingResponse",
     "ConnectivitySettingsResource",
     "AsyncConnectivitySettingsResource",
     "ConnectivitySettingsResourceWithRawResponse",

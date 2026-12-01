@@ -116,8 +116,10 @@ class StoresResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncV4PagePaginationArray[StoreListResponse]:
-        """
-        Lists all the stores in an account.
+        """Lists account stores from an eventually consistent projection.
+
+        Returns retryable
+        HTTP 503 until initial backfill completes; empty accounts are ready immediately.
 
         Args:
           direction: Direction to sort objects.
@@ -334,8 +336,10 @@ class AsyncStoresResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[StoreListResponse, AsyncV4PagePaginationArray[StoreListResponse]]:
-        """
-        Lists all the stores in an account.
+        """Lists account stores from an eventually consistent projection.
+
+        Returns retryable
+        HTTP 503 until initial backfill completes; empty accounts are ready immediately.
 
         Args:
           direction: Direction to sort objects.

@@ -9,7 +9,7 @@ import pytest
 
 from cloudflare import Cloudflare, AsyncCloudflare
 from tests.utils import assert_matches_type
-from cloudflare.pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
+from cloudflare.pagination import SyncSinglePage, AsyncSinglePage
 from cloudflare.types.tenants import AccountListResponse
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -23,7 +23,7 @@ class TestAccounts:
         account = client.tenants.accounts.list(
             tenant_id="tenant_id",
         )
-        assert_matches_type(SyncV4PagePaginationArray[AccountListResponse], account, path=["response"])
+        assert_matches_type(SyncSinglePage[AccountListResponse], account, path=["response"])
 
     @parametrize
     def test_method_list_with_all_params(self, client: Cloudflare) -> None:
@@ -42,13 +42,11 @@ class TestAccounts:
                 "starts_with": "startsWith",
             },
             order_by="account_name",
-            page=0,
             page_size=0,
             page_token="page_token",
-            per_page=0,
             status="active",
         )
-        assert_matches_type(SyncV4PagePaginationArray[AccountListResponse], account, path=["response"])
+        assert_matches_type(SyncSinglePage[AccountListResponse], account, path=["response"])
 
     @parametrize
     def test_raw_response_list(self, client: Cloudflare) -> None:
@@ -59,7 +57,7 @@ class TestAccounts:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         account = response.parse()
-        assert_matches_type(SyncV4PagePaginationArray[AccountListResponse], account, path=["response"])
+        assert_matches_type(SyncSinglePage[AccountListResponse], account, path=["response"])
 
     @parametrize
     def test_streaming_response_list(self, client: Cloudflare) -> None:
@@ -70,7 +68,7 @@ class TestAccounts:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             account = response.parse()
-            assert_matches_type(SyncV4PagePaginationArray[AccountListResponse], account, path=["response"])
+            assert_matches_type(SyncSinglePage[AccountListResponse], account, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -92,7 +90,7 @@ class TestAsyncAccounts:
         account = await async_client.tenants.accounts.list(
             tenant_id="tenant_id",
         )
-        assert_matches_type(AsyncV4PagePaginationArray[AccountListResponse], account, path=["response"])
+        assert_matches_type(AsyncSinglePage[AccountListResponse], account, path=["response"])
 
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncCloudflare) -> None:
@@ -111,13 +109,11 @@ class TestAsyncAccounts:
                 "starts_with": "startsWith",
             },
             order_by="account_name",
-            page=0,
             page_size=0,
             page_token="page_token",
-            per_page=0,
             status="active",
         )
-        assert_matches_type(AsyncV4PagePaginationArray[AccountListResponse], account, path=["response"])
+        assert_matches_type(AsyncSinglePage[AccountListResponse], account, path=["response"])
 
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncCloudflare) -> None:
@@ -128,7 +124,7 @@ class TestAsyncAccounts:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         account = await response.parse()
-        assert_matches_type(AsyncV4PagePaginationArray[AccountListResponse], account, path=["response"])
+        assert_matches_type(AsyncSinglePage[AccountListResponse], account, path=["response"])
 
     @parametrize
     async def test_streaming_response_list(self, async_client: AsyncCloudflare) -> None:
@@ -139,7 +135,7 @@ class TestAsyncAccounts:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             account = await response.parse()
-            assert_matches_type(AsyncV4PagePaginationArray[AccountListResponse], account, path=["response"])
+            assert_matches_type(AsyncSinglePage[AccountListResponse], account, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

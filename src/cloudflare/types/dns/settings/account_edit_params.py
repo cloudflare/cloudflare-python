@@ -93,9 +93,6 @@ class ZoneDefaults(TypedDict, total=False):
     be flattened.
     """
 
-    foundation_dns: bool
-    """Deprecated. Use nameservers.type to configure Advanced Nameservers."""
-
     internal_dns: ZoneDefaultsInternalDNS
     """Settings for this internal zone."""
 

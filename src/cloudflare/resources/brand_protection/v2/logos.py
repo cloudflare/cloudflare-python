@@ -59,18 +59,24 @@ class LogosResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogoCreateResponse:
         """
-        Create a new saved brand protection logo query for visual similarity matching
+        Uploads a logo and creates a saved logo query that finds visually similar images
+        on scanned websites. The tag must be unique among the account's logo queries. By
+        default, the new query also searches previously scanned images (see
+        `search_lookback`). Creation fails when the account has reached its Brand
+        Protection query limit, which counts domain and logo queries together.
 
         Args:
           image_data: Base64 encoded image data. Can include data URI prefix (e.g.,
-              'data:image/png;base64,...') or just the base64 string.
+              'data:image/png;base64,...') or just the base64 string. Supported formats: PNG,
+              JPEG, GIF, WebP, BMP, and SVG. ICO is also accepted when the data includes a
+              `data:image/x-icon;base64,` prefix.
 
           similarity_threshold: Minimum similarity score (0-1) required for visual matches
 
-          tag: Unique identifier for the logo query
+          tag: Name of the logo query. Must be unique among the account's logo queries.
 
-          search_lookback: If true, search historic scanned images for matches above the similarity
-              threshold
+          search_lookback: If true, also search previously scanned images for matches above the similarity
+              threshold. Defaults to `true`.
 
           extra_headers: Send extra headers
 
@@ -113,12 +119,14 @@ class LogosResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogoDeleteResponse:
-        """Delete a saved brand protection logo query.
+        """Permanently deletes a saved logo query and all of its matches.
 
-        Returns 404 if the query ID doesn't
-        exist.
+        If the query does
+        not exist in this account, the request fails with error code 404.
 
         Args:
+          query_id: ID of the logo query.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -156,16 +164,18 @@ class LogosResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogoGetResponse:
-        """Get all saved brand protection logo queries for an account.
+        """Lists the account's saved logo queries.
 
-        Optionally specify
-        id to get a single query. Set download=true to include base64-encoded image
+        Set `id` to return a single query object
+        instead of an array. Set `download=true` to include each logo image as base64
         data.
 
         Args:
-          id: Optional query ID to retrieve a specific logo query
+          id: ID of a logo query. When set, `result` is that single query object instead of an
+              array.
 
-          download: If true, include base64-encoded image data in the response
+          download: Set to `true` to include each logo image as base64 data in `image_data`, with
+              its MIME type in `content_type`.
 
           extra_headers: Send extra headers
 
@@ -234,18 +244,24 @@ class AsyncLogosResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogoCreateResponse:
         """
-        Create a new saved brand protection logo query for visual similarity matching
+        Uploads a logo and creates a saved logo query that finds visually similar images
+        on scanned websites. The tag must be unique among the account's logo queries. By
+        default, the new query also searches previously scanned images (see
+        `search_lookback`). Creation fails when the account has reached its Brand
+        Protection query limit, which counts domain and logo queries together.
 
         Args:
           image_data: Base64 encoded image data. Can include data URI prefix (e.g.,
-              'data:image/png;base64,...') or just the base64 string.
+              'data:image/png;base64,...') or just the base64 string. Supported formats: PNG,
+              JPEG, GIF, WebP, BMP, and SVG. ICO is also accepted when the data includes a
+              `data:image/x-icon;base64,` prefix.
 
           similarity_threshold: Minimum similarity score (0-1) required for visual matches
 
-          tag: Unique identifier for the logo query
+          tag: Name of the logo query. Must be unique among the account's logo queries.
 
-          search_lookback: If true, search historic scanned images for matches above the similarity
-              threshold
+          search_lookback: If true, also search previously scanned images for matches above the similarity
+              threshold. Defaults to `true`.
 
           extra_headers: Send extra headers
 
@@ -288,12 +304,14 @@ class AsyncLogosResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogoDeleteResponse:
-        """Delete a saved brand protection logo query.
+        """Permanently deletes a saved logo query and all of its matches.
 
-        Returns 404 if the query ID doesn't
-        exist.
+        If the query does
+        not exist in this account, the request fails with error code 404.
 
         Args:
+          query_id: ID of the logo query.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -331,16 +349,18 @@ class AsyncLogosResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogoGetResponse:
-        """Get all saved brand protection logo queries for an account.
+        """Lists the account's saved logo queries.
 
-        Optionally specify
-        id to get a single query. Set download=true to include base64-encoded image
+        Set `id` to return a single query object
+        instead of an array. Set `download=true` to include each logo image as base64
         data.
 
         Args:
-          id: Optional query ID to retrieve a specific logo query
+          id: ID of a logo query. When set, `result` is that single query object instead of an
+              array.
 
-          download: If true, include base64-encoded image data in the response
+          download: Set to `true` to include each logo image as base64 data in `image_data`, with
+              its MIME type in `content_type`.
 
           extra_headers: Send extra headers
 

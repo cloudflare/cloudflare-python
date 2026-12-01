@@ -99,9 +99,6 @@ class ZoneEditResponse(BaseModel):
     be flattened.
     """
 
-    foundation_dns: bool
-    """Deprecated. Use nameservers.type to configure Advanced Nameservers."""
-
     internal_dns: InternalDNS
     """Settings for this internal zone."""
 

@@ -104,6 +104,7 @@ class SpendingLimitResource(SyncAPIResource):
             cast_to=cast(Type[object], ResultWrapper[object]),
         )
 
+    @typing_extensions.deprecated("deprecated")
     def delete(
         self,
         *,
@@ -141,6 +142,7 @@ class SpendingLimitResource(SyncAPIResource):
             cast_to=cast(Type[object], ResultWrapper[object]),
         )
 
+    @typing_extensions.deprecated("deprecated")
     def get(
         self,
         *,
@@ -257,6 +259,7 @@ class AsyncSpendingLimitResource(AsyncAPIResource):
             cast_to=cast(Type[object], ResultWrapper[object]),
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def delete(
         self,
         *,
@@ -294,6 +297,7 @@ class AsyncSpendingLimitResource(AsyncAPIResource):
             cast_to=cast(Type[object], ResultWrapper[object]),
         )
 
+    @typing_extensions.deprecated("deprecated")
     async def get(
         self,
         *,
@@ -341,11 +345,15 @@ class SpendingLimitResourceWithRawResponse:
                 spending_limit.create,  # pyright: ignore[reportDeprecated],
             )
         )
-        self.delete = to_raw_response_wrapper(
-            spending_limit.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                spending_limit.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.get = to_raw_response_wrapper(
-            spending_limit.get,
+        self.get = (  # pyright: ignore[reportDeprecated]
+            to_raw_response_wrapper(
+                spending_limit.get,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -358,11 +366,15 @@ class AsyncSpendingLimitResourceWithRawResponse:
                 spending_limit.create,  # pyright: ignore[reportDeprecated],
             )
         )
-        self.delete = async_to_raw_response_wrapper(
-            spending_limit.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                spending_limit.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.get = async_to_raw_response_wrapper(
-            spending_limit.get,
+        self.get = (  # pyright: ignore[reportDeprecated]
+            async_to_raw_response_wrapper(
+                spending_limit.get,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -375,11 +387,15 @@ class SpendingLimitResourceWithStreamingResponse:
                 spending_limit.create,  # pyright: ignore[reportDeprecated],
             )
         )
-        self.delete = to_streamed_response_wrapper(
-            spending_limit.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                spending_limit.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.get = to_streamed_response_wrapper(
-            spending_limit.get,
+        self.get = (  # pyright: ignore[reportDeprecated]
+            to_streamed_response_wrapper(
+                spending_limit.get,  # pyright: ignore[reportDeprecated],
+            )
         )
 
 
@@ -392,9 +408,13 @@ class AsyncSpendingLimitResourceWithStreamingResponse:
                 spending_limit.create,  # pyright: ignore[reportDeprecated],
             )
         )
-        self.delete = async_to_streamed_response_wrapper(
-            spending_limit.delete,
+        self.delete = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                spending_limit.delete,  # pyright: ignore[reportDeprecated],
+            )
         )
-        self.get = async_to_streamed_response_wrapper(
-            spending_limit.get,
+        self.get = (  # pyright: ignore[reportDeprecated]
+            async_to_streamed_response_wrapper(
+                spending_limit.get,  # pyright: ignore[reportDeprecated],
+            )
         )

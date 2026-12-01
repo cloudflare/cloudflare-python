@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import typing_extensions
-from typing import Type, Optional, cast
+from typing import Dict, Type, Optional, cast
 from typing_extensions import Literal
 
 import httpx
@@ -21,9 +21,10 @@ from ...._response import (
 from ...._wrappers import ResultWrapper
 from ....pagination import SyncCursorPagination, AsyncCursorPagination
 from ...._base_client import AsyncPaginator, make_request_options
-from ....types.zero_trust.devices import device_get_params, device_list_params
+from ....types.zero_trust.devices import device_get_params, device_list_params, device_update_params
 from ....types.zero_trust.devices.device_get_response import DeviceGetResponse
 from ....types.zero_trust.devices.device_list_response import DeviceListResponse
+from ....types.zero_trust.devices.device_update_response import DeviceUpdateResponse
 
 __all__ = ["DevicesResource", "AsyncDevicesResource"]
 
@@ -47,6 +48,55 @@ class DevicesResource(SyncAPIResource):
         For more information, see https://www.github.com/cloudflare/cloudflare-python#with_streaming_response
         """
         return DevicesResourceWithStreamingResponse(self)
+
+    def update(
+        self,
+        device_id: str,
+        *,
+        account_id: str,
+        tags: Dict[str, str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DeviceUpdateResponse:
+        """
+        Updates properties of a WARP device.
+
+        Args:
+          tags: Replaces all tags assigned to the physical device. An empty object removes all
+              tags.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not device_id:
+            raise ValueError(f"Expected a non-empty value for `device_id` but received {device_id!r}")
+        return self._patch(
+            path_template(
+                "/accounts/{account_id}/devices/physical-devices/{device_id}",
+                account_id=account_id,
+                device_id=device_id,
+            ),
+            body=maybe_transform({"tags": tags}, device_update_params.DeviceUpdateParams),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[DeviceUpdateResponse]._unwrapper,
+            ),
+            cast_to=cast(Type[DeviceUpdateResponse], ResultWrapper[DeviceUpdateResponse]),
+        )
 
     def list(
         self,
@@ -313,6 +363,55 @@ class AsyncDevicesResource(AsyncAPIResource):
         """
         return AsyncDevicesResourceWithStreamingResponse(self)
 
+    async def update(
+        self,
+        device_id: str,
+        *,
+        account_id: str,
+        tags: Dict[str, str] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DeviceUpdateResponse:
+        """
+        Updates properties of a WARP device.
+
+        Args:
+          tags: Replaces all tags assigned to the physical device. An empty object removes all
+              tags.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not device_id:
+            raise ValueError(f"Expected a non-empty value for `device_id` but received {device_id!r}")
+        return await self._patch(
+            path_template(
+                "/accounts/{account_id}/devices/physical-devices/{device_id}",
+                account_id=account_id,
+                device_id=device_id,
+            ),
+            body=await async_maybe_transform({"tags": tags}, device_update_params.DeviceUpdateParams),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[DeviceUpdateResponse]._unwrapper,
+            ),
+            cast_to=cast(Type[DeviceUpdateResponse], ResultWrapper[DeviceUpdateResponse]),
+        )
+
     def list(
         self,
         *,
@@ -562,6 +661,9 @@ class DevicesResourceWithRawResponse:
     def __init__(self, devices: DevicesResource) -> None:
         self._devices = devices
 
+        self.update = to_raw_response_wrapper(
+            devices.update,
+        )
         self.list = to_raw_response_wrapper(
             devices.list,
         )
@@ -582,6 +684,9 @@ class AsyncDevicesResourceWithRawResponse:
     def __init__(self, devices: AsyncDevicesResource) -> None:
         self._devices = devices
 
+        self.update = async_to_raw_response_wrapper(
+            devices.update,
+        )
         self.list = async_to_raw_response_wrapper(
             devices.list,
         )
@@ -602,6 +707,9 @@ class DevicesResourceWithStreamingResponse:
     def __init__(self, devices: DevicesResource) -> None:
         self._devices = devices
 
+        self.update = to_streamed_response_wrapper(
+            devices.update,
+        )
         self.list = to_streamed_response_wrapper(
             devices.list,
         )
@@ -622,6 +730,9 @@ class AsyncDevicesResourceWithStreamingResponse:
     def __init__(self, devices: AsyncDevicesResource) -> None:
         self._devices = devices
 
+        self.update = async_to_streamed_response_wrapper(
+            devices.update,
+        )
         self.list = async_to_streamed_response_wrapper(
             devices.list,
         )

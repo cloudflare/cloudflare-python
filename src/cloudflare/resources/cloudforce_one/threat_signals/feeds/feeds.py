@@ -100,6 +100,7 @@ class FeedsResource(SyncAPIResource):
         display_name: Optional[str] | Omit = omit,
         enabled: bool | Omit = omit,
         poll_interval_s: int | Omit = omit,
+        tagging_enabled: bool | Omit = omit,
         title: Optional[str] | Omit = omit,
         url: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -132,6 +133,9 @@ class FeedsResource(SyncAPIResource):
 
           poll_interval_s: Polling interval in seconds (60-86400). Default 300s (5 minutes).
 
+          tagging_enabled: When enabled, new articles from this feed are tagged automatically by AI.
+              Changes apply to articles processed afterwards. Default false.
+
           title: Override the feed's title. Null clears it; omit to keep existing or derived
               value.
 
@@ -157,6 +161,7 @@ class FeedsResource(SyncAPIResource):
                     "display_name": display_name,
                     "enabled": enabled,
                     "poll_interval_s": poll_interval_s,
+                    "tagging_enabled": tagging_enabled,
                     "title": title,
                     "url": url,
                 },
@@ -317,6 +322,7 @@ class FeedsResource(SyncAPIResource):
         display_name: Optional[str] | Omit = omit,
         enabled: bool | Omit = omit,
         poll_interval_s: int | Omit = omit,
+        tagging_enabled: bool | Omit = omit,
         title: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -340,6 +346,9 @@ class FeedsResource(SyncAPIResource):
           enabled: Whether to actively poll the feed. Omit to keep current value.
 
           poll_interval_s: New polling interval in seconds (60-86400). Omit to keep current value.
+
+          tagging_enabled: When enabled, new articles from this feed are tagged automatically by AI.
+              Changes apply to articles processed afterwards. Omit to keep current value.
 
           title: Override the feed's title. Null clears it; omit to keep existing or derived
               value.
@@ -368,6 +377,7 @@ class FeedsResource(SyncAPIResource):
                     "display_name": display_name,
                     "enabled": enabled,
                     "poll_interval_s": poll_interval_s,
+                    "tagging_enabled": tagging_enabled,
                     "title": title,
                 },
                 feed_edit_params.FeedEditParams,
@@ -474,6 +484,7 @@ class AsyncFeedsResource(AsyncAPIResource):
         display_name: Optional[str] | Omit = omit,
         enabled: bool | Omit = omit,
         poll_interval_s: int | Omit = omit,
+        tagging_enabled: bool | Omit = omit,
         title: Optional[str] | Omit = omit,
         url: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -506,6 +517,9 @@ class AsyncFeedsResource(AsyncAPIResource):
 
           poll_interval_s: Polling interval in seconds (60-86400). Default 300s (5 minutes).
 
+          tagging_enabled: When enabled, new articles from this feed are tagged automatically by AI.
+              Changes apply to articles processed afterwards. Default false.
+
           title: Override the feed's title. Null clears it; omit to keep existing or derived
               value.
 
@@ -531,6 +545,7 @@ class AsyncFeedsResource(AsyncAPIResource):
                     "display_name": display_name,
                     "enabled": enabled,
                     "poll_interval_s": poll_interval_s,
+                    "tagging_enabled": tagging_enabled,
                     "title": title,
                     "url": url,
                 },
@@ -691,6 +706,7 @@ class AsyncFeedsResource(AsyncAPIResource):
         display_name: Optional[str] | Omit = omit,
         enabled: bool | Omit = omit,
         poll_interval_s: int | Omit = omit,
+        tagging_enabled: bool | Omit = omit,
         title: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -714,6 +730,9 @@ class AsyncFeedsResource(AsyncAPIResource):
           enabled: Whether to actively poll the feed. Omit to keep current value.
 
           poll_interval_s: New polling interval in seconds (60-86400). Omit to keep current value.
+
+          tagging_enabled: When enabled, new articles from this feed are tagged automatically by AI.
+              Changes apply to articles processed afterwards. Omit to keep current value.
 
           title: Override the feed's title. Null clears it; omit to keep existing or derived
               value.
@@ -742,6 +761,7 @@ class AsyncFeedsResource(AsyncAPIResource):
                     "display_name": display_name,
                     "enabled": enabled,
                     "poll_interval_s": poll_interval_s,
+                    "tagging_enabled": tagging_enabled,
                     "title": title,
                 },
                 feed_edit_params.FeedEditParams,

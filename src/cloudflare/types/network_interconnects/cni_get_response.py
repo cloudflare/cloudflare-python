@@ -17,6 +17,11 @@ class Magic(BaseModel):
 
 
 class BGP(BaseModel):
+    """BGP Control settings.
+
+    For non-GCP CNIs, null disables BGP Control. GCP CNIs require BGP configuration, so explicit null is rejected; omission preserves stored settings or repairs missing settings with the Google defaults.
+    """
+
     customer_asn: int
     """ASN used on the customer end of the BGP session"""
 
@@ -70,10 +75,17 @@ class CNIGetResponse(BaseModel):
     """Cloudflare end of the point-to-point link"""
 
     bgp: Optional[BGP] = None
+    """BGP Control settings.
+
+    For non-GCP CNIs, null disables BGP Control. GCP CNIs require BGP configuration,
+    so explicit null is rejected; omission preserves stored settings or repairs
+    missing settings with the Google defaults.
+    """
 
     bgp_mode: Optional[Literal["dynamic_route_exchange", "advertise_only"]] = None
-    """The BGP mode for a CNI. One of the following:
+    """Controls the customer-facing route exchange behavior.
 
-    - `dynamic_route_exchange`
-    - `advertise_only`
+    Omitting this field during an update preserves the current mode. When enabling
+    BGP on a BGP-disabled CNI, an omitted or null mode defaults to AdvertiseOnly.
+    Otherwise, null clears the explicitly selected mode.
     """

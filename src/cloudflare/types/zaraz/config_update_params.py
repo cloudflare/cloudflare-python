@@ -118,6 +118,9 @@ class Settings(TypedDict, total=False):
     auto_inject_script: Required[Annotated[bool, PropertyInfo(alias="autoInjectScript")]]
     """Automatic injection of Zaraz scripts enabled."""
 
+    bot_score_threshold: Annotated[int, PropertyInfo(alias="botScoreThreshold")]
+    """Minimum bot score required to load Zaraz."""
+
     context_enricher: Annotated[SettingsContextEnricher, PropertyInfo(alias="contextEnricher")]
     """Details of the worker that receives and edits Zaraz Context object."""
 
@@ -163,7 +166,7 @@ class ToolsZarazManagedComponent(TypedDict, total=False):
     """List of blocking trigger IDs."""
 
     component: Required[str]
-    """Tool's internal name."""
+    """Name of the Managed Component the tool runs, for example `google-analytics_v4`."""
 
     default_fields: Required[Annotated[Dict[str, Union[str, bool]], PropertyInfo(alias="defaultFields")]]
     """Default fields for tool's actions."""
@@ -209,11 +212,13 @@ class ToolsZarazManagedComponent(TypedDict, total=False):
 
 
 class ToolsWorkerWorker(TypedDict, total=False):
-    """Cloudflare worker that acts as a managed component."""
+    """Cloudflare Worker that acts as a Managed Component."""
 
     escaped_worker_name: Required[Annotated[str, PropertyInfo(alias="escapedWorkerName")]]
+    """Name of the Worker script."""
 
     worker_tag: Required[Annotated[str, PropertyInfo(alias="workerTag")]]
+    """Tag of the Worker script."""
 
 
 class ToolsWorker(TypedDict, total=False):
@@ -221,7 +226,7 @@ class ToolsWorker(TypedDict, total=False):
     """List of blocking trigger IDs."""
 
     component: Required[str]
-    """Tool's internal name."""
+    """Name of the Managed Component the tool runs, for example `google-analytics_v4`."""
 
     default_fields: Required[Annotated[Dict[str, Union[str, bool]], PropertyInfo(alias="defaultFields")]]
     """Default fields for tool's actions."""
@@ -241,7 +246,7 @@ class ToolsWorker(TypedDict, total=False):
     type: Required[Literal["custom-mc"]]
 
     worker: Required[ToolsWorkerWorker]
-    """Cloudflare worker that acts as a managed component."""
+    """Cloudflare Worker that acts as a Managed Component."""
 
     actions: Dict[str, NeoEventParam]
     """Actions configured on a tool. Either this or neoEvents field is required."""

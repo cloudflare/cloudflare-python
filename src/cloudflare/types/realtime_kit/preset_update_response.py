@@ -278,6 +278,9 @@ class DataPermissions(BaseModel):
 
     accept_stage_requests: Optional[bool] = None
 
+    can_edit_meeting_title: Optional[bool] = None
+    """Allows renaming the meeting for the current session"""
+
     is_recorder: Optional[bool] = None
 
     stage_access: Optional[Literal["ALLOWED", "NOT_ALLOWED", "CAN_REQUEST"]] = None

@@ -17,13 +17,3 @@ class WebhookUpdateParams(TypedDict, total=False):
     This will be included in the request body when you receive a webhook
     notification.
     """
-
-    url: Required[str]
-    """The POST endpoint to call when dispatching a notification."""
-
-    secret: str
-    """
-    Optional secret that will be passed in the `cf-webhook-auth` header when
-    dispatching generic webhook notifications or formatted for supported
-    destinations. Secrets are not returned in any API response body.
-    """

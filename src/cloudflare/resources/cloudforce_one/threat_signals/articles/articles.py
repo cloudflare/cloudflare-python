@@ -92,7 +92,20 @@ class ArticlesResource(SyncAPIResource):
         article_id: SequenceNotStr[str] | Omit = omit,
         cursor: str | Omit = omit,
         feed_category: str | Omit = omit,
-        feed_id: str | Omit = omit,
+        feed_category_id: List[
+            Literal[
+                "b12a0fd6-f7b9-5393-9ef3-f888d506c550",
+                "d5b70eaa-626f-5761-b55b-6d9590df49fb",
+                "3b572d2b-890d-5286-9433-f18c85079030",
+                "17f90d3b-37d3-5241-8ad4-7d6abbc2006c",
+                "c68f28e9-7e8f-5d4b-853b-f3076893a9ee",
+                "bb0e4a94-38ab-5c14-80a7-28cee9f4b139",
+                "b1ef66d9-a73c-58dc-b269-22d34dfd11f4",
+                "ab02a976-0a20-5c76-a553-7f6325afacfe",
+            ]
+        ]
+        | Omit = omit,
+        feed_id: SequenceNotStr[str] | Omit = omit,
         fetched_after: Union[str, datetime] | Omit = omit,
         fetched_before: Union[str, datetime] | Omit = omit,
         include_total: bool | Omit = omit,
@@ -131,9 +144,16 @@ class ArticlesResource(SyncAPIResource):
               `per_page`, `sort`, `include_total`, or any article filter alongside it returns
               a 400 `CursorFilterConflictError`.
 
-          feed_category: Exact feed-category filter after trimming. Omit to include every category.
+          feed_category: Exact match on a feed's legacy free-form category after trimming. Omit to
+              include every category; to filter by the categories shown on feeds, use
+              feed_category_id.
 
-          feed_id: Feed UUID filter. Omit to include articles from every account feed.
+          feed_category_id: Repeatable feed category UUID filter, using the ids from the feed categories
+              list. An article matches when its feed has any selected category; feeds without
+              a category never match.
+
+          feed_id: Repeatable feed UUID filter. An article matches any selected feed. Omit to
+              include articles from every account feed.
 
           fetched_after: Include articles fetched at or after this ISO 8601 date-time with Z or a numeric
               UTC offset; normalized to UTC.
@@ -214,6 +234,7 @@ class ArticlesResource(SyncAPIResource):
                         "article_id": article_id,
                         "cursor": cursor,
                         "feed_category": feed_category,
+                        "feed_category_id": feed_category_id,
                         "feed_id": feed_id,
                         "fetched_after": fetched_after,
                         "fetched_before": fetched_before,
@@ -428,7 +449,20 @@ class AsyncArticlesResource(AsyncAPIResource):
         article_id: SequenceNotStr[str] | Omit = omit,
         cursor: str | Omit = omit,
         feed_category: str | Omit = omit,
-        feed_id: str | Omit = omit,
+        feed_category_id: List[
+            Literal[
+                "b12a0fd6-f7b9-5393-9ef3-f888d506c550",
+                "d5b70eaa-626f-5761-b55b-6d9590df49fb",
+                "3b572d2b-890d-5286-9433-f18c85079030",
+                "17f90d3b-37d3-5241-8ad4-7d6abbc2006c",
+                "c68f28e9-7e8f-5d4b-853b-f3076893a9ee",
+                "bb0e4a94-38ab-5c14-80a7-28cee9f4b139",
+                "b1ef66d9-a73c-58dc-b269-22d34dfd11f4",
+                "ab02a976-0a20-5c76-a553-7f6325afacfe",
+            ]
+        ]
+        | Omit = omit,
+        feed_id: SequenceNotStr[str] | Omit = omit,
         fetched_after: Union[str, datetime] | Omit = omit,
         fetched_before: Union[str, datetime] | Omit = omit,
         include_total: bool | Omit = omit,
@@ -467,9 +501,16 @@ class AsyncArticlesResource(AsyncAPIResource):
               `per_page`, `sort`, `include_total`, or any article filter alongside it returns
               a 400 `CursorFilterConflictError`.
 
-          feed_category: Exact feed-category filter after trimming. Omit to include every category.
+          feed_category: Exact match on a feed's legacy free-form category after trimming. Omit to
+              include every category; to filter by the categories shown on feeds, use
+              feed_category_id.
 
-          feed_id: Feed UUID filter. Omit to include articles from every account feed.
+          feed_category_id: Repeatable feed category UUID filter, using the ids from the feed categories
+              list. An article matches when its feed has any selected category; feeds without
+              a category never match.
+
+          feed_id: Repeatable feed UUID filter. An article matches any selected feed. Omit to
+              include articles from every account feed.
 
           fetched_after: Include articles fetched at or after this ISO 8601 date-time with Z or a numeric
               UTC offset; normalized to UTC.
@@ -550,6 +591,7 @@ class AsyncArticlesResource(AsyncAPIResource):
                         "article_id": article_id,
                         "cursor": cursor,
                         "feed_category": feed_category,
+                        "feed_category_id": feed_category_id,
                         "feed_id": feed_id,
                         "fetched_after": fetched_after,
                         "fetched_before": fetched_before,

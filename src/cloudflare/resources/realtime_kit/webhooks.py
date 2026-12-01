@@ -28,6 +28,7 @@ from ...types.realtime_kit.webhook_get_webhooks_response import WebhookGetWebhoo
 from ...types.realtime_kit.webhook_create_webhook_response import WebhookCreateWebhookResponse
 from ...types.realtime_kit.webhook_delete_webhook_response import WebhookDeleteWebhookResponse
 from ...types.realtime_kit.webhook_replace_webhook_response import WebhookReplaceWebhookResponse
+from ...types.realtime_kit.webhook_get_all_webhooks_response import WebhookGetAllWebhooksResponse
 from ...types.realtime_kit.webhook_get_webhook_by_id_response import WebhookGetWebhookByIDResponse
 
 __all__ = ["WebhooksResource", "AsyncWebhooksResource"]
@@ -214,6 +215,8 @@ class WebhooksResource(SyncAPIResource):
 
           app_id: The app identifier tag.
 
+          enabled: Omit to keep the current value.
+
           events: Events that the webhook will get triggered by
 
           name: Name of the webhook
@@ -254,6 +257,48 @@ class WebhooksResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=WebhookEditWebhookResponse,
+        )
+
+    def get_all_webhooks(
+        self,
+        app_id: str,
+        *,
+        account_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WebhookGetAllWebhooksResponse:
+        """
+        Returns the list of webhook event names supported by RealtimeKit.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        return self._get(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/webhooks/all", account_id=account_id, app_id=app_id
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=WebhookGetAllWebhooksResponse,
         )
 
     def get_webhook_by_id(
@@ -609,6 +654,8 @@ class AsyncWebhooksResource(AsyncAPIResource):
 
           app_id: The app identifier tag.
 
+          enabled: Omit to keep the current value.
+
           events: Events that the webhook will get triggered by
 
           name: Name of the webhook
@@ -649,6 +696,48 @@ class AsyncWebhooksResource(AsyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=WebhookEditWebhookResponse,
+        )
+
+    async def get_all_webhooks(
+        self,
+        app_id: str,
+        *,
+        account_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WebhookGetAllWebhooksResponse:
+        """
+        Returns the list of webhook event names supported by RealtimeKit.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        return await self._get(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/webhooks/all", account_id=account_id, app_id=app_id
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=WebhookGetAllWebhooksResponse,
         )
 
     async def get_webhook_by_id(
@@ -836,6 +925,9 @@ class WebhooksResourceWithRawResponse:
         self.edit_webhook = to_raw_response_wrapper(
             webhooks.edit_webhook,
         )
+        self.get_all_webhooks = to_raw_response_wrapper(
+            webhooks.get_all_webhooks,
+        )
         self.get_webhook_by_id = to_raw_response_wrapper(
             webhooks.get_webhook_by_id,
         )
@@ -859,6 +951,9 @@ class AsyncWebhooksResourceWithRawResponse:
         )
         self.edit_webhook = async_to_raw_response_wrapper(
             webhooks.edit_webhook,
+        )
+        self.get_all_webhooks = async_to_raw_response_wrapper(
+            webhooks.get_all_webhooks,
         )
         self.get_webhook_by_id = async_to_raw_response_wrapper(
             webhooks.get_webhook_by_id,
@@ -884,6 +979,9 @@ class WebhooksResourceWithStreamingResponse:
         self.edit_webhook = to_streamed_response_wrapper(
             webhooks.edit_webhook,
         )
+        self.get_all_webhooks = to_streamed_response_wrapper(
+            webhooks.get_all_webhooks,
+        )
         self.get_webhook_by_id = to_streamed_response_wrapper(
             webhooks.get_webhook_by_id,
         )
@@ -907,6 +1005,9 @@ class AsyncWebhooksResourceWithStreamingResponse:
         )
         self.edit_webhook = async_to_streamed_response_wrapper(
             webhooks.edit_webhook,
+        )
+        self.get_all_webhooks = async_to_streamed_response_wrapper(
+            webhooks.get_all_webhooks,
         )
         self.get_webhook_by_id = async_to_streamed_response_wrapper(
             webhooks.get_webhook_by_id,

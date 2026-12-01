@@ -170,8 +170,8 @@ class ServersResource(SyncAPIResource):
         is_shared_oauth_callback_enabled: bool | Omit = omit,
         name: str | Omit = omit,
         secure_web_gateway: bool | Omit = omit,
-        updated_prompts: Iterable[server_update_params.UpdatedPrompt] | Omit = omit,
-        updated_tools: Iterable[server_update_params.UpdatedTool] | Omit = omit,
+        updated_prompts: Optional[Iterable[server_update_params.UpdatedPrompt]] | Omit = omit,
+        updated_tools: Optional[Iterable[server_update_params.UpdatedTool]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -219,9 +219,11 @@ class ServersResource(SyncAPIResource):
 
           secure_web_gateway: Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
 
-          updated_prompts: Server-wide prompt capability overrides.
+          updated_prompts: Prompt overrides. Omit to preserve, send [] to clear, or null to reset the field
+              to absence.
 
-          updated_tools: Server-wide tool capability overrides.
+          updated_tools: Tool overrides. Omit to preserve, send [] to clear, or null to reset the field
+              to absence.
 
           extra_headers: Send extra headers
 
@@ -579,8 +581,8 @@ class AsyncServersResource(AsyncAPIResource):
         is_shared_oauth_callback_enabled: bool | Omit = omit,
         name: str | Omit = omit,
         secure_web_gateway: bool | Omit = omit,
-        updated_prompts: Iterable[server_update_params.UpdatedPrompt] | Omit = omit,
-        updated_tools: Iterable[server_update_params.UpdatedTool] | Omit = omit,
+        updated_prompts: Optional[Iterable[server_update_params.UpdatedPrompt]] | Omit = omit,
+        updated_tools: Optional[Iterable[server_update_params.UpdatedTool]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -628,9 +630,11 @@ class AsyncServersResource(AsyncAPIResource):
 
           secure_web_gateway: Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
 
-          updated_prompts: Server-wide prompt capability overrides.
+          updated_prompts: Prompt overrides. Omit to preserve, send [] to clear, or null to reset the field
+              to absence.
 
-          updated_tools: Server-wide tool capability overrides.
+          updated_tools: Tool overrides. Omit to preserve, send [] to clear, or null to reset the field
+              to absence.
 
           extra_headers: Send extra headers
 

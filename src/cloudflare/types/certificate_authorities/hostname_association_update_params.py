@@ -14,6 +14,7 @@ class HostnameAssociationUpdateParams(TypedDict, total=False):
     """Identifier."""
 
     hostnames: SequenceNotStr[str]
+    """Unordered set of hostnames. Hostnames are stored as lowercase punycode."""
 
     mtls_certificate_id: str
     """

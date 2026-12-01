@@ -20,4 +20,7 @@ class InterconnectListParams(TypedDict, total=False):
     """If specified, only show interconnects located at the given site"""
 
     type: Optional[str]
-    """If specified, only show interconnects of the given type"""
+    """Type of interconnect to list, such as `direct` or `gcp_partner`.
+
+    Defaults to `direct`.
+    """

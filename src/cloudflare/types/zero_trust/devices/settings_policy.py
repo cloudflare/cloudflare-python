@@ -160,6 +160,12 @@ class SettingsPolicy(BaseModel):
     reauthentication.
     """
 
+    enable_netbt: Optional[bool] = None
+    """
+    Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+    interface. (Windows only). NetBT is disabled by default for security reasons.
+    """
+
     enabled: Optional[bool] = None
     """Whether the policy will be applied to matching devices."""
 

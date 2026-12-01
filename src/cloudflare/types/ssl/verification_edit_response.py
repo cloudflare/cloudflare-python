@@ -13,4 +13,4 @@ class VerificationEditResponse(BaseModel):
     """Result status."""
 
     validation_method: Optional[Literal["http", "cname", "txt", "email"]] = None
-    """Desired validation method."""
+    """SSL validation method."""

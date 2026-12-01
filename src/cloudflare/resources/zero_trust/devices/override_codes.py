@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import typing_extensions
 from typing import Type, Optional, cast
+from typing_extensions import Literal
 
 import httpx
 
-from ...._types import Body, Query, Headers, NotGiven, not_given
-from ...._utils import path_template
+from ...._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ...._utils import path_template, maybe_transform, async_maybe_transform
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
 from ...._response import (
@@ -19,8 +20,10 @@ from ...._response import (
 )
 from ...._wrappers import ResultWrapper
 from ...._base_client import make_request_options
+from ....types.zero_trust.devices import override_code_create_params
 from ....types.zero_trust.devices.override_code_get_response import OverrideCodeGetResponse
 from ....types.zero_trust.devices.override_code_list_response import OverrideCodeListResponse
+from ....types.zero_trust.devices.override_code_create_response import OverrideCodeCreateResponse
 
 __all__ = ["OverrideCodesResource", "AsyncOverrideCodesResource"]
 
@@ -44,6 +47,65 @@ class OverrideCodesResource(SyncAPIResource):
         For more information, see https://www.github.com/cloudflare/cloudflare-python#with_streaming_response
         """
         return OverrideCodesResourceWithStreamingResponse(self)
+
+    def create(
+        self,
+        *,
+        account_id: str,
+        duration_hours: int,
+        scope: Literal["account", "device"],
+        type: Literal["uninstall_protection"],
+        device_id: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> OverrideCodeCreateResponse:
+        """
+        Generates an account-wide or device-specific uninstall protection override code.
+
+        Args:
+          duration_hours: Number of hours for which the override code should remain valid.
+
+          scope: Whether the code applies to every device in the account or one physical device.
+
+          type: The feature that the override code applies to.
+
+          device_id: Physical device ID. Required when scope is device and forbidden when scope is
+              account.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        return self._post(
+            path_template("/accounts/{account_id}/devices/override_codes", account_id=account_id),
+            body=maybe_transform(
+                {
+                    "duration_hours": duration_hours,
+                    "scope": scope,
+                    "type": type,
+                    "device_id": device_id,
+                },
+                override_code_create_params.OverrideCodeCreateParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[OverrideCodeCreateResponse]._unwrapper,
+            ),
+            cast_to=cast(Type[OverrideCodeCreateResponse], ResultWrapper[OverrideCodeCreateResponse]),
+        )
 
     @typing_extensions.deprecated("deprecated")
     def list(
@@ -165,6 +227,65 @@ class AsyncOverrideCodesResource(AsyncAPIResource):
         """
         return AsyncOverrideCodesResourceWithStreamingResponse(self)
 
+    async def create(
+        self,
+        *,
+        account_id: str,
+        duration_hours: int,
+        scope: Literal["account", "device"],
+        type: Literal["uninstall_protection"],
+        device_id: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> OverrideCodeCreateResponse:
+        """
+        Generates an account-wide or device-specific uninstall protection override code.
+
+        Args:
+          duration_hours: Number of hours for which the override code should remain valid.
+
+          scope: Whether the code applies to every device in the account or one physical device.
+
+          type: The feature that the override code applies to.
+
+          device_id: Physical device ID. Required when scope is device and forbidden when scope is
+              account.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        return await self._post(
+            path_template("/accounts/{account_id}/devices/override_codes", account_id=account_id),
+            body=await async_maybe_transform(
+                {
+                    "duration_hours": duration_hours,
+                    "scope": scope,
+                    "type": type,
+                    "device_id": device_id,
+                },
+                override_code_create_params.OverrideCodeCreateParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[OverrideCodeCreateResponse]._unwrapper,
+            ),
+            cast_to=cast(Type[OverrideCodeCreateResponse], ResultWrapper[OverrideCodeCreateResponse]),
+        )
+
     @typing_extensions.deprecated("deprecated")
     async def list(
         self,
@@ -269,6 +390,9 @@ class OverrideCodesResourceWithRawResponse:
     def __init__(self, override_codes: OverrideCodesResource) -> None:
         self._override_codes = override_codes
 
+        self.create = to_raw_response_wrapper(
+            override_codes.create,
+        )
         self.list = (  # pyright: ignore[reportDeprecated]
             to_raw_response_wrapper(
                 override_codes.list,  # pyright: ignore[reportDeprecated],
@@ -283,6 +407,9 @@ class AsyncOverrideCodesResourceWithRawResponse:
     def __init__(self, override_codes: AsyncOverrideCodesResource) -> None:
         self._override_codes = override_codes
 
+        self.create = async_to_raw_response_wrapper(
+            override_codes.create,
+        )
         self.list = (  # pyright: ignore[reportDeprecated]
             async_to_raw_response_wrapper(
                 override_codes.list,  # pyright: ignore[reportDeprecated],
@@ -297,6 +424,9 @@ class OverrideCodesResourceWithStreamingResponse:
     def __init__(self, override_codes: OverrideCodesResource) -> None:
         self._override_codes = override_codes
 
+        self.create = to_streamed_response_wrapper(
+            override_codes.create,
+        )
         self.list = (  # pyright: ignore[reportDeprecated]
             to_streamed_response_wrapper(
                 override_codes.list,  # pyright: ignore[reportDeprecated],
@@ -311,6 +441,9 @@ class AsyncOverrideCodesResourceWithStreamingResponse:
     def __init__(self, override_codes: AsyncOverrideCodesResource) -> None:
         self._override_codes = override_codes
 
+        self.create = async_to_streamed_response_wrapper(
+            override_codes.create,
+        )
         self.list = (  # pyright: ignore[reportDeprecated]
             async_to_streamed_response_wrapper(
                 override_codes.list,  # pyright: ignore[reportDeprecated],

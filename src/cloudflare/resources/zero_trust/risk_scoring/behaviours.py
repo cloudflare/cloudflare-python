@@ -57,11 +57,16 @@ class BehavioursResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[BehaviourUpdateResponse]:
-        """
-        Updates risk score behavior configurations, defining weights and thresholds for
-        risk calculation.
+        """Updates the configuration of one or more risk behaviors for an account.
+
+        The
+        server skips an unknown behavior, and a behavior that the account does not have
+        the gates or entitlements for. The response contains all behaviors for the
+        account.
 
         Args:
+          behaviors: Settings for each behavior to update, keyed by behavior ID.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -96,9 +101,11 @@ class BehavioursResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[BehaviourGetResponse]:
-        """
-        Retrieves configured risk score behaviors that define how user actions affect
-        their overall risk score.
+        """Gets all risk behaviors for an account and their configuration.
+
+        The response
+        omits a disabled behavior when the account does not have the gates or
+        entitlements for that behavior.
 
         Args:
           extra_headers: Send extra headers
@@ -156,11 +163,16 @@ class AsyncBehavioursResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[BehaviourUpdateResponse]:
-        """
-        Updates risk score behavior configurations, defining weights and thresholds for
-        risk calculation.
+        """Updates the configuration of one or more risk behaviors for an account.
+
+        The
+        server skips an unknown behavior, and a behavior that the account does not have
+        the gates or entitlements for. The response contains all behaviors for the
+        account.
 
         Args:
+          behaviors: Settings for each behavior to update, keyed by behavior ID.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -195,9 +207,11 @@ class AsyncBehavioursResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[BehaviourGetResponse]:
-        """
-        Retrieves configured risk score behaviors that define how user actions affect
-        their overall risk score.
+        """Gets all risk behaviors for an account and their configuration.
+
+        The response
+        omits a disabled behavior when the account does not have the gates or
+        entitlements for that behavior.
 
         Args:
           extra_headers: Send extra headers

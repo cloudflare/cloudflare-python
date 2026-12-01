@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Dict, Optional
 from typing_extensions import Literal, Required, TypedDict
 
 from .tls_settings_param import TLSSettingsParam
@@ -16,7 +16,15 @@ from .extended_email_matching_param import ExtendedEmailMatchingParam
 from .browser_isolation_settings_param import BrowserIsolationSettingsParam
 from .custom_certificate_settings_param import CustomCertificateSettingsParam
 
-__all__ = ["GatewayConfigurationSettingsParam", "Certificate", "HostSelector", "Inspection", "Sandbox"]
+__all__ = [
+    "GatewayConfigurationSettingsParam",
+    "Certificate",
+    "HostSelector",
+    "Inspection",
+    "Regions",
+    "RegionsCertificate",
+    "Sandbox",
+]
 
 
 class Certificate(TypedDict, total=False):
@@ -50,6 +58,35 @@ class Inspection(TypedDict, total=False):
        decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2.
        dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic
        on any port. TLS decryption must remain on to inspect HTTPS traffic.
+    """
+
+
+class RegionsCertificate(TypedDict, total=False):
+    """Specify certificate settings for Gateway TLS interception.
+
+    If unset, the Cloudflare Root CA handles interception.
+    """
+
+    id: Required[str]
+    """Specify the UUID of the certificate used for interception.
+
+    Ensure the certificate is available at the edge(previously called 'active'). A
+    nil UUID directs Cloudflare to use the Root CA.
+    """
+
+
+class Regions(TypedDict, total=False):
+    """
+    Specify the TLS interception and certificate settings Gateway applies to traffic routed through this region.
+    """
+
+    tls_decrypt: Required[Optional[TLSSettingsParam]]
+    """Specify whether to inspect encrypted HTTP traffic."""
+
+    certificate: Optional[RegionsCertificate]
+    """Specify certificate settings for Gateway TLS interception.
+
+    If unset, the Cloudflare Root CA handles interception.
     """
 
 
@@ -121,6 +158,14 @@ class GatewayConfigurationSettingsParam(TypedDict, total=False):
 
     protocol_detection: Optional[ProtocolDetectionParam]
     """Specify whether to detect protocols from the initial bytes of client traffic."""
+
+    regions: Optional[Dict[str, Regions]]
+    """
+    Specify per-region TLS interception and certificate settings for Gateway, keyed
+    by Data Localization Suite region key. Relies on the Zero Trust account region
+    setting (`GET`/`PUT /accounts/{account_id}/zerotrust/region`) - the account must
+    select a region before Gateway applies these settings for it.
+    """
 
     sandbox: Optional[Sandbox]
     """Specify whether to enable the sandbox."""

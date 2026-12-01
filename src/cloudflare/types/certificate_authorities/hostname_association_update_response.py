@@ -9,3 +9,7 @@ __all__ = ["HostnameAssociationUpdateResponse"]
 
 class HostnameAssociationUpdateResponse(BaseModel):
     hostnames: Optional[List[str]] = None
+    """Hostnames are returned in lowercase punycode, in no particular order.
+
+    Null when there are no associations.
+    """

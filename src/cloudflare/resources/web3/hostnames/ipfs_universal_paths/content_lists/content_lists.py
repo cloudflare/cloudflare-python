@@ -72,7 +72,7 @@ class ContentListsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ContentList:
         """
-        Update IPFS Universal Path Gateway Content List
+        Updates the IPFS Universal Path Gateway content list for a Web3 hostname.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -131,7 +131,8 @@ class ContentListsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ContentList:
         """
-        IPFS Universal Path Gateway Content List Details
+        Retrieves the IPFS Universal Path Gateway content list configuration for a Web3
+        hostname.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -206,7 +207,7 @@ class AsyncContentListsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ContentList:
         """
-        Update IPFS Universal Path Gateway Content List
+        Updates the IPFS Universal Path Gateway content list for a Web3 hostname.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -265,7 +266,8 @@ class AsyncContentListsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ContentList:
         """
-        IPFS Universal Path Gateway Content List Details
+        Retrieves the IPFS Universal Path Gateway content list configuration for a Web3
+        hostname.
 
         Args:
           zone_id: Specify the identifier of the hostname.

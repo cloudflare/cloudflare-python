@@ -26,6 +26,7 @@ class TestAses:
     @parametrize
     def test_method_get_with_all_params(self, client: Cloudflare) -> None:
         ase = client.radar.http.ases.get(
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             browser_family=["CHROME"],
@@ -81,6 +82,7 @@ class TestAsyncAses:
     @parametrize
     async def test_method_get_with_all_params(self, async_client: AsyncCloudflare) -> None:
         ase = await async_client.radar.http.ases.get(
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             browser_family=["CHROME"],

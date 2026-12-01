@@ -47,6 +47,7 @@ class TestApps:
             protocol="tcp/22",
             traffic_type="direct",
             argo_smart_routing=True,
+            edge_alpn_protocols=["h2"],
             edge_ips={
                 "connectivity": "all",
                 "type": "dynamic",
@@ -130,6 +131,8 @@ class TestApps:
             },
             protocol="tcp/22",
             origin_direct=["tcp://127.0.0.1:8080"],
+            origin_worker_id="277b7815c871434b960b60729659000a",
+            traffic_type="direct",
         )
         assert_matches_type(Optional[AppCreateResponse], app, path=["response"])
 
@@ -198,6 +201,7 @@ class TestApps:
             protocol="tcp/22",
             traffic_type="direct",
             argo_smart_routing=True,
+            edge_alpn_protocols=["h2"],
             edge_ips={
                 "connectivity": "all",
                 "type": "dynamic",
@@ -295,6 +299,8 @@ class TestApps:
             },
             protocol="tcp/22",
             origin_direct=["tcp://127.0.0.1:8080"],
+            origin_worker_id="277b7815c871434b960b60729659000a",
+            traffic_type="direct",
         )
         assert_matches_type(Optional[AppUpdateResponse], app, path=["response"])
 
@@ -528,6 +534,7 @@ class TestAsyncApps:
             protocol="tcp/22",
             traffic_type="direct",
             argo_smart_routing=True,
+            edge_alpn_protocols=["h2"],
             edge_ips={
                 "connectivity": "all",
                 "type": "dynamic",
@@ -611,6 +618,8 @@ class TestAsyncApps:
             },
             protocol="tcp/22",
             origin_direct=["tcp://127.0.0.1:8080"],
+            origin_worker_id="277b7815c871434b960b60729659000a",
+            traffic_type="direct",
         )
         assert_matches_type(Optional[AppCreateResponse], app, path=["response"])
 
@@ -679,6 +688,7 @@ class TestAsyncApps:
             protocol="tcp/22",
             traffic_type="direct",
             argo_smart_routing=True,
+            edge_alpn_protocols=["h2"],
             edge_ips={
                 "connectivity": "all",
                 "type": "dynamic",
@@ -776,6 +786,8 @@ class TestAsyncApps:
             },
             protocol="tcp/22",
             origin_direct=["tcp://127.0.0.1:8080"],
+            origin_worker_id="277b7815c871434b960b60729659000a",
+            traffic_type="direct",
         )
         assert_matches_type(Optional[AppUpdateResponse], app, path=["response"])
 

@@ -38,11 +38,6 @@ class TestWidgets:
             domains=["203.0.113.1", "cloudflare.com", "blog.example.com"],
             mode="invisible",
             name="blog.cloudflare.com login form",
-            direction="asc",
-            filter="name:my-widget",
-            order="id",
-            page=1,
-            per_page=5,
             bot_fight_mode=False,
             clearance_level="interactive",
             ephemeral_id=False,
@@ -114,7 +109,6 @@ class TestWidgets:
             clearance_level="interactive",
             ephemeral_id=False,
             offlabel=False,
-            region="world",
         )
         assert_matches_type(Optional[Widget], widget, path=["response"])
 
@@ -396,11 +390,6 @@ class TestAsyncWidgets:
             domains=["203.0.113.1", "cloudflare.com", "blog.example.com"],
             mode="invisible",
             name="blog.cloudflare.com login form",
-            direction="asc",
-            filter="name:my-widget",
-            order="id",
-            page=1,
-            per_page=5,
             bot_fight_mode=False,
             clearance_level="interactive",
             ephemeral_id=False,
@@ -472,7 +461,6 @@ class TestAsyncWidgets:
             clearance_level="interactive",
             ephemeral_id=False,
             offlabel=False,
-            region="world",
         )
         assert_matches_type(Optional[Widget], widget, path=["response"])
 

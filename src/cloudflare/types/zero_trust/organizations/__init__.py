@@ -5,3 +5,9 @@ from __future__ import annotations
 from .doh_get_response import DOHGetResponse as DOHGetResponse
 from .doh_update_params import DOHUpdateParams as DOHUpdateParams
 from .doh_update_response import DOHUpdateResponse as DOHUpdateResponse
+from .trust_setting_get_response import TrustSettingGetResponse as TrustSettingGetResponse
+from .trust_setting_update_params import TrustSettingUpdateParams as TrustSettingUpdateParams
+from .trust_setting_replace_params import TrustSettingReplaceParams as TrustSettingReplaceParams
+from .trust_setting_delete_response import TrustSettingDeleteResponse as TrustSettingDeleteResponse
+from .trust_setting_update_response import TrustSettingUpdateResponse as TrustSettingUpdateResponse
+from .trust_setting_replace_response import TrustSettingReplaceResponse as TrustSettingReplaceResponse

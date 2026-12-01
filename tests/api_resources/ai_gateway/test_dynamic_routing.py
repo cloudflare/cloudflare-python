@@ -612,6 +612,17 @@ class TestDynamicRouting:
         assert_matches_type(DynamicRoutingListDeploymentsResponse, dynamic_routing, path=["response"])
 
     @parametrize
+    def test_method_list_deployments_with_all_params(self, client: Cloudflare) -> None:
+        dynamic_routing = client.ai_gateway.dynamic_routing.list_deployments(
+            id="54442216",
+            account_id="0d37909e38d3e99c29fa2cd343ac421a",
+            gateway_id="54442216",
+            page=1,
+            per_page=20,
+        )
+        assert_matches_type(DynamicRoutingListDeploymentsResponse, dynamic_routing, path=["response"])
+
+    @parametrize
     def test_raw_response_list_deployments(self, client: Cloudflare) -> None:
         response = client.ai_gateway.dynamic_routing.with_raw_response.list_deployments(
             id="54442216",
@@ -668,6 +679,17 @@ class TestDynamicRouting:
             id="54442216",
             account_id="0d37909e38d3e99c29fa2cd343ac421a",
             gateway_id="54442216",
+        )
+        assert_matches_type(DynamicRoutingListVersionsResponse, dynamic_routing, path=["response"])
+
+    @parametrize
+    def test_method_list_versions_with_all_params(self, client: Cloudflare) -> None:
+        dynamic_routing = client.ai_gateway.dynamic_routing.list_versions(
+            id="54442216",
+            account_id="0d37909e38d3e99c29fa2cd343ac421a",
+            gateway_id="54442216",
+            page=1,
+            per_page=20,
         )
         assert_matches_type(DynamicRoutingListVersionsResponse, dynamic_routing, path=["response"])
 
@@ -1312,6 +1334,17 @@ class TestAsyncDynamicRouting:
         assert_matches_type(DynamicRoutingListDeploymentsResponse, dynamic_routing, path=["response"])
 
     @parametrize
+    async def test_method_list_deployments_with_all_params(self, async_client: AsyncCloudflare) -> None:
+        dynamic_routing = await async_client.ai_gateway.dynamic_routing.list_deployments(
+            id="54442216",
+            account_id="0d37909e38d3e99c29fa2cd343ac421a",
+            gateway_id="54442216",
+            page=1,
+            per_page=20,
+        )
+        assert_matches_type(DynamicRoutingListDeploymentsResponse, dynamic_routing, path=["response"])
+
+    @parametrize
     async def test_raw_response_list_deployments(self, async_client: AsyncCloudflare) -> None:
         response = await async_client.ai_gateway.dynamic_routing.with_raw_response.list_deployments(
             id="54442216",
@@ -1368,6 +1401,17 @@ class TestAsyncDynamicRouting:
             id="54442216",
             account_id="0d37909e38d3e99c29fa2cd343ac421a",
             gateway_id="54442216",
+        )
+        assert_matches_type(DynamicRoutingListVersionsResponse, dynamic_routing, path=["response"])
+
+    @parametrize
+    async def test_method_list_versions_with_all_params(self, async_client: AsyncCloudflare) -> None:
+        dynamic_routing = await async_client.ai_gateway.dynamic_routing.list_versions(
+            id="54442216",
+            account_id="0d37909e38d3e99c29fa2cd343ac421a",
+            gateway_id="54442216",
+            page=1,
+            per_page=20,
         )
         assert_matches_type(DynamicRoutingListVersionsResponse, dynamic_routing, path=["response"])
 

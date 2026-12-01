@@ -1,5 +1,21 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
+from .agents import (
+    AgentsResource,
+    AsyncAgentsResource,
+    AgentsResourceWithRawResponse,
+    AsyncAgentsResourceWithRawResponse,
+    AgentsResourceWithStreamingResponse,
+    AsyncAgentsResourceWithStreamingResponse,
+)
+from .issues import (
+    IssuesResource,
+    AsyncIssuesResource,
+    IssuesResourceWithRawResponse,
+    AsyncIssuesResourceWithRawResponse,
+    IssuesResourceWithStreamingResponse,
+    AsyncIssuesResourceWithStreamingResponse,
+)
 from .queries import (
     QueriesResource,
     AsyncQueriesResource,
@@ -48,6 +64,18 @@ __all__ = [
     "AsyncTelemetryResourceWithRawResponse",
     "TelemetryResourceWithStreamingResponse",
     "AsyncTelemetryResourceWithStreamingResponse",
+    "AgentsResource",
+    "AsyncAgentsResource",
+    "AgentsResourceWithRawResponse",
+    "AsyncAgentsResourceWithRawResponse",
+    "AgentsResourceWithStreamingResponse",
+    "AsyncAgentsResourceWithStreamingResponse",
+    "IssuesResource",
+    "AsyncIssuesResource",
+    "IssuesResourceWithRawResponse",
+    "AsyncIssuesResourceWithRawResponse",
+    "IssuesResourceWithStreamingResponse",
+    "AsyncIssuesResourceWithStreamingResponse",
     "DestinationsResource",
     "AsyncDestinationsResource",
     "DestinationsResourceWithRawResponse",

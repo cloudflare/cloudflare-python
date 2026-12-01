@@ -114,6 +114,7 @@ class HTTPResource(SyncAPIResource):
             "ADM1",
             "API_TRAFFIC",
             "AS",
+            "AS_CATEGORY",
             "BOT_CLASS",
             "BROWSER",
             "BROWSER_FAMILY",
@@ -129,6 +130,7 @@ class HTTPResource(SyncAPIResource):
         ],
         *,
         api_traffic: List[Literal["API", "NON_API"]] | Omit = omit,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         bot_class: List[Literal["LIKELY_AUTOMATED", "LIKELY_HUMAN"]] | Omit = omit,
         content_type: List[
@@ -186,6 +188,14 @@ class HTTPResource(SyncAPIResource):
               `httpVersion`, `ipVersion`, `os`, and `tlsVersion` filters/dimensions. When set,
               results can only be further filtered by location, continent, or Autonomous
               System.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -276,6 +286,7 @@ class HTTPResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "api_traffic": api_traffic,
+                        "as_category": as_category,
                         "asn": asn,
                         "bot_class": bot_class,
                         "content_type": content_type,
@@ -307,6 +318,7 @@ class HTTPResource(SyncAPIResource):
         *,
         agg_interval: Literal["15m", "1h", "1d", "1w"] | Omit = omit,
         api_traffic: List[Literal["API", "NON_API"]] | Omit = omit,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         bot_class: List[Literal["LIKELY_AUTOMATED", "LIKELY_HUMAN"]] | Omit = omit,
         browser_family: List[Literal["CHROME", "EDGE", "FIREFOX", "SAFARI"]] | Omit = omit,
@@ -370,6 +382,14 @@ class HTTPResource(SyncAPIResource):
               `httpVersion`, `ipVersion`, `os`, and `tlsVersion` filters/dimensions. When set,
               results can only be further filtered by location, continent, or Autonomous
               System.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -461,6 +481,7 @@ class HTTPResource(SyncAPIResource):
                     {
                         "agg_interval": agg_interval,
                         "api_traffic": api_traffic,
+                        "as_category": as_category,
                         "asn": asn,
                         "bot_class": bot_class,
                         "browser_family": browser_family,
@@ -494,6 +515,7 @@ class HTTPResource(SyncAPIResource):
             "ADM1",
             "API_TRAFFIC",
             "AS",
+            "AS_CATEGORY",
             "BOT_CLASS",
             "BROWSER",
             "BROWSER_FAMILY",
@@ -510,6 +532,7 @@ class HTTPResource(SyncAPIResource):
         *,
         agg_interval: Literal["15m", "1h", "1d", "1w"] | Omit = omit,
         api_traffic: List[Literal["API", "NON_API"]] | Omit = omit,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         bot_class: List[Literal["LIKELY_AUTOMATED", "LIKELY_HUMAN"]] | Omit = omit,
         content_type: List[
@@ -575,6 +598,14 @@ class HTTPResource(SyncAPIResource):
               `httpVersion`, `ipVersion`, `os`, and `tlsVersion` filters/dimensions. When set,
               results can only be further filtered by location, continent, or Autonomous
               System.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -669,6 +700,7 @@ class HTTPResource(SyncAPIResource):
                     {
                         "agg_interval": agg_interval,
                         "api_traffic": api_traffic,
+                        "as_category": as_category,
                         "asn": asn,
                         "bot_class": bot_class,
                         "content_type": content_type,
@@ -743,6 +775,7 @@ class AsyncHTTPResource(AsyncAPIResource):
             "ADM1",
             "API_TRAFFIC",
             "AS",
+            "AS_CATEGORY",
             "BOT_CLASS",
             "BROWSER",
             "BROWSER_FAMILY",
@@ -758,6 +791,7 @@ class AsyncHTTPResource(AsyncAPIResource):
         ],
         *,
         api_traffic: List[Literal["API", "NON_API"]] | Omit = omit,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         bot_class: List[Literal["LIKELY_AUTOMATED", "LIKELY_HUMAN"]] | Omit = omit,
         content_type: List[
@@ -815,6 +849,14 @@ class AsyncHTTPResource(AsyncAPIResource):
               `httpVersion`, `ipVersion`, `os`, and `tlsVersion` filters/dimensions. When set,
               results can only be further filtered by location, continent, or Autonomous
               System.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -905,6 +947,7 @@ class AsyncHTTPResource(AsyncAPIResource):
                 query=await async_maybe_transform(
                     {
                         "api_traffic": api_traffic,
+                        "as_category": as_category,
                         "asn": asn,
                         "bot_class": bot_class,
                         "content_type": content_type,
@@ -936,6 +979,7 @@ class AsyncHTTPResource(AsyncAPIResource):
         *,
         agg_interval: Literal["15m", "1h", "1d", "1w"] | Omit = omit,
         api_traffic: List[Literal["API", "NON_API"]] | Omit = omit,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         bot_class: List[Literal["LIKELY_AUTOMATED", "LIKELY_HUMAN"]] | Omit = omit,
         browser_family: List[Literal["CHROME", "EDGE", "FIREFOX", "SAFARI"]] | Omit = omit,
@@ -999,6 +1043,14 @@ class AsyncHTTPResource(AsyncAPIResource):
               `httpVersion`, `ipVersion`, `os`, and `tlsVersion` filters/dimensions. When set,
               results can only be further filtered by location, continent, or Autonomous
               System.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -1090,6 +1142,7 @@ class AsyncHTTPResource(AsyncAPIResource):
                     {
                         "agg_interval": agg_interval,
                         "api_traffic": api_traffic,
+                        "as_category": as_category,
                         "asn": asn,
                         "bot_class": bot_class,
                         "browser_family": browser_family,
@@ -1123,6 +1176,7 @@ class AsyncHTTPResource(AsyncAPIResource):
             "ADM1",
             "API_TRAFFIC",
             "AS",
+            "AS_CATEGORY",
             "BOT_CLASS",
             "BROWSER",
             "BROWSER_FAMILY",
@@ -1139,6 +1193,7 @@ class AsyncHTTPResource(AsyncAPIResource):
         *,
         agg_interval: Literal["15m", "1h", "1d", "1w"] | Omit = omit,
         api_traffic: List[Literal["API", "NON_API"]] | Omit = omit,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         bot_class: List[Literal["LIKELY_AUTOMATED", "LIKELY_HUMAN"]] | Omit = omit,
         content_type: List[
@@ -1204,6 +1259,14 @@ class AsyncHTTPResource(AsyncAPIResource):
               `httpVersion`, `ipVersion`, `os`, and `tlsVersion` filters/dimensions. When set,
               results can only be further filtered by location, continent, or Autonomous
               System.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -1298,6 +1361,7 @@ class AsyncHTTPResource(AsyncAPIResource):
                     {
                         "agg_interval": agg_interval,
                         "api_traffic": api_traffic,
+                        "as_category": as_category,
                         "asn": asn,
                         "bot_class": bot_class,
                         "content_type": content_type,

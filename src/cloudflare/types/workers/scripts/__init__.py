@@ -9,6 +9,7 @@ from .tail_get_response import TailGetResponse as TailGetResponse
 from .secret_get_response import SecretGetResponse as SecretGetResponse
 from .setting_edit_params import SettingEditParams as SettingEditParams
 from .version_list_params import VersionListParams as VersionListParams
+from .content_get_response import ContentGetResponse as ContentGetResponse
 from .secret_delete_params import SecretDeleteParams as SecretDeleteParams
 from .secret_list_response import SecretListResponse as SecretListResponse
 from .secret_update_params import SecretUpdateParams as SecretUpdateParams

@@ -11,7 +11,13 @@ class LogoGetParams(TypedDict, total=False):
     account_id: Required[str]
 
     id: str
-    """Optional query ID to retrieve a specific logo query"""
+    """ID of a logo query.
+
+    When set, `result` is that single query object instead of an array.
+    """
 
     download: str
-    """If true, include base64-encoded image data in the response"""
+    """
+    Set to `true` to include each logo image as base64 data in `image_data`, with
+    its MIME type in `content_type`.
+    """

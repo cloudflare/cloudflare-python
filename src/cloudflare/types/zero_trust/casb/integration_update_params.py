@@ -7,11 +7,14 @@ from typing_extensions import Literal, Required, TypedDict
 
 from ...._types import SequenceNotStr
 
-__all__ = ["IntegrationUpdateParams"]
+__all__ = ["IntegrationUpdateParams", "Config", "ConfigGitlab"]
 
 
 class IntegrationUpdateParams(TypedDict, total=False):
     account_id: Required[str]
+
+    config: Config
+    """Vendor-specific integration configuration."""
 
     credentials: Dict[str, object]
     """Partial credential fields to merge with existing."""
@@ -30,3 +33,20 @@ class IntegrationUpdateParams(TypedDict, total=False):
     List of use case or feature slugs to enroll (e.g., ['casb', 'ces',
     'auto_remediation']).
     """
+
+
+class ConfigGitlab(TypedDict, total=False):
+    """GitLab-specific configuration. Accepted only for GitLab integrations."""
+
+    group_ids: SequenceNotStr[str]
+    """Selected top-level GitLab group IDs as string-encoded positive integers."""
+
+    project_ids: SequenceNotStr[str]
+    """Selected GitLab project IDs as string-encoded positive integers."""
+
+
+class Config(TypedDict, total=False):
+    """Vendor-specific integration configuration."""
+
+    gitlab: ConfigGitlab
+    """GitLab-specific configuration. Accepted only for GitLab integrations."""

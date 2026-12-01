@@ -23,6 +23,7 @@ __all__ = [
     "RetrievalOptions",
     "RetrievalOptionsBoostBy",
     "SourceParams",
+    "SourceParamsD1",
     "SourceParamsWebCrawler",
     "SourceParamsWebCrawlerDiscoverOptions",
     "SourceParamsWebCrawlerParseOptions",
@@ -55,6 +56,17 @@ class IndexMethod(BaseModel):
 
 
 class IndexingOptions(BaseModel):
+    file_summary: Optional[bool] = None
+    """
+    Generates a per-file summary, topics, and keywords during indexing for text
+    files and media transcripts of at least three chunks. The summary and keywords
+    are stored as the item's context metadata (a context you set is kept), and the
+    topics are added to chunk context headers where they fit. Best effort: a file
+    whose summary fails is indexed without one. The model calls are billed to your
+    account through the instance's AI Gateway. Changing this triggers a full
+    re-index. Defaults to false.
+    """
+
     keyword_tokenizer: Optional[Literal["porter", "trigram"]] = None
 
     use_ocr: Optional[bool] = None
@@ -248,6 +260,41 @@ class RetrievalOptions(BaseModel):
         __pydantic_extra__: Dict[str, object]
 
 
+class SourceParamsD1(BaseModel):
+    """D1 source configuration of a d1 instance."""
+
+    query: Optional[str] = None
+    """Read-only SELECT query run against the D1 database.
+
+    It must return an `id` column that uniquely identifies each row. Columns named
+    `title` and `content` set the document title and body, and up to 5 `meta_*`
+    columns become filterable custom metadata; any other column is indexed as a
+    labelled field. Every sync reads the full result, up to 100,000 rows, with the
+    instance's token, and those reads count against your D1 usage. Leading and
+    trailing whitespace is trimmed before the query is stored.
+    """
+
+    template: Optional[str] = None
+    """
+    How each row is rendered into the indexed document: labelled renders the title,
+    the labelled fields, then the content; content_only renders the title and
+    content (labelled fields only when there is no content); key_value renders every
+    column as name: value; json renders every column as a JSON object.
+    """
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
+
+
 class SourceParamsWebCrawlerDiscoverOptions(BaseModel):
     depth: Optional[float] = None
 
@@ -298,6 +345,8 @@ class SourceParamsWebCrawlerParseOptionsContentSelector(BaseModel):
 
 
 class SourceParamsWebCrawlerParseOptions(BaseModel):
+    browser_rendering_wait_until: Optional[Literal["load", "domcontentloaded", "networkidle0", "networkidle2"]] = None
+
     content_selector: Optional[List[SourceParamsWebCrawlerParseOptionsContentSelector]] = None
 
     include_headers: Optional[Dict[str, str]] = None
@@ -342,6 +391,9 @@ class SourceParamsWebCrawler(BaseModel):
 
 
 class SourceParams(BaseModel):
+    d1: Optional[SourceParamsD1] = None
+    """D1 source configuration of a d1 instance."""
+
     exclude_items: Optional[List[str]] = None
 
     include_items: Optional[List[str]] = None
@@ -441,17 +493,26 @@ class InstanceListResponse(BaseModel):
     status: str
 
     summarization: bool
+    """
+    Deprecated and ignored during indexing and search; changing it still re-indexes
+    existing files on the next sync. Use indexing_options.file_summary instead.
+    """
 
     summarization_model: Optional[str] = None
+    """
+    Deprecated and ignored during indexing and search; changing it still re-indexes
+    existing files on the next sync. Use indexing_options.file_summary instead.
+    """
 
     sync_interval: Literal[900, 1800, 3600, 7200, 14400, 21600, 43200, 86400]
 
     system_prompt_aisearch: Optional[str] = FieldInfo(alias="system_prompt_ai_search", default=None)
 
     system_prompt_index_summarization: Optional[str] = None
+    """Deprecated and has no effect. Use indexing_options.file_summary instead."""
 
     system_prompt_rewrite_query: Optional[str] = None
 
     token_id: Optional[str] = None
 
-    type: Optional[Literal["r2", "web-crawler"]] = None
+    type: Optional[Literal["r2", "web-crawler", "d1"]] = None

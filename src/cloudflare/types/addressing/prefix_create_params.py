@@ -13,7 +13,11 @@ class PrefixCreateParams(TypedDict, total=False):
     """Identifier of a Cloudflare account."""
 
     asn: Required[int]
-    """Autonomous System Number (ASN) the prefix will be advertised under."""
+    """Autonomous System Number (ASN) the prefix will be advertised under.
+
+    Use 13335 for Cloudflare's ASN, or your own ASN as an integer without the AS
+    prefix. The IRR route and RPKI ROA must authorize this ASN.
+    """
 
     cidr: Required[str]
     """IP Prefix in Classless Inter-Domain Routing format."""

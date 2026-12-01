@@ -42,6 +42,14 @@ from .scrape import (
     ScrapeResourceWithStreamingResponse,
     AsyncScrapeResourceWithStreamingResponse,
 )
+from .script import (
+    ScriptResource,
+    AsyncScriptResource,
+    ScriptResourceWithRawResponse,
+    AsyncScriptResourceWithRawResponse,
+    ScriptResourceWithStreamingResponse,
+    AsyncScriptResourceWithStreamingResponse,
+)
 from .content import (
     ContentResource,
     AsyncContentResource,
@@ -138,6 +146,10 @@ class BrowserRenderingResource(SyncAPIResource):
         return CrawlResource(self._client)
 
     @cached_property
+    def script(self) -> ScriptResource:
+        return ScriptResource(self._client)
+
+    @cached_property
     def devtools(self) -> DevtoolsResource:
         return DevtoolsResource(self._client)
 
@@ -201,6 +213,10 @@ class AsyncBrowserRenderingResource(AsyncAPIResource):
     @cached_property
     def crawl(self) -> AsyncCrawlResource:
         return AsyncCrawlResource(self._client)
+
+    @cached_property
+    def script(self) -> AsyncScriptResource:
+        return AsyncScriptResource(self._client)
 
     @cached_property
     def devtools(self) -> AsyncDevtoolsResource:
@@ -271,6 +287,10 @@ class BrowserRenderingResourceWithRawResponse:
         return CrawlResourceWithRawResponse(self._browser_rendering.crawl)
 
     @cached_property
+    def script(self) -> ScriptResourceWithRawResponse:
+        return ScriptResourceWithRawResponse(self._browser_rendering.script)
+
+    @cached_property
     def devtools(self) -> DevtoolsResourceWithRawResponse:
         return DevtoolsResourceWithRawResponse(self._browser_rendering.devtools)
 
@@ -318,6 +338,10 @@ class AsyncBrowserRenderingResourceWithRawResponse:
     @cached_property
     def crawl(self) -> AsyncCrawlResourceWithRawResponse:
         return AsyncCrawlResourceWithRawResponse(self._browser_rendering.crawl)
+
+    @cached_property
+    def script(self) -> AsyncScriptResourceWithRawResponse:
+        return AsyncScriptResourceWithRawResponse(self._browser_rendering.script)
 
     @cached_property
     def devtools(self) -> AsyncDevtoolsResourceWithRawResponse:
@@ -369,6 +393,10 @@ class BrowserRenderingResourceWithStreamingResponse:
         return CrawlResourceWithStreamingResponse(self._browser_rendering.crawl)
 
     @cached_property
+    def script(self) -> ScriptResourceWithStreamingResponse:
+        return ScriptResourceWithStreamingResponse(self._browser_rendering.script)
+
+    @cached_property
     def devtools(self) -> DevtoolsResourceWithStreamingResponse:
         return DevtoolsResourceWithStreamingResponse(self._browser_rendering.devtools)
 
@@ -416,6 +444,10 @@ class AsyncBrowserRenderingResourceWithStreamingResponse:
     @cached_property
     def crawl(self) -> AsyncCrawlResourceWithStreamingResponse:
         return AsyncCrawlResourceWithStreamingResponse(self._browser_rendering.crawl)
+
+    @cached_property
+    def script(self) -> AsyncScriptResourceWithStreamingResponse:
+        return AsyncScriptResourceWithStreamingResponse(self._browser_rendering.script)
 
     @cached_property
     def devtools(self) -> AsyncDevtoolsResourceWithStreamingResponse:

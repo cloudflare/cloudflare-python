@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing_extensions import Required, TypedDict
+from typing_extensions import Literal, Required, TypedDict
 
 __all__ = ["ApplicationListParams"]
 
@@ -10,8 +10,13 @@ __all__ = ["ApplicationListParams"]
 class ApplicationListParams(TypedDict, total=False):
     account_id: Required[str]
 
-    environment: str
-    """Filter by supported environment (standard, fedramp)."""
+    environment: Literal["fedramp", "standard"]
+    """Environment to request (standard, fedramp).
+
+    The result follows the account's FedRAMP entitlement: FedRAMP-enabled accounts
+    always receive FedRAMP applications and other accounts receive standard
+    applications. Any other non-empty value returns 400.
+    """
 
     page: int
     """A page number within the paginated result set."""

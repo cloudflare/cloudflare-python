@@ -69,8 +69,10 @@ class PortalsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PortalCreateResponse:
-        """
-        Creates a new MCP portal for managing AI tool access through Cloudflare Access.
+        """Creates a new MCP portal.
+
+        Each account supports up to 50 portals, including
+        disabled portals.
 
         Args:
           id: Unique identifier for the MCP portal.
@@ -389,8 +391,10 @@ class AsyncPortalsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PortalCreateResponse:
-        """
-        Creates a new MCP portal for managing AI tool access through Cloudflare Access.
+        """Creates a new MCP portal.
+
+        Each account supports up to 50 portals, including
+        disabled portals.
 
         Args:
           id: Unique identifier for the MCP portal.

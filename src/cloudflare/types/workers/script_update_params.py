@@ -60,6 +60,7 @@ __all__ = [
     "MetadataBindingWorkersBindingKindWasmModule",
     "MetadataBindingWorkersBindingKindVPCService",
     "MetadataBindingWorkersBindingKindVPCNetwork",
+    "MetadataBindingWorkersBindingKindWorkerLoader",
     "MetadataCacheOptions",
     "MetadataCodeUpdateStrategy",
     "MetadataCodeUpdateStrategyMode",
@@ -76,6 +77,7 @@ __all__ = [
     "MetadataMigrations",
     "MetadataMigrationsWorkersMultipleStepMigrations",
     "MetadataObservability",
+    "MetadataObservabilityAgents",
     "MetadataObservabilityIssues",
     "MetadataObservabilityLogs",
     "MetadataObservabilityTraces",
@@ -787,6 +789,14 @@ class MetadataBindingWorkersBindingKindVPCNetwork(TypedDict, total=False):
     """UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id."""
 
 
+class MetadataBindingWorkersBindingKindWorkerLoader(TypedDict, total=False):
+    name: Required[str]
+    """A JavaScript variable name for the binding."""
+
+    type: Required[Literal["worker_loader"]]
+    """The kind of resource that the binding provides."""
+
+
 MetadataBinding: TypeAlias = Union[
     MetadataBindingWorkersBindingKindAI,
     MetadataBindingWorkersBindingKindAISearch,
@@ -826,6 +836,7 @@ MetadataBinding: TypeAlias = Union[
     MetadataBindingWorkersBindingKindWasmModule,
     MetadataBindingWorkersBindingKindVPCService,
     MetadataBindingWorkersBindingKindVPCNetwork,
+    MetadataBindingWorkersBindingKindWorkerLoader,
 ]
 
 
@@ -1078,6 +1089,22 @@ class MetadataMigrationsWorkersMultipleStepMigrations(TypedDict, total=False):
 MetadataMigrations: TypeAlias = Union[SingleStepMigrationParam, MetadataMigrationsWorkersMultipleStepMigrations]
 
 
+class MetadataObservabilityAgents(TypedDict, total=False):
+    """Agents observability settings for the Worker."""
+
+    enabled: bool
+    """Whether Agents observability is enabled for the Worker."""
+
+    head_sampling_rate: Optional[float]
+    """The sampling rate for Agents observability.
+
+    From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
+    """
+
+    persist: bool
+    """Whether Agents observability data is persisted for the Worker."""
+
+
 class MetadataObservabilityIssues(TypedDict, total=False):
     """Real-time Issues settings for the Worker."""
 
@@ -1138,6 +1165,9 @@ class MetadataObservability(TypedDict, total=False):
 
     enabled: Required[bool]
     """Whether observability is enabled for the Worker."""
+
+    agents: Optional[MetadataObservabilityAgents]
+    """Agents observability settings for the Worker."""
 
     head_sampling_rate: Optional[float]
     """The sampling rate for incoming requests.

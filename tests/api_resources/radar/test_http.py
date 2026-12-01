@@ -34,6 +34,7 @@ class TestHTTP:
         http = client.radar.http.summary_v2(
             dimension="ADM1",
             api_traffic=["API"],
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             content_type=["HTML"],
@@ -89,6 +90,7 @@ class TestHTTP:
         http = client.radar.http.timeseries(
             agg_interval="1h",
             api_traffic=["API"],
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             browser_family=["CHROME"],
@@ -144,6 +146,7 @@ class TestHTTP:
             dimension="ADM1",
             agg_interval="1h",
             api_traffic=["API"],
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             content_type=["HTML"],
@@ -208,6 +211,7 @@ class TestAsyncHTTP:
         http = await async_client.radar.http.summary_v2(
             dimension="ADM1",
             api_traffic=["API"],
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             content_type=["HTML"],
@@ -263,6 +267,7 @@ class TestAsyncHTTP:
         http = await async_client.radar.http.timeseries(
             agg_interval="1h",
             api_traffic=["API"],
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             browser_family=["CHROME"],
@@ -318,6 +323,7 @@ class TestAsyncHTTP:
             dimension="ADM1",
             agg_interval="1h",
             api_traffic=["API"],
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             content_type=["HTML"],

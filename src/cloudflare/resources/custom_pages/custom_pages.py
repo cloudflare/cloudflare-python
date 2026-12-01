@@ -28,6 +28,14 @@ from ..._response import (
 from ..._wrappers import ResultWrapper
 from ...pagination import SyncSinglePage, AsyncSinglePage
 from ..._base_client import AsyncPaginator, make_request_options
+from .preview_tokens import (
+    PreviewTokensResource,
+    AsyncPreviewTokensResource,
+    PreviewTokensResourceWithRawResponse,
+    AsyncPreviewTokensResourceWithRawResponse,
+    PreviewTokensResourceWithStreamingResponse,
+    AsyncPreviewTokensResourceWithStreamingResponse,
+)
 from ...types.custom_pages import custom_page_update_params
 from ...types.custom_pages.custom_page_get_response import CustomPageGetResponse
 from ...types.custom_pages.custom_page_list_response import CustomPageListResponse
@@ -40,6 +48,10 @@ class CustomPagesResource(SyncAPIResource):
     @cached_property
     def assets(self) -> AssetsResource:
         return AssetsResource(self._client)
+
+    @cached_property
+    def preview_tokens(self) -> PreviewTokensResource:
+        return PreviewTokensResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> CustomPagesResourceWithRawResponse:
@@ -277,6 +289,10 @@ class AsyncCustomPagesResource(AsyncAPIResource):
     @cached_property
     def assets(self) -> AsyncAssetsResource:
         return AsyncAssetsResource(self._client)
+
+    @cached_property
+    def preview_tokens(self) -> AsyncPreviewTokensResource:
+        return AsyncPreviewTokensResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncCustomPagesResourceWithRawResponse:
@@ -528,6 +544,10 @@ class CustomPagesResourceWithRawResponse:
     def assets(self) -> AssetsResourceWithRawResponse:
         return AssetsResourceWithRawResponse(self._custom_pages.assets)
 
+    @cached_property
+    def preview_tokens(self) -> PreviewTokensResourceWithRawResponse:
+        return PreviewTokensResourceWithRawResponse(self._custom_pages.preview_tokens)
+
 
 class AsyncCustomPagesResourceWithRawResponse:
     def __init__(self, custom_pages: AsyncCustomPagesResource) -> None:
@@ -546,6 +566,10 @@ class AsyncCustomPagesResourceWithRawResponse:
     @cached_property
     def assets(self) -> AsyncAssetsResourceWithRawResponse:
         return AsyncAssetsResourceWithRawResponse(self._custom_pages.assets)
+
+    @cached_property
+    def preview_tokens(self) -> AsyncPreviewTokensResourceWithRawResponse:
+        return AsyncPreviewTokensResourceWithRawResponse(self._custom_pages.preview_tokens)
 
 
 class CustomPagesResourceWithStreamingResponse:
@@ -566,6 +590,10 @@ class CustomPagesResourceWithStreamingResponse:
     def assets(self) -> AssetsResourceWithStreamingResponse:
         return AssetsResourceWithStreamingResponse(self._custom_pages.assets)
 
+    @cached_property
+    def preview_tokens(self) -> PreviewTokensResourceWithStreamingResponse:
+        return PreviewTokensResourceWithStreamingResponse(self._custom_pages.preview_tokens)
+
 
 class AsyncCustomPagesResourceWithStreamingResponse:
     def __init__(self, custom_pages: AsyncCustomPagesResource) -> None:
@@ -584,3 +612,7 @@ class AsyncCustomPagesResourceWithStreamingResponse:
     @cached_property
     def assets(self) -> AsyncAssetsResourceWithStreamingResponse:
         return AsyncAssetsResourceWithStreamingResponse(self._custom_pages.assets)
+
+    @cached_property
+    def preview_tokens(self) -> AsyncPreviewTokensResourceWithStreamingResponse:
+        return AsyncPreviewTokensResourceWithStreamingResponse(self._custom_pages.preview_tokens)

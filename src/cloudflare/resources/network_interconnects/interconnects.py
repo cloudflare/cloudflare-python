@@ -23,6 +23,7 @@ from ...types.network_interconnects.interconnect_get_response import Interconnec
 from ...types.network_interconnects.interconnect_list_response import InterconnectListResponse
 from ...types.network_interconnects.interconnect_create_response import InterconnectCreateResponse
 from ...types.network_interconnects.interconnect_status_response import InterconnectStatusResponse
+from ...types.network_interconnects.interconnect_loa_default_name_response import InterconnectLOADefaultNameResponse
 
 __all__ = ["InterconnectsResource", "AsyncInterconnectsResource"]
 
@@ -181,16 +182,19 @@ class InterconnectsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> InterconnectListResponse:
-        """
-        Lists all network interconnects configured for the account, including physical
-        and virtual connections.
+        """Lists network interconnects of a single type configured for the account.
+
+        The
+        `type` query parameter selects the type to list; when omitted, only `direct`
+        interconnects are returned.
 
         Args:
           account_id: Customer account tag
 
           site: If specified, only show interconnects located at the given site
 
-          type: If specified, only show interconnects of the given type
+          type: Type of interconnect to list, such as `direct` or `gcp_partner`. Defaults to
+              `direct`.
 
           extra_headers: Send extra headers
 
@@ -351,6 +355,47 @@ class InterconnectsResource(SyncAPIResource):
                 query=maybe_transform({"name": name}, interconnect_loa_params.InterconnectLOAParams),
             ),
             cast_to=NoneType,
+        )
+
+    def loa_default_name(
+        self,
+        icon: str,
+        *,
+        account_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> InterconnectLOADefaultNameResponse:
+        """
+        Retrieves the default customer name that will be used in the LOA if no name is
+        provided to the `/accounts/{account_id}/cni/interconnects/{icon}/loa` endpoint.
+
+        Args:
+          account_id: Customer account tag
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not icon:
+            raise ValueError(f"Expected a non-empty value for `icon` but received {icon!r}")
+        return self._get(
+            path_template(
+                "/accounts/{account_id}/cni/interconnects/{icon}/loa/default", account_id=account_id, icon=icon
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=InterconnectLOADefaultNameResponse,
         )
 
     def status(
@@ -554,16 +599,19 @@ class AsyncInterconnectsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> InterconnectListResponse:
-        """
-        Lists all network interconnects configured for the account, including physical
-        and virtual connections.
+        """Lists network interconnects of a single type configured for the account.
+
+        The
+        `type` query parameter selects the type to list; when omitted, only `direct`
+        interconnects are returned.
 
         Args:
           account_id: Customer account tag
 
           site: If specified, only show interconnects located at the given site
 
-          type: If specified, only show interconnects of the given type
+          type: Type of interconnect to list, such as `direct` or `gcp_partner`. Defaults to
+              `direct`.
 
           extra_headers: Send extra headers
 
@@ -726,6 +774,47 @@ class AsyncInterconnectsResource(AsyncAPIResource):
             cast_to=NoneType,
         )
 
+    async def loa_default_name(
+        self,
+        icon: str,
+        *,
+        account_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> InterconnectLOADefaultNameResponse:
+        """
+        Retrieves the default customer name that will be used in the LOA if no name is
+        provided to the `/accounts/{account_id}/cni/interconnects/{icon}/loa` endpoint.
+
+        Args:
+          account_id: Customer account tag
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not icon:
+            raise ValueError(f"Expected a non-empty value for `icon` but received {icon!r}")
+        return await self._get(
+            path_template(
+                "/accounts/{account_id}/cni/interconnects/{icon}/loa/default", account_id=account_id, icon=icon
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=InterconnectLOADefaultNameResponse,
+        )
+
     async def status(
         self,
         icon: str,
@@ -792,6 +881,9 @@ class InterconnectsResourceWithRawResponse:
         self.loa = to_raw_response_wrapper(
             interconnects.loa,
         )
+        self.loa_default_name = to_raw_response_wrapper(
+            interconnects.loa_default_name,
+        )
         self.status = to_raw_response_wrapper(
             interconnects.status,
         )
@@ -815,6 +907,9 @@ class AsyncInterconnectsResourceWithRawResponse:
         )
         self.loa = async_to_raw_response_wrapper(
             interconnects.loa,
+        )
+        self.loa_default_name = async_to_raw_response_wrapper(
+            interconnects.loa_default_name,
         )
         self.status = async_to_raw_response_wrapper(
             interconnects.status,
@@ -840,6 +935,9 @@ class InterconnectsResourceWithStreamingResponse:
         self.loa = to_streamed_response_wrapper(
             interconnects.loa,
         )
+        self.loa_default_name = to_streamed_response_wrapper(
+            interconnects.loa_default_name,
+        )
         self.status = to_streamed_response_wrapper(
             interconnects.status,
         )
@@ -863,6 +961,9 @@ class AsyncInterconnectsResourceWithStreamingResponse:
         )
         self.loa = async_to_streamed_response_wrapper(
             interconnects.loa,
+        )
+        self.loa_default_name = async_to_streamed_response_wrapper(
+            interconnects.loa_default_name,
         )
         self.status = async_to_streamed_response_wrapper(
             interconnects.status,

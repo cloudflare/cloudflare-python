@@ -136,8 +136,9 @@ class ApplicationsResource(SyncAPIResource):
               scheduler should maintain the requested number of instances and manage
               deployment configuration, placement, scaling, versions, and rollouts.
 
-          durable_objects: Optionally associates this scheduler-backed application with a Durable Object
-              namespace.
+          durable_objects: Associates this scheduler-backed application with a Durable Object namespace.
+              Required for default scheduling on private-network-only accounts unless the
+              account has a temporary standalone-application exception.
 
           observability: Top-level observability settings for the application. This field is mutually
               exclusive with configuration.observability.
@@ -609,8 +610,9 @@ class AsyncApplicationsResource(AsyncAPIResource):
               scheduler should maintain the requested number of instances and manage
               deployment configuration, placement, scaling, versions, and rollouts.
 
-          durable_objects: Optionally associates this scheduler-backed application with a Durable Object
-              namespace.
+          durable_objects: Associates this scheduler-backed application with a Durable Object namespace.
+              Required for default scheduling on private-network-only accounts unless the
+              account has a temporary standalone-application exception.
 
           observability: Top-level observability settings for the application. This field is mutually
               exclusive with configuration.observability.

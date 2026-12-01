@@ -13,3 +13,4 @@ class LogoCreateResponse(BaseModel):
     success: bool
 
     query_id: Optional[int] = None
+    """ID of the created logo query."""

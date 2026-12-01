@@ -11,7 +11,10 @@ __all__ = ["TotalTLSUpdateResponse"]
 
 class TotalTLSUpdateResponse(BaseModel):
     certificate_authority: Optional[CertificateAuthority] = None
-    """The Certificate Authority that Total TLS certificates will be issued through."""
+    """The Certificate Authority that Total TLS certificates will be issued through.
+
+    Not returned in responses when Total TLS is disabled.
+    """
 
     enabled: Optional[bool] = None
     """
@@ -20,4 +23,7 @@ class TotalTLSUpdateResponse(BaseModel):
     """
 
     validity_period: Optional[Literal[90]] = None
-    """The validity period in days for the certificates ordered via Total TLS."""
+    """The validity period in days for the certificates ordered via Total TLS.
+
+    Not returned when Total TLS is disabled.
+    """

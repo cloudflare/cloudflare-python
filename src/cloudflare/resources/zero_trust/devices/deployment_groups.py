@@ -17,14 +17,14 @@ from ...._response import (
     async_to_streamed_response_wrapper,
 )
 from ...._wrappers import ResultWrapper
-from ....pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
-from ...._base_client import AsyncPaginator, make_request_options
+from ...._base_client import make_request_options
 from ....types.zero_trust.devices import (
     deployment_group_edit_params,
     deployment_group_list_params,
     deployment_group_create_params,
 )
 from ....types.zero_trust.devices.deployment_group import DeploymentGroup
+from ....types.zero_trust.devices.deployment_group_list_response import DeploymentGroupListResponse
 from ....types.zero_trust.devices.deployment_group_delete_response import DeploymentGroupDeleteResponse
 
 __all__ = ["DeploymentGroupsResource", "AsyncDeploymentGroupsResource"]
@@ -118,7 +118,7 @@ class DeploymentGroupsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncV4PagePaginationArray[DeploymentGroup]:
+    ) -> DeploymentGroupListResponse:
         """Lists all deployment groups for an account.
 
         Use deployment groups to assign
@@ -139,9 +139,8 @@ class DeploymentGroupsResource(SyncAPIResource):
         """
         if not account_id:
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
-        return self._get_api_list(
+        return self._get(
             path_template("/accounts/{account_id}/devices/deployment-groups", account_id=account_id),
-            page=SyncV4PagePaginationArray[DeploymentGroup],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -154,8 +153,9 @@ class DeploymentGroupsResource(SyncAPIResource):
                     },
                     deployment_group_list_params.DeploymentGroupListParams,
                 ),
+                post_parser=ResultWrapper[DeploymentGroupListResponse]._unwrapper,
             ),
-            model=DeploymentGroup,
+            cast_to=cast(Type[DeploymentGroupListResponse], ResultWrapper[DeploymentGroupListResponse]),
         )
 
     def delete(
@@ -383,7 +383,7 @@ class AsyncDeploymentGroupsResource(AsyncAPIResource):
             cast_to=cast(Type[DeploymentGroup], ResultWrapper[DeploymentGroup]),
         )
 
-    def list(
+    async def list(
         self,
         *,
         account_id: str,
@@ -395,7 +395,7 @@ class AsyncDeploymentGroupsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[DeploymentGroup, AsyncV4PagePaginationArray[DeploymentGroup]]:
+    ) -> DeploymentGroupListResponse:
         """Lists all deployment groups for an account.
 
         Use deployment groups to assign
@@ -416,23 +416,23 @@ class AsyncDeploymentGroupsResource(AsyncAPIResource):
         """
         if not account_id:
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
-        return self._get_api_list(
+        return await self._get(
             path_template("/accounts/{account_id}/devices/deployment-groups", account_id=account_id),
-            page=AsyncV4PagePaginationArray[DeploymentGroup],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform(
+                query=await async_maybe_transform(
                     {
                         "page": page,
                         "per_page": per_page,
                     },
                     deployment_group_list_params.DeploymentGroupListParams,
                 ),
+                post_parser=ResultWrapper[DeploymentGroupListResponse]._unwrapper,
             ),
-            model=DeploymentGroup,
+            cast_to=cast(Type[DeploymentGroupListResponse], ResultWrapper[DeploymentGroupListResponse]),
         )
 
     async def delete(

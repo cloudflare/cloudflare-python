@@ -22,3 +22,6 @@ class SubscriptionListParams(TypedDict, total=False):
 
     per_page: int
     """Number of items per page"""
+
+    queue_id: str
+    """Filter event subscriptions by destination queue ID."""

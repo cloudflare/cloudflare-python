@@ -58,6 +58,7 @@ from .provider_config_create_response import ProviderConfigCreateResponse as Pro
 from .billing_invoice_history_response import BillingInvoiceHistoryResponse as BillingInvoiceHistoryResponse
 from .billing_invoice_preview_response import BillingInvoicePreviewResponse as BillingInvoicePreviewResponse
 from .dynamic_routing_get_version_response import DynamicRoutingGetVersionResponse as DynamicRoutingGetVersionResponse
+from .dynamic_routing_list_versions_params import DynamicRoutingListVersionsParams as DynamicRoutingListVersionsParams
 from .dynamic_routing_create_version_params import (
     DynamicRoutingCreateVersionParams as DynamicRoutingCreateVersionParams,
 )
@@ -66,6 +67,9 @@ from .dynamic_routing_list_versions_response import (
 )
 from .dynamic_routing_create_version_response import (
     DynamicRoutingCreateVersionResponse as DynamicRoutingCreateVersionResponse,
+)
+from .dynamic_routing_list_deployments_params import (
+    DynamicRoutingListDeploymentsParams as DynamicRoutingListDeploymentsParams,
 )
 from .dynamic_routing_create_deployment_params import (
     DynamicRoutingCreateDeploymentParams as DynamicRoutingCreateDeploymentParams,

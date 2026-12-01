@@ -166,8 +166,8 @@ class OrganizationsResource(SyncAPIResource):
         limited to 65 UTF-8 bytes.
 
         Args:
-          name: The Organization's display name, limited to 65 UTF-8 bytes. An omitted, empty,
-              or unchanged value is a no-op.
+          name: The Organization name, limited to 65 UTF-8 bytes. An omitted, empty, or
+              unchanged value is a no-op.
 
           parent_id: The current parent Organization ID. A different value is rejected; this endpoint
               cannot move an Organization.
@@ -474,8 +474,8 @@ class AsyncOrganizationsResource(AsyncAPIResource):
         limited to 65 UTF-8 bytes.
 
         Args:
-          name: The Organization's display name, limited to 65 UTF-8 bytes. An omitted, empty,
-              or unchanged value is a no-op.
+          name: The Organization name, limited to 65 UTF-8 bytes. An omitted, empty, or
+              unchanged value is a no-op.
 
           parent_id: The current parent Organization ID. A different value is rejected; this endpoint
               cannot move an Organization.

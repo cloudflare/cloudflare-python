@@ -140,8 +140,8 @@ Methods:
 - <code title="post /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions">client.ai_gateway.dynamic_routing.<a href="./src/cloudflare/resources/ai_gateway/dynamic_routing.py">create_version</a>(id, \*, account_id, gateway_id, \*\*<a href="src/cloudflare/types/ai_gateway/dynamic_routing_create_version_params.py">params</a>) -> <a href="./src/cloudflare/types/ai_gateway/dynamic_routing_create_version_response.py">DynamicRoutingCreateVersionResponse</a></code>
 - <code title="get /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}">client.ai_gateway.dynamic_routing.<a href="./src/cloudflare/resources/ai_gateway/dynamic_routing.py">get</a>(id, \*, account_id, gateway_id) -> <a href="./src/cloudflare/types/ai_gateway/dynamic_routing_get_response.py">DynamicRoutingGetResponse</a></code>
 - <code title="get /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions/{version_id}">client.ai_gateway.dynamic_routing.<a href="./src/cloudflare/resources/ai_gateway/dynamic_routing.py">get_version</a>(version_id, \*, account_id, gateway_id, id) -> <a href="./src/cloudflare/types/ai_gateway/dynamic_routing_get_version_response.py">DynamicRoutingGetVersionResponse</a></code>
-- <code title="get /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/deployments">client.ai_gateway.dynamic_routing.<a href="./src/cloudflare/resources/ai_gateway/dynamic_routing.py">list_deployments</a>(id, \*, account_id, gateway_id) -> <a href="./src/cloudflare/types/ai_gateway/dynamic_routing_list_deployments_response.py">DynamicRoutingListDeploymentsResponse</a></code>
-- <code title="get /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions">client.ai_gateway.dynamic_routing.<a href="./src/cloudflare/resources/ai_gateway/dynamic_routing.py">list_versions</a>(id, \*, account_id, gateway_id) -> <a href="./src/cloudflare/types/ai_gateway/dynamic_routing_list_versions_response.py">DynamicRoutingListVersionsResponse</a></code>
+- <code title="get /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/deployments">client.ai_gateway.dynamic_routing.<a href="./src/cloudflare/resources/ai_gateway/dynamic_routing.py">list_deployments</a>(id, \*, account_id, gateway_id, \*\*<a href="src/cloudflare/types/ai_gateway/dynamic_routing_list_deployments_params.py">params</a>) -> <a href="./src/cloudflare/types/ai_gateway/dynamic_routing_list_deployments_response.py">DynamicRoutingListDeploymentsResponse</a></code>
+- <code title="get /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions">client.ai_gateway.dynamic_routing.<a href="./src/cloudflare/resources/ai_gateway/dynamic_routing.py">list_versions</a>(id, \*, account_id, gateway_id, \*\*<a href="src/cloudflare/types/ai_gateway/dynamic_routing_list_versions_params.py">params</a>) -> <a href="./src/cloudflare/types/ai_gateway/dynamic_routing_list_versions_response.py">DynamicRoutingListVersionsResponse</a></code>
 
 ## ProviderConfigs
 
@@ -193,12 +193,21 @@ Methods:
 Types:
 
 ```python
-from cloudflare.types.ai_gateway.billing import TopupCreateResponse, TopupStatusResponse
+from cloudflare.types.ai_gateway.billing import (
+    TopupCreateResponse,
+    TopupEligibilityResponse,
+    TopupGetEligibilityResponse,
+    TopupLimitsResponse,
+    TopupStatusResponse,
+)
 ```
 
 Methods:
 
 - <code title="post /accounts/{account_id}/ai-gateway/billing/topup">client.ai_gateway.billing.topup.<a href="./src/cloudflare/resources/ai_gateway/billing/topup/topup.py">create</a>(\*, account_id, \*\*<a href="src/cloudflare/types/ai_gateway/billing/topup_create_params.py">params</a>) -> <a href="./src/cloudflare/types/ai_gateway/billing/topup_create_response.py">TopupCreateResponse</a></code>
+- <code title="post /accounts/{account_id}/ai-gateway/billing/topup/eligibility">client.ai_gateway.billing.topup.<a href="./src/cloudflare/resources/ai_gateway/billing/topup/topup.py">eligibility</a>(\*, account_id, \*\*<a href="src/cloudflare/types/ai_gateway/billing/topup_eligibility_params.py">params</a>) -> <a href="./src/cloudflare/types/ai_gateway/billing/topup_eligibility_response.py">TopupEligibilityResponse</a></code>
+- <code title="get /accounts/{account_id}/ai-gateway/billing/topup/eligibility">client.ai_gateway.billing.topup.<a href="./src/cloudflare/resources/ai_gateway/billing/topup/topup.py">get_eligibility</a>(\*, account_id) -> <a href="./src/cloudflare/types/ai_gateway/billing/topup_get_eligibility_response.py">TopupGetEligibilityResponse</a></code>
+- <code title="get /accounts/{account_id}/ai-gateway/billing/topup/limits">client.ai_gateway.billing.topup.<a href="./src/cloudflare/resources/ai_gateway/billing/topup/topup.py">limits</a>(\*, account_id) -> <a href="./src/cloudflare/types/ai_gateway/billing/topup_limits_response.py">TopupLimitsResponse</a></code>
 - <code title="post /accounts/{account_id}/ai-gateway/billing/topup/status">client.ai_gateway.billing.topup.<a href="./src/cloudflare/resources/ai_gateway/billing/topup/topup.py">status</a>(\*, account_id, \*\*<a href="src/cloudflare/types/ai_gateway/billing/topup_status_params.py">params</a>) -> <a href="./src/cloudflare/types/ai_gateway/billing/topup_status_response.py">TopupStatusResponse</a></code>
 
 #### Config

@@ -95,6 +95,7 @@ class TestAIGateway:
             log_management_strategy="STOP_INSERTING",
             logpush=True,
             logpush_public_key="xxxxxxxxxxxxxxxx",
+            multiprovider_enabled=True,
             otel=[
                 {
                     "headers": {"foo": "string"},
@@ -259,6 +260,7 @@ class TestAIGateway:
             log_management_strategy="STOP_INSERTING",
             logpush=True,
             logpush_public_key="xxxxxxxxxxxxxxxx",
+            multiprovider_enabled=True,
             otel=[
                 {
                     "headers": {"foo": "string"},
@@ -584,6 +586,7 @@ class TestAsyncAIGateway:
             log_management_strategy="STOP_INSERTING",
             logpush=True,
             logpush_public_key="xxxxxxxxxxxxxxxx",
+            multiprovider_enabled=True,
             otel=[
                 {
                     "headers": {"foo": "string"},
@@ -748,6 +751,7 @@ class TestAsyncAIGateway:
             log_management_strategy="STOP_INSERTING",
             logpush=True,
             logpush_public_key="xxxxxxxxxxxxxxxx",
+            multiprovider_enabled=True,
             otel=[
                 {
                     "headers": {"foo": "string"},

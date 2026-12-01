@@ -20,4 +20,7 @@ class TotalTLSEditParams(TypedDict, total=False):
     """
 
     certificate_authority: CertificateAuthority
-    """The Certificate Authority that Total TLS certificates will be issued through."""
+    """The Certificate Authority that Total TLS certificates will be issued through.
+
+    Not returned in responses when Total TLS is disabled.
+    """

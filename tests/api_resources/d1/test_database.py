@@ -142,6 +142,7 @@ class TestDatabase:
     def test_method_list_with_all_params(self, client: Cloudflare) -> None:
         database = client.d1.database.list(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            fields=["uuid"],
             name="name",
             page=1,
             per_page=10,
@@ -1001,6 +1002,7 @@ class TestAsyncDatabase:
     async def test_method_list_with_all_params(self, async_client: AsyncCloudflare) -> None:
         database = await async_client.d1.database.list(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            fields=["uuid"],
             name="name",
             page=1,
             per_page=10,

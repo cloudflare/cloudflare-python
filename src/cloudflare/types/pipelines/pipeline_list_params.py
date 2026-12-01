@@ -14,7 +14,7 @@ class PipelineListParams(TypedDict, total=False):
     page: str
     """Specifies which page to retrieve."""
 
-    per_page: str
+    per_page: float
     """Specifies the number of pipelines per page."""
 
     search: str

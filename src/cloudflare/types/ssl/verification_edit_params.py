@@ -11,5 +11,5 @@ class VerificationEditParams(TypedDict, total=False):
     zone_id: Required[str]
     """Identifier."""
 
-    validation_method: Required[Literal["http", "cname", "txt", "email"]]
-    """Desired validation method."""
+    validation_method: Literal["http", "cname", "txt", "email"]
+    """SSL validation method."""

@@ -5,7 +5,14 @@ from datetime import datetime
 
 from ...._models import BaseModel
 
-__all__ = ["IntegrationUpdateResponse", "AuthorizationLink"]
+__all__ = [
+    "IntegrationUpdateResponse",
+    "AuthorizationLink",
+    "Config",
+    "ConfigGitlab",
+    "ConfigGitlabGroup",
+    "ConfigGitlabProject",
+]
 
 
 class AuthorizationLink(BaseModel):
@@ -14,6 +21,45 @@ class AuthorizationLink(BaseModel):
     components: Optional[Dict[str, object]] = None
 
     link: Optional[str] = None
+
+
+class ConfigGitlabGroup(BaseModel):
+    id: str
+    """GitLab resource ID as a string-encoded positive integer."""
+
+    display_name: str
+    """Human-readable GitLab resource name."""
+
+    path: str
+    """Full GitLab resource path."""
+
+
+class ConfigGitlabProject(BaseModel):
+    id: str
+    """GitLab resource ID as a string-encoded positive integer."""
+
+    display_name: str
+    """Human-readable GitLab resource name."""
+
+    path: str
+    """Full GitLab resource path."""
+
+
+class ConfigGitlab(BaseModel):
+    """GitLab-specific configuration. Present only for GitLab integrations."""
+
+    groups: List[ConfigGitlabGroup]
+    """Selected top-level GitLab groups."""
+
+    projects: List[ConfigGitlabProject]
+    """Selected GitLab projects."""
+
+
+class Config(BaseModel):
+    """Vendor-specific integration configuration."""
+
+    gitlab: Optional[ConfigGitlab] = None
+    """GitLab-specific configuration. Present only for GitLab integrations."""
 
 
 class IntegrationUpdateResponse(BaseModel):
@@ -29,6 +75,9 @@ class IntegrationUpdateResponse(BaseModel):
 
     authorization_link: Optional[AuthorizationLink] = None
     """Authorization link for the integration."""
+
+    config: Config
+    """Vendor-specific integration configuration."""
 
     created: datetime
     """When the integration was created."""

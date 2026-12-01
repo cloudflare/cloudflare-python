@@ -25,6 +25,14 @@ from ...._response import (
     async_to_streamed_response_wrapper,
 )
 from ...._wrappers import ResultWrapper
+from .trust_settings import (
+    TrustSettingsResource,
+    AsyncTrustSettingsResource,
+    TrustSettingsResourceWithRawResponse,
+    AsyncTrustSettingsResourceWithRawResponse,
+    TrustSettingsResourceWithStreamingResponse,
+    AsyncTrustSettingsResourceWithStreamingResponse,
+)
 from ...._base_client import make_request_options
 from ....types.zero_trust import (
     organization_create_params,
@@ -43,6 +51,10 @@ class OrganizationsResource(SyncAPIResource):
     @cached_property
     def doh(self) -> DOHResource:
         return DOHResource(self._client)
+
+    @cached_property
+    def trust_settings(self) -> TrustSettingsResource:
+        return TrustSettingsResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> OrganizationsResourceWithRawResponse:
@@ -551,6 +563,10 @@ class AsyncOrganizationsResource(AsyncAPIResource):
     @cached_property
     def doh(self) -> AsyncDOHResource:
         return AsyncDOHResource(self._client)
+
+    @cached_property
+    def trust_settings(self) -> AsyncTrustSettingsResource:
+        return AsyncTrustSettingsResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncOrganizationsResourceWithRawResponse:
@@ -1076,6 +1092,10 @@ class OrganizationsResourceWithRawResponse:
     def doh(self) -> DOHResourceWithRawResponse:
         return DOHResourceWithRawResponse(self._organizations.doh)
 
+    @cached_property
+    def trust_settings(self) -> TrustSettingsResourceWithRawResponse:
+        return TrustSettingsResourceWithRawResponse(self._organizations.trust_settings)
+
 
 class AsyncOrganizationsResourceWithRawResponse:
     def __init__(self, organizations: AsyncOrganizationsResource) -> None:
@@ -1097,6 +1117,10 @@ class AsyncOrganizationsResourceWithRawResponse:
     @cached_property
     def doh(self) -> AsyncDOHResourceWithRawResponse:
         return AsyncDOHResourceWithRawResponse(self._organizations.doh)
+
+    @cached_property
+    def trust_settings(self) -> AsyncTrustSettingsResourceWithRawResponse:
+        return AsyncTrustSettingsResourceWithRawResponse(self._organizations.trust_settings)
 
 
 class OrganizationsResourceWithStreamingResponse:
@@ -1120,6 +1144,10 @@ class OrganizationsResourceWithStreamingResponse:
     def doh(self) -> DOHResourceWithStreamingResponse:
         return DOHResourceWithStreamingResponse(self._organizations.doh)
 
+    @cached_property
+    def trust_settings(self) -> TrustSettingsResourceWithStreamingResponse:
+        return TrustSettingsResourceWithStreamingResponse(self._organizations.trust_settings)
+
 
 class AsyncOrganizationsResourceWithStreamingResponse:
     def __init__(self, organizations: AsyncOrganizationsResource) -> None:
@@ -1141,3 +1169,7 @@ class AsyncOrganizationsResourceWithStreamingResponse:
     @cached_property
     def doh(self) -> AsyncDOHResourceWithStreamingResponse:
         return AsyncDOHResourceWithStreamingResponse(self._organizations.doh)
+
+    @cached_property
+    def trust_settings(self) -> AsyncTrustSettingsResourceWithStreamingResponse:
+        return AsyncTrustSettingsResourceWithStreamingResponse(self._organizations.trust_settings)

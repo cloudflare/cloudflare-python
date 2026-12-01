@@ -12,8 +12,10 @@ from tests.utils import assert_matches_type
 from cloudflare.pagination import SyncSinglePage, AsyncSinglePage
 from cloudflare.types.workers_for_platforms.dispatch import (
     NamespaceGetResponse,
+    NamespaceEditResponse,
     NamespaceListResponse,
     NamespaceCreateResponse,
+    NamespaceUpdateResponse,
 )
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -34,6 +36,7 @@ class TestNamespaces:
         namespace = client.workers_for_platforms.dispatch.namespaces.create(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             name="my-dispatch-namespace",
+            trusted_workers=False,
         )
         assert_matches_type(Optional[NamespaceCreateResponse], namespace, path=["response"])
 
@@ -66,6 +69,64 @@ class TestNamespaces:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             client.workers_for_platforms.dispatch.namespaces.with_raw_response.create(
                 account_id="",
+            )
+
+    @parametrize
+    def test_method_update(self, client: Cloudflare) -> None:
+        namespace = client.workers_for_platforms.dispatch.namespaces.update(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+        assert_matches_type(Optional[NamespaceUpdateResponse], namespace, path=["response"])
+
+    @parametrize
+    def test_method_update_with_all_params(self, client: Cloudflare) -> None:
+        namespace = client.workers_for_platforms.dispatch.namespaces.update(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            name="my-dispatch-namespace",
+            trusted_workers=False,
+        )
+        assert_matches_type(Optional[NamespaceUpdateResponse], namespace, path=["response"])
+
+    @parametrize
+    def test_raw_response_update(self, client: Cloudflare) -> None:
+        response = client.workers_for_platforms.dispatch.namespaces.with_raw_response.update(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        namespace = response.parse()
+        assert_matches_type(Optional[NamespaceUpdateResponse], namespace, path=["response"])
+
+    @parametrize
+    def test_streaming_response_update(self, client: Cloudflare) -> None:
+        with client.workers_for_platforms.dispatch.namespaces.with_streaming_response.update(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            namespace = response.parse()
+            assert_matches_type(Optional[NamespaceUpdateResponse], namespace, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_update(self, client: Cloudflare) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
+            client.workers_for_platforms.dispatch.namespaces.with_raw_response.update(
+                dispatch_namespace="my-dispatch-namespace",
+                account_id="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `dispatch_namespace` but received ''"):
+            client.workers_for_platforms.dispatch.namespaces.with_raw_response.update(
+                dispatch_namespace="",
+                account_id="023e105f4ecef8ad9ca31a8372d0c353",
             )
 
     @parametrize
@@ -155,6 +216,64 @@ class TestNamespaces:
             )
 
     @parametrize
+    def test_method_edit(self, client: Cloudflare) -> None:
+        namespace = client.workers_for_platforms.dispatch.namespaces.edit(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+        assert_matches_type(Optional[NamespaceEditResponse], namespace, path=["response"])
+
+    @parametrize
+    def test_method_edit_with_all_params(self, client: Cloudflare) -> None:
+        namespace = client.workers_for_platforms.dispatch.namespaces.edit(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            name="my-dispatch-namespace",
+            trusted_workers=False,
+        )
+        assert_matches_type(Optional[NamespaceEditResponse], namespace, path=["response"])
+
+    @parametrize
+    def test_raw_response_edit(self, client: Cloudflare) -> None:
+        response = client.workers_for_platforms.dispatch.namespaces.with_raw_response.edit(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        namespace = response.parse()
+        assert_matches_type(Optional[NamespaceEditResponse], namespace, path=["response"])
+
+    @parametrize
+    def test_streaming_response_edit(self, client: Cloudflare) -> None:
+        with client.workers_for_platforms.dispatch.namespaces.with_streaming_response.edit(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            namespace = response.parse()
+            assert_matches_type(Optional[NamespaceEditResponse], namespace, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_edit(self, client: Cloudflare) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
+            client.workers_for_platforms.dispatch.namespaces.with_raw_response.edit(
+                dispatch_namespace="my-dispatch-namespace",
+                account_id="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `dispatch_namespace` but received ''"):
+            client.workers_for_platforms.dispatch.namespaces.with_raw_response.edit(
+                dispatch_namespace="",
+                account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            )
+
+    @parametrize
     def test_method_get(self, client: Cloudflare) -> None:
         namespace = client.workers_for_platforms.dispatch.namespaces.get(
             dispatch_namespace="my-dispatch-namespace",
@@ -220,6 +339,7 @@ class TestAsyncNamespaces:
         namespace = await async_client.workers_for_platforms.dispatch.namespaces.create(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             name="my-dispatch-namespace",
+            trusted_workers=False,
         )
         assert_matches_type(Optional[NamespaceCreateResponse], namespace, path=["response"])
 
@@ -252,6 +372,64 @@ class TestAsyncNamespaces:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             await async_client.workers_for_platforms.dispatch.namespaces.with_raw_response.create(
                 account_id="",
+            )
+
+    @parametrize
+    async def test_method_update(self, async_client: AsyncCloudflare) -> None:
+        namespace = await async_client.workers_for_platforms.dispatch.namespaces.update(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+        assert_matches_type(Optional[NamespaceUpdateResponse], namespace, path=["response"])
+
+    @parametrize
+    async def test_method_update_with_all_params(self, async_client: AsyncCloudflare) -> None:
+        namespace = await async_client.workers_for_platforms.dispatch.namespaces.update(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            name="my-dispatch-namespace",
+            trusted_workers=False,
+        )
+        assert_matches_type(Optional[NamespaceUpdateResponse], namespace, path=["response"])
+
+    @parametrize
+    async def test_raw_response_update(self, async_client: AsyncCloudflare) -> None:
+        response = await async_client.workers_for_platforms.dispatch.namespaces.with_raw_response.update(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        namespace = await response.parse()
+        assert_matches_type(Optional[NamespaceUpdateResponse], namespace, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_update(self, async_client: AsyncCloudflare) -> None:
+        async with async_client.workers_for_platforms.dispatch.namespaces.with_streaming_response.update(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            namespace = await response.parse()
+            assert_matches_type(Optional[NamespaceUpdateResponse], namespace, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_update(self, async_client: AsyncCloudflare) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
+            await async_client.workers_for_platforms.dispatch.namespaces.with_raw_response.update(
+                dispatch_namespace="my-dispatch-namespace",
+                account_id="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `dispatch_namespace` but received ''"):
+            await async_client.workers_for_platforms.dispatch.namespaces.with_raw_response.update(
+                dispatch_namespace="",
+                account_id="023e105f4ecef8ad9ca31a8372d0c353",
             )
 
     @parametrize
@@ -336,6 +514,64 @@ class TestAsyncNamespaces:
 
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `dispatch_namespace` but received ''"):
             await async_client.workers_for_platforms.dispatch.namespaces.with_raw_response.delete(
+                dispatch_namespace="",
+                account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            )
+
+    @parametrize
+    async def test_method_edit(self, async_client: AsyncCloudflare) -> None:
+        namespace = await async_client.workers_for_platforms.dispatch.namespaces.edit(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+        assert_matches_type(Optional[NamespaceEditResponse], namespace, path=["response"])
+
+    @parametrize
+    async def test_method_edit_with_all_params(self, async_client: AsyncCloudflare) -> None:
+        namespace = await async_client.workers_for_platforms.dispatch.namespaces.edit(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            name="my-dispatch-namespace",
+            trusted_workers=False,
+        )
+        assert_matches_type(Optional[NamespaceEditResponse], namespace, path=["response"])
+
+    @parametrize
+    async def test_raw_response_edit(self, async_client: AsyncCloudflare) -> None:
+        response = await async_client.workers_for_platforms.dispatch.namespaces.with_raw_response.edit(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        namespace = await response.parse()
+        assert_matches_type(Optional[NamespaceEditResponse], namespace, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_edit(self, async_client: AsyncCloudflare) -> None:
+        async with async_client.workers_for_platforms.dispatch.namespaces.with_streaming_response.edit(
+            dispatch_namespace="my-dispatch-namespace",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            namespace = await response.parse()
+            assert_matches_type(Optional[NamespaceEditResponse], namespace, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_edit(self, async_client: AsyncCloudflare) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
+            await async_client.workers_for_platforms.dispatch.namespaces.with_raw_response.edit(
+                dispatch_namespace="my-dispatch-namespace",
+                account_id="",
+            )
+
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `dispatch_namespace` but received ''"):
+            await async_client.workers_for_platforms.dispatch.namespaces.with_raw_response.edit(
                 dispatch_namespace="",
                 account_id="023e105f4ecef8ad9ca31a8372d0c353",
             )

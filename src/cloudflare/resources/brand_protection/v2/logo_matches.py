@@ -61,13 +61,23 @@ class LogoMatchesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogoMatchGetResponse:
         """
-        Get paginated list of logo matches for a specific brand protection logo query
+        Lists images that matched a saved logo query, most recently matched first by
+        default. Set `download=true` to include each matched image as base64 data.
 
         Args:
-          order: Sort order. Options: 'asc' (ascending) or 'desc' (descending)
+          query_id: ID of the logo query whose matches to list.
 
-          order_by: Column to sort by. Options: 'matchedAt', 'domain', 'similarityScore', or
-              'registrar'
+          download: Set to `true` to include each matched image as base64 data in `image_data`, with
+              its MIME type in `content_type`.
+
+          limit: Maximum number of matches to return. Defaults to 50.
+
+          offset: Number of matches to skip, for pagination. Defaults to 0.
+
+          order: Sort direction: `asc` or `desc`. Defaults to `desc`.
+
+          order_by: Field to sort by: `matchedAt`, `domain`, `similarityScore`, or `registrar`.
+              Defaults to `matchedAt`.
 
           extra_headers: Send extra headers
 
@@ -142,13 +152,23 @@ class AsyncLogoMatchesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> LogoMatchGetResponse:
         """
-        Get paginated list of logo matches for a specific brand protection logo query
+        Lists images that matched a saved logo query, most recently matched first by
+        default. Set `download=true` to include each matched image as base64 data.
 
         Args:
-          order: Sort order. Options: 'asc' (ascending) or 'desc' (descending)
+          query_id: ID of the logo query whose matches to list.
 
-          order_by: Column to sort by. Options: 'matchedAt', 'domain', 'similarityScore', or
-              'registrar'
+          download: Set to `true` to include each matched image as base64 data in `image_data`, with
+              its MIME type in `content_type`.
+
+          limit: Maximum number of matches to return. Defaults to 50.
+
+          offset: Number of matches to skip, for pagination. Defaults to 0.
+
+          order: Sort direction: `asc` or `desc`. Defaults to `desc`.
+
+          order_by: Field to sort by: `matchedAt`, `domain`, `similarityScore`, or `registrar`.
+              Defaults to `matchedAt`.
 
           extra_headers: Send extra headers
 

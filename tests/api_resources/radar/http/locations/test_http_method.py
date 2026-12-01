@@ -29,6 +29,7 @@ class TestHTTPMethod:
     def test_method_get_with_all_params(self, client: Cloudflare) -> None:
         http_method = client.radar.http.locations.http_method.get(
             http_version="HTTPv1",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             browser_family=["CHROME"],
@@ -90,6 +91,7 @@ class TestAsyncHTTPMethod:
     async def test_method_get_with_all_params(self, async_client: AsyncCloudflare) -> None:
         http_method = await async_client.radar.http.locations.http_method.get(
             http_version="HTTPv1",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             browser_family=["CHROME"],

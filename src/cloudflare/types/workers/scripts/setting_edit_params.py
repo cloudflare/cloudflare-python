@@ -8,7 +8,14 @@ from typing_extensions import Literal, Required, TypedDict
 from ...._types import SequenceNotStr
 from .consumer_script_param import ConsumerScriptParam
 
-__all__ = ["SettingEditParams", "Observability", "ObservabilityIssues", "ObservabilityLogs", "ObservabilityTraces"]
+__all__ = [
+    "SettingEditParams",
+    "Observability",
+    "ObservabilityAgents",
+    "ObservabilityIssues",
+    "ObservabilityLogs",
+    "ObservabilityTraces",
+]
 
 
 class SettingEditParams(TypedDict, total=False):
@@ -26,6 +33,22 @@ class SettingEditParams(TypedDict, total=False):
 
     tail_consumers: Optional[Iterable[ConsumerScriptParam]]
     """List of Workers that will consume logs from the attached Worker."""
+
+
+class ObservabilityAgents(TypedDict, total=False):
+    """Agents observability settings for the Worker."""
+
+    enabled: bool
+    """Whether Agents observability is enabled for the Worker."""
+
+    head_sampling_rate: Optional[float]
+    """The sampling rate for Agents observability.
+
+    From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
+    """
+
+    persist: bool
+    """Whether Agents observability data is persisted for the Worker."""
 
 
 class ObservabilityIssues(TypedDict, total=False):
@@ -88,6 +111,9 @@ class Observability(TypedDict, total=False):
 
     enabled: Required[bool]
     """Whether observability is enabled for the Worker."""
+
+    agents: Optional[ObservabilityAgents]
+    """Agents observability settings for the Worker."""
 
     head_sampling_rate: Optional[float]
     """The sampling rate for incoming requests.

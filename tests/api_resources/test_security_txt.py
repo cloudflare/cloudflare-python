@@ -26,6 +26,8 @@ class TestSecurityTXT:
     def test_method_update(self, client: Cloudflare) -> None:
         security_txt = client.security_txt.update(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            contact=["mailto:security@example.com", "tel:+1-201-555-0123", "https://example.com/security-contact.html"],
+            expires=parse_datetime("2027-12-31T23:59:59Z"),
         )
         assert_matches_type(SecurityTXTUpdateResponse, security_txt, path=["response"])
 
@@ -33,16 +35,16 @@ class TestSecurityTXT:
     def test_method_update_with_all_params(self, client: Cloudflare) -> None:
         security_txt = client.security_txt.update(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            contact=["mailto:security@example.com", "tel:+1-201-555-0123", "https://example.com/security-contact.html"],
+            expires=parse_datetime("2027-12-31T23:59:59Z"),
             acknowledgments=["https://example.com/hall-of-fame.html"],
             canonical=["https://www.example.com/.well-known/security.txt"],
-            contact=["mailto:security@example.com", "tel:+1-201-555-0123", "https://example.com/security-contact.html"],
             enabled=True,
             encryption=[
                 "https://example.com/pgp-key.txt",
                 "dns:5d2d37ab76d47d36._openpgpkey.example.com?type=OPENPGPKEY",
                 "openpgp4fpr:5f2de5521c63a801ab59ccb603d49de44b29100f",
             ],
-            expires=parse_datetime("2019-12-27T18:11:19.117Z"),
             hiring=["https://example.com/jobs.html"],
             policy=["https://example.com/disclosure-policy.html"],
             preferred_languages="en, es, fr",
@@ -53,6 +55,8 @@ class TestSecurityTXT:
     def test_raw_response_update(self, client: Cloudflare) -> None:
         response = client.security_txt.with_raw_response.update(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            contact=["mailto:security@example.com", "tel:+1-201-555-0123", "https://example.com/security-contact.html"],
+            expires=parse_datetime("2027-12-31T23:59:59Z"),
         )
 
         assert response.is_closed is True
@@ -64,6 +68,8 @@ class TestSecurityTXT:
     def test_streaming_response_update(self, client: Cloudflare) -> None:
         with client.security_txt.with_streaming_response.update(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            contact=["mailto:security@example.com", "tel:+1-201-555-0123", "https://example.com/security-contact.html"],
+            expires=parse_datetime("2027-12-31T23:59:59Z"),
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -78,6 +84,12 @@ class TestSecurityTXT:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `zone_id` but received ''"):
             client.security_txt.with_raw_response.update(
                 zone_id="",
+                contact=[
+                    "mailto:security@example.com",
+                    "tel:+1-201-555-0123",
+                    "https://example.com/security-contact.html",
+                ],
+                expires=parse_datetime("2027-12-31T23:59:59Z"),
             )
 
     @parametrize
@@ -166,6 +178,8 @@ class TestAsyncSecurityTXT:
     async def test_method_update(self, async_client: AsyncCloudflare) -> None:
         security_txt = await async_client.security_txt.update(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            contact=["mailto:security@example.com", "tel:+1-201-555-0123", "https://example.com/security-contact.html"],
+            expires=parse_datetime("2027-12-31T23:59:59Z"),
         )
         assert_matches_type(SecurityTXTUpdateResponse, security_txt, path=["response"])
 
@@ -173,16 +187,16 @@ class TestAsyncSecurityTXT:
     async def test_method_update_with_all_params(self, async_client: AsyncCloudflare) -> None:
         security_txt = await async_client.security_txt.update(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            contact=["mailto:security@example.com", "tel:+1-201-555-0123", "https://example.com/security-contact.html"],
+            expires=parse_datetime("2027-12-31T23:59:59Z"),
             acknowledgments=["https://example.com/hall-of-fame.html"],
             canonical=["https://www.example.com/.well-known/security.txt"],
-            contact=["mailto:security@example.com", "tel:+1-201-555-0123", "https://example.com/security-contact.html"],
             enabled=True,
             encryption=[
                 "https://example.com/pgp-key.txt",
                 "dns:5d2d37ab76d47d36._openpgpkey.example.com?type=OPENPGPKEY",
                 "openpgp4fpr:5f2de5521c63a801ab59ccb603d49de44b29100f",
             ],
-            expires=parse_datetime("2019-12-27T18:11:19.117Z"),
             hiring=["https://example.com/jobs.html"],
             policy=["https://example.com/disclosure-policy.html"],
             preferred_languages="en, es, fr",
@@ -193,6 +207,8 @@ class TestAsyncSecurityTXT:
     async def test_raw_response_update(self, async_client: AsyncCloudflare) -> None:
         response = await async_client.security_txt.with_raw_response.update(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            contact=["mailto:security@example.com", "tel:+1-201-555-0123", "https://example.com/security-contact.html"],
+            expires=parse_datetime("2027-12-31T23:59:59Z"),
         )
 
         assert response.is_closed is True
@@ -204,6 +220,8 @@ class TestAsyncSecurityTXT:
     async def test_streaming_response_update(self, async_client: AsyncCloudflare) -> None:
         async with async_client.security_txt.with_streaming_response.update(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            contact=["mailto:security@example.com", "tel:+1-201-555-0123", "https://example.com/security-contact.html"],
+            expires=parse_datetime("2027-12-31T23:59:59Z"),
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -218,6 +236,12 @@ class TestAsyncSecurityTXT:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `zone_id` but received ''"):
             await async_client.security_txt.with_raw_response.update(
                 zone_id="",
+                contact=[
+                    "mailto:security@example.com",
+                    "tel:+1-201-555-0123",
+                    "https://example.com/security-contact.html",
+                ],
+                expires=parse_datetime("2027-12-31T23:59:59Z"),
             )
 
     @parametrize

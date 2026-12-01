@@ -50,6 +50,7 @@ class BrowserFamilyResource(SyncAPIResource):
         self,
         browser_family: Literal["CHROME", "EDGE", "FIREFOX", "SAFARI"],
         *,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         bot_class: List[Literal["LIKELY_AUTOMATED", "LIKELY_HUMAN"]] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
@@ -80,6 +81,14 @@ class BrowserFamilyResource(SyncAPIResource):
 
         Args:
           browser_family: Browser family.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -163,6 +172,7 @@ class BrowserFamilyResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "as_category": as_category,
                         "asn": asn,
                         "bot_class": bot_class,
                         "continent": continent,
@@ -213,6 +223,7 @@ class AsyncBrowserFamilyResource(AsyncAPIResource):
         self,
         browser_family: Literal["CHROME", "EDGE", "FIREFOX", "SAFARI"],
         *,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         bot_class: List[Literal["LIKELY_AUTOMATED", "LIKELY_HUMAN"]] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
@@ -243,6 +254,14 @@ class AsyncBrowserFamilyResource(AsyncAPIResource):
 
         Args:
           browser_family: Browser family.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -326,6 +345,7 @@ class AsyncBrowserFamilyResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "as_category": as_category,
                         "asn": asn,
                         "bot_class": bot_class,
                         "continent": continent,

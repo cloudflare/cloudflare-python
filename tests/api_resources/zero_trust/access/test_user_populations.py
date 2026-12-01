@@ -131,7 +131,7 @@ class TestUserPopulations:
         user_population = client.zero_trust.access.user_populations.list(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             page=0,
-            per_page=1000,
+            per_page=1,
         )
         assert_matches_type(SyncV4PagePaginationArray[UserPopulationListResponse], user_population, path=["response"])
 
@@ -377,7 +377,7 @@ class TestAsyncUserPopulations:
         user_population = await async_client.zero_trust.access.user_populations.list(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             page=0,
-            per_page=1000,
+            per_page=1,
         )
         assert_matches_type(AsyncV4PagePaginationArray[UserPopulationListResponse], user_population, path=["response"])
 

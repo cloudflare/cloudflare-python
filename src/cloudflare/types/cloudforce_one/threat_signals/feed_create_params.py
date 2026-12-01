@@ -47,6 +47,12 @@ class FeedCreateParams(TypedDict, total=False):
     poll_interval_s: int
     """Polling interval in seconds (60-86400). Default 300s (5 minutes)."""
 
+    tagging_enabled: bool
+    """When enabled, new articles from this feed are tagged automatically by AI.
+
+    Changes apply to articles processed afterwards. Default false.
+    """
+
     title: Optional[str]
     """Override the feed's title.
 

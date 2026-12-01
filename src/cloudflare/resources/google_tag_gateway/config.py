@@ -50,8 +50,8 @@ class ConfigResource(SyncAPIResource):
         zone_id: str,
         enabled: bool,
         endpoint: str,
-        hide_original_ip: bool,
         measurement_id: str,
+        hide_original_ip: bool | Omit = omit,
         set_up_tag: Optional[bool] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -72,10 +72,12 @@ class ConfigResource(SyncAPIResource):
               absolute path starting with '/', with no nested paths and alphanumeric
               characters only (e.g. /metrics).
 
-          hide_original_ip: Hides the original client IP address from Google when enabled.
-
           measurement_id: Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or
               G-XXXXXXXXXX).
+
+          hide_original_ip: Deprecated. This value is stored but has no effect on traffic. Optional in
+              requests: if omitted, the previously stored value is kept. Responses always
+              include it.
 
           set_up_tag: Set up the associated Google Tag on the zone automatically when enabled.
 
@@ -95,8 +97,8 @@ class ConfigResource(SyncAPIResource):
                 {
                     "enabled": enabled,
                     "endpoint": endpoint,
-                    "hide_original_ip": hide_original_ip,
                     "measurement_id": measurement_id,
+                    "hide_original_ip": hide_original_ip,
                     "set_up_tag": set_up_tag,
                 },
                 config_update_params.ConfigUpdateParams,
@@ -177,8 +179,8 @@ class AsyncConfigResource(AsyncAPIResource):
         zone_id: str,
         enabled: bool,
         endpoint: str,
-        hide_original_ip: bool,
         measurement_id: str,
+        hide_original_ip: bool | Omit = omit,
         set_up_tag: Optional[bool] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -199,10 +201,12 @@ class AsyncConfigResource(AsyncAPIResource):
               absolute path starting with '/', with no nested paths and alphanumeric
               characters only (e.g. /metrics).
 
-          hide_original_ip: Hides the original client IP address from Google when enabled.
-
           measurement_id: Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or
               G-XXXXXXXXXX).
+
+          hide_original_ip: Deprecated. This value is stored but has no effect on traffic. Optional in
+              requests: if omitted, the previously stored value is kept. Responses always
+              include it.
 
           set_up_tag: Set up the associated Google Tag on the zone automatically when enabled.
 
@@ -222,8 +226,8 @@ class AsyncConfigResource(AsyncAPIResource):
                 {
                     "enabled": enabled,
                     "endpoint": endpoint,
-                    "hide_original_ip": hide_original_ip,
                     "measurement_id": measurement_id,
+                    "hide_original_ip": hide_original_ip,
                     "set_up_tag": set_up_tag,
                 },
                 config_update_params.ConfigUpdateParams,

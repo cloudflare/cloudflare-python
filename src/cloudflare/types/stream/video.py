@@ -98,11 +98,21 @@ class Video(BaseModel):
     creator: Optional[str] = None
     """A user-defined identifier for the media creator."""
 
+    customer_code: Optional[str] = FieldInfo(alias="customerCode", default=None)
+    """The account's unique customer code."""
+
     duration: Optional[float] = None
     """The duration of the video in seconds.
 
     A value of `-1` means the duration is unknown. The duration becomes available
     after the upload and before the video is ready.
+    """
+
+    encoding_mode: Optional[Literal["default", "previewFirst"]] = FieldInfo(alias="encodingMode", default=None)
+    """
+    Specifies whether to generate a preview rendition before the standard encoding
+    ladder. `default` generates only the standard encoding ladder. `previewFirst`
+    generates a preview rendition first.
     """
 
     input: Optional[Input] = None
@@ -134,6 +144,26 @@ class Video(BaseModel):
 
     preview: Optional[str] = None
     """The video's preview page URI. This field is omitted until encoding is complete."""
+
+    preview_status: Optional[
+        Literal[
+            "pending",
+            "ready",
+            "error",
+            "not-eligible-container",
+            "not-eligible-video-codec",
+            "not-eligible-audio-codec",
+            "not-eligible-resolution",
+            "not-eligible-bitrate",
+            "not-eligible-gop",
+            "not-eligible-pixel-format",
+            "not-eligible-edit-list",
+        ]
+    ] = FieldInfo(alias="previewStatus", default=None)
+    """Reports the current status of preview generation.
+
+    This value is `null` when `encodingMode` is `default`.
+    """
 
     public_details: Optional[PublicDetails] = FieldInfo(alias="publicDetails", default=None)
     """

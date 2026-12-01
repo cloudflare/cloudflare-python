@@ -82,6 +82,7 @@ class ResourceTaggingListParams(TypedDict, total=False):
             "alerting_policy",
             "alerting_webhook",
             "api_gateway_operation",
+            "app_library_application",
             "cloudflared_tunnel",
             "custom_certificate",
             "custom_hostname",

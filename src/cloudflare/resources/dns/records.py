@@ -25,6 +25,7 @@ from ...types.dns import (
     record_list_params,
     record_batch_params,
     record_create_params,
+    record_export_params,
     record_import_params,
     record_update_params,
     record_scan_review_params,
@@ -3271,13 +3272,15 @@ class RecordsResource(SyncAPIResource):
         zone_id: str,
         comment: record_list_params.Comment | Omit = omit,
         content: record_list_params.Content | Omit = omit,
+        cursor: str | Omit = omit,
         direction: SortDirection | Omit = omit,
         include_shadow_metadata: bool | Omit = omit,
         match: Literal["any", "all"] | Omit = omit,
         name: record_list_params.Name | Omit = omit,
-        order: Literal["type", "name", "content", "ttl", "proxied"] | Omit = omit,
+        order: Literal["type", "name", "content", "ttl", "proxied", "created_on", "modified_on"] | Omit = omit,
         page: float | Omit = omit,
         per_page: float | Omit = omit,
+        prev_cursor: str | Omit = omit,
         proxied: bool | Omit = omit,
         search: str | Omit = omit,
         shadowed_by_name: str | Omit = omit,
@@ -3315,11 +3318,22 @@ class RecordsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncV4PagePaginationArray[RecordResponse]:
-        """
-        List, search, sort, and filter a zones' DNS records.
+        """List, search, sort, and filter a zone's DNS records.
+
+        Requests with `cursor` or
+        `prev_cursor` use cursor pagination. Otherwise, the endpoint uses offset
+        pagination. To start cursor pagination, set `cursor` to an empty value, then
+        pass `result_info.cursor` from the previous response to request the next page.
+        Cursor-paginated responses do not include `page`, `total_count`, or
+        `total_pages`. Cursor tokens are opaque and can vary in length. Pass them back
+        unchanged and do not assume a fixed length.
 
         Args:
           zone_id: Identifier.
+
+          cursor: Opaque token for cursor pagination, obtained from `result_info.cursor` of the
+              previous response. An empty value starts cursor pagination. Mutually exclusive
+              with `page` and `prev_cursor`.
 
           direction: Direction to order DNS records in.
 
@@ -3334,9 +3348,13 @@ class RecordsResource(SyncAPIResource):
 
           order: Field to order DNS records by.
 
-          page: Page number of paginated results.
+          page: Page number for offset pagination.
 
           per_page: Number of DNS records per page.
+
+          prev_cursor: Opaque token for requesting the previous page in cursor pagination, obtained
+              from `result_info.prev_cursor` of the previous response. Mutually exclusive with
+              `page` and `cursor`.
 
           proxied: Whether the record is receiving the performance and security benefits of
               Cloudflare.
@@ -3363,6 +3381,7 @@ class RecordsResource(SyncAPIResource):
               `all`, acts like a logical AND between tag filters. If set to `any`, acts like a
               logical OR instead. Note that the regular `match` parameter is still used to
               combine the resulting condition with other filters that aren't related to tags.
+              The legacy `tag-match` parameter is an alias for this parameter.
 
           type: Record type.
 
@@ -3388,6 +3407,7 @@ class RecordsResource(SyncAPIResource):
                     {
                         "comment": comment,
                         "content": content,
+                        "cursor": cursor,
                         "direction": direction,
                         "include_shadow_metadata": include_shadow_metadata,
                         "match": match,
@@ -3395,6 +3415,7 @@ class RecordsResource(SyncAPIResource):
                         "order": order,
                         "page": page,
                         "per_page": per_page,
+                        "prev_cursor": prev_cursor,
                         "proxied": proxied,
                         "search": search,
                         "shadowed_by_name": shadowed_by_name,
@@ -5166,6 +5187,42 @@ class RecordsResource(SyncAPIResource):
         self,
         *,
         zone_id: str,
+        comment: record_export_params.Comment | Omit = omit,
+        content: record_export_params.Content | Omit = omit,
+        include_generated_records: bool | Omit = omit,
+        include_shadow_metadata: bool | Omit = omit,
+        match: Literal["any", "all"] | Omit = omit,
+        name: record_export_params.Name | Omit = omit,
+        proxied: bool | Omit = omit,
+        search: str | Omit = omit,
+        shadowed_by_name: str | Omit = omit,
+        shadowing_name: str | Omit = omit,
+        tag: record_export_params.Tag | Omit = omit,
+        tag_match: Literal["any", "all"] | Omit = omit,
+        type: Literal[
+            "A",
+            "AAAA",
+            "CAA",
+            "CERT",
+            "CNAME",
+            "DNSKEY",
+            "DS",
+            "HTTPS",
+            "LOC",
+            "MX",
+            "NAPTR",
+            "NS",
+            "OPENPGPKEY",
+            "PTR",
+            "SMIMEA",
+            "SRV",
+            "SSHFP",
+            "SVCB",
+            "TLSA",
+            "TXT",
+            "URI",
+        ]
+        | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -5174,9 +5231,26 @@ class RecordsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> str:
         """
-        You can export your
-        [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this
-        endpoint.
+        Export your [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file")
+        through this endpoint. Use the same record filters as the List DNS Records
+        endpoint to export only matching stored records.
+
+        By default, the SOA record (stored or generated) and assigned apex NS records,
+        where applicable, are included regardless of filters. Secondary zones must have
+        a stored SOA record to export in this mode. Set
+        `include_generated_records=false` to export only matching stored records,
+        without adding the SOA/nameserver section or requiring secondary zones to have
+        an SOA record. Matching stored SOA and NS records are still exported. This may
+        produce a partial zone rather than a complete zone. Workers-managed records are
+        never exported.
+
+        The export returns at most 5,000,000 matching stored records, in addition to any
+        automatically included SOA and assigned apex NS records. It is not paginated and
+        does not support `page`, `per_page`, `order`, `direction`, `cursor`, or
+        `prev_cursor`.
+
+        `include_shadow_metadata=true` is required when using `shadowed_by_name`; it
+        does not add shadow metadata to the BIND output.
 
         See
         [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records")
@@ -5184,6 +5258,47 @@ class RecordsResource(SyncAPIResource):
 
         Args:
           zone_id: Identifier.
+
+          include_generated_records: Whether to add the SOA and assigned apex NS records independently of the record
+              filters. Set to `false` to export only matching stored records. Matching stored
+              SOA and NS records are still exported.
+
+          include_shadow_metadata: Set to `true` to enable the `shadowed_by_name` filter. This does not add shadow
+              metadata to the BIND output.
+
+          match: Whether to match all search requirements or at least one (any). If set to `all`,
+              acts like a logical AND between filters. If set to `any`, acts like a logical OR
+              instead. Note that the interaction between tag filters is controlled by the
+              `tag-match` parameter instead.
+
+          proxied: Whether the record is receiving the performance and security benefits of
+              Cloudflare.
+
+          search: Allows searching in multiple properties of a DNS record simultaneously. This
+              parameter is intended for human users, not automation. Its exact behavior is
+              intentionally left unspecified and is subject to change in the future. This
+              parameter works independently of the `match` setting. For automated searches,
+              please use the other available parameters.
+
+          shadowed_by_name: Filters the response to records at or below the specified NS delegation name.
+              NS, DS, and NSEC records at the delegation name are excluded because they are
+              not shadowed by that delegation. Those record types are included only when they
+              exist below the delegation. The value must be a non-apex subdomain of the zone.
+              Requires `include_shadow_metadata=true`. See
+              [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
+
+          shadowing_name: Returns NS records that shadow the given name, searching at the name itself and
+              each of its ancestor names within the zone, excluding the zone apex. The value
+              must be a subdomain of the zone; the zone apex is not accepted. See
+              [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
+
+          tag_match: Whether to match all tag search requirements or at least one (any). If set to
+              `all`, acts like a logical AND between tag filters. If set to `any`, acts like a
+              logical OR instead. Note that the regular `match` parameter is still used to
+              combine the resulting condition with other filters that aren't related to tags.
+              The legacy `tag-match` parameter is an alias for this parameter.
+
+          type: Record type.
 
           extra_headers: Send extra headers
 
@@ -5199,7 +5314,28 @@ class RecordsResource(SyncAPIResource):
         return self._get(
             path_template("/zones/{zone_id}/dns_records/export", zone_id=zone_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "comment": comment,
+                        "content": content,
+                        "include_generated_records": include_generated_records,
+                        "include_shadow_metadata": include_shadow_metadata,
+                        "match": match,
+                        "name": name,
+                        "proxied": proxied,
+                        "search": search,
+                        "shadowed_by_name": shadowed_by_name,
+                        "shadowing_name": shadowing_name,
+                        "tag": tag,
+                        "tag_match": tag_match,
+                        "type": type,
+                    },
+                    record_export_params.RecordExportParams,
+                ),
             ),
             cast_to=str,
         )
@@ -5281,6 +5417,12 @@ class RecordsResource(SyncAPIResource):
         [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this
         endpoint. It assumes that cURL is called from a location with bind_config.txt
         (valid BIND config) present.
+
+        Each import accepts zone files up to 32 MiB and parses at most the zone or
+        account record quota plus a small buffer for skipped records, including records
+        expanded by `$GENERATE` directives, which may expand to at most 1,000,000
+        records in total. Up to 1,000 warning or error messages are returned per import,
+        followed by a warning with the number of messages left out, if any.
 
         See
         [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records")
@@ -8729,13 +8871,15 @@ class AsyncRecordsResource(AsyncAPIResource):
         zone_id: str,
         comment: record_list_params.Comment | Omit = omit,
         content: record_list_params.Content | Omit = omit,
+        cursor: str | Omit = omit,
         direction: SortDirection | Omit = omit,
         include_shadow_metadata: bool | Omit = omit,
         match: Literal["any", "all"] | Omit = omit,
         name: record_list_params.Name | Omit = omit,
-        order: Literal["type", "name", "content", "ttl", "proxied"] | Omit = omit,
+        order: Literal["type", "name", "content", "ttl", "proxied", "created_on", "modified_on"] | Omit = omit,
         page: float | Omit = omit,
         per_page: float | Omit = omit,
+        prev_cursor: str | Omit = omit,
         proxied: bool | Omit = omit,
         search: str | Omit = omit,
         shadowed_by_name: str | Omit = omit,
@@ -8773,11 +8917,22 @@ class AsyncRecordsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[RecordResponse, AsyncV4PagePaginationArray[RecordResponse]]:
-        """
-        List, search, sort, and filter a zones' DNS records.
+        """List, search, sort, and filter a zone's DNS records.
+
+        Requests with `cursor` or
+        `prev_cursor` use cursor pagination. Otherwise, the endpoint uses offset
+        pagination. To start cursor pagination, set `cursor` to an empty value, then
+        pass `result_info.cursor` from the previous response to request the next page.
+        Cursor-paginated responses do not include `page`, `total_count`, or
+        `total_pages`. Cursor tokens are opaque and can vary in length. Pass them back
+        unchanged and do not assume a fixed length.
 
         Args:
           zone_id: Identifier.
+
+          cursor: Opaque token for cursor pagination, obtained from `result_info.cursor` of the
+              previous response. An empty value starts cursor pagination. Mutually exclusive
+              with `page` and `prev_cursor`.
 
           direction: Direction to order DNS records in.
 
@@ -8792,9 +8947,13 @@ class AsyncRecordsResource(AsyncAPIResource):
 
           order: Field to order DNS records by.
 
-          page: Page number of paginated results.
+          page: Page number for offset pagination.
 
           per_page: Number of DNS records per page.
+
+          prev_cursor: Opaque token for requesting the previous page in cursor pagination, obtained
+              from `result_info.prev_cursor` of the previous response. Mutually exclusive with
+              `page` and `cursor`.
 
           proxied: Whether the record is receiving the performance and security benefits of
               Cloudflare.
@@ -8821,6 +8980,7 @@ class AsyncRecordsResource(AsyncAPIResource):
               `all`, acts like a logical AND between tag filters. If set to `any`, acts like a
               logical OR instead. Note that the regular `match` parameter is still used to
               combine the resulting condition with other filters that aren't related to tags.
+              The legacy `tag-match` parameter is an alias for this parameter.
 
           type: Record type.
 
@@ -8846,6 +9006,7 @@ class AsyncRecordsResource(AsyncAPIResource):
                     {
                         "comment": comment,
                         "content": content,
+                        "cursor": cursor,
                         "direction": direction,
                         "include_shadow_metadata": include_shadow_metadata,
                         "match": match,
@@ -8853,6 +9014,7 @@ class AsyncRecordsResource(AsyncAPIResource):
                         "order": order,
                         "page": page,
                         "per_page": per_page,
+                        "prev_cursor": prev_cursor,
                         "proxied": proxied,
                         "search": search,
                         "shadowed_by_name": shadowed_by_name,
@@ -10624,6 +10786,42 @@ class AsyncRecordsResource(AsyncAPIResource):
         self,
         *,
         zone_id: str,
+        comment: record_export_params.Comment | Omit = omit,
+        content: record_export_params.Content | Omit = omit,
+        include_generated_records: bool | Omit = omit,
+        include_shadow_metadata: bool | Omit = omit,
+        match: Literal["any", "all"] | Omit = omit,
+        name: record_export_params.Name | Omit = omit,
+        proxied: bool | Omit = omit,
+        search: str | Omit = omit,
+        shadowed_by_name: str | Omit = omit,
+        shadowing_name: str | Omit = omit,
+        tag: record_export_params.Tag | Omit = omit,
+        tag_match: Literal["any", "all"] | Omit = omit,
+        type: Literal[
+            "A",
+            "AAAA",
+            "CAA",
+            "CERT",
+            "CNAME",
+            "DNSKEY",
+            "DS",
+            "HTTPS",
+            "LOC",
+            "MX",
+            "NAPTR",
+            "NS",
+            "OPENPGPKEY",
+            "PTR",
+            "SMIMEA",
+            "SRV",
+            "SSHFP",
+            "SVCB",
+            "TLSA",
+            "TXT",
+            "URI",
+        ]
+        | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -10632,9 +10830,26 @@ class AsyncRecordsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> str:
         """
-        You can export your
-        [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this
-        endpoint.
+        Export your [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file")
+        through this endpoint. Use the same record filters as the List DNS Records
+        endpoint to export only matching stored records.
+
+        By default, the SOA record (stored or generated) and assigned apex NS records,
+        where applicable, are included regardless of filters. Secondary zones must have
+        a stored SOA record to export in this mode. Set
+        `include_generated_records=false` to export only matching stored records,
+        without adding the SOA/nameserver section or requiring secondary zones to have
+        an SOA record. Matching stored SOA and NS records are still exported. This may
+        produce a partial zone rather than a complete zone. Workers-managed records are
+        never exported.
+
+        The export returns at most 5,000,000 matching stored records, in addition to any
+        automatically included SOA and assigned apex NS records. It is not paginated and
+        does not support `page`, `per_page`, `order`, `direction`, `cursor`, or
+        `prev_cursor`.
+
+        `include_shadow_metadata=true` is required when using `shadowed_by_name`; it
+        does not add shadow metadata to the BIND output.
 
         See
         [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records")
@@ -10642,6 +10857,47 @@ class AsyncRecordsResource(AsyncAPIResource):
 
         Args:
           zone_id: Identifier.
+
+          include_generated_records: Whether to add the SOA and assigned apex NS records independently of the record
+              filters. Set to `false` to export only matching stored records. Matching stored
+              SOA and NS records are still exported.
+
+          include_shadow_metadata: Set to `true` to enable the `shadowed_by_name` filter. This does not add shadow
+              metadata to the BIND output.
+
+          match: Whether to match all search requirements or at least one (any). If set to `all`,
+              acts like a logical AND between filters. If set to `any`, acts like a logical OR
+              instead. Note that the interaction between tag filters is controlled by the
+              `tag-match` parameter instead.
+
+          proxied: Whether the record is receiving the performance and security benefits of
+              Cloudflare.
+
+          search: Allows searching in multiple properties of a DNS record simultaneously. This
+              parameter is intended for human users, not automation. Its exact behavior is
+              intentionally left unspecified and is subject to change in the future. This
+              parameter works independently of the `match` setting. For automated searches,
+              please use the other available parameters.
+
+          shadowed_by_name: Filters the response to records at or below the specified NS delegation name.
+              NS, DS, and NSEC records at the delegation name are excluded because they are
+              not shadowed by that delegation. Those record types are included only when they
+              exist below the delegation. The value must be a non-apex subdomain of the zone.
+              Requires `include_shadow_metadata=true`. See
+              [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
+
+          shadowing_name: Returns NS records that shadow the given name, searching at the name itself and
+              each of its ancestor names within the zone, excluding the zone apex. The value
+              must be a subdomain of the zone; the zone apex is not accepted. See
+              [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
+
+          tag_match: Whether to match all tag search requirements or at least one (any). If set to
+              `all`, acts like a logical AND between tag filters. If set to `any`, acts like a
+              logical OR instead. Note that the regular `match` parameter is still used to
+              combine the resulting condition with other filters that aren't related to tags.
+              The legacy `tag-match` parameter is an alias for this parameter.
+
+          type: Record type.
 
           extra_headers: Send extra headers
 
@@ -10657,7 +10913,28 @@ class AsyncRecordsResource(AsyncAPIResource):
         return await self._get(
             path_template("/zones/{zone_id}/dns_records/export", zone_id=zone_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "comment": comment,
+                        "content": content,
+                        "include_generated_records": include_generated_records,
+                        "include_shadow_metadata": include_shadow_metadata,
+                        "match": match,
+                        "name": name,
+                        "proxied": proxied,
+                        "search": search,
+                        "shadowed_by_name": shadowed_by_name,
+                        "shadowing_name": shadowing_name,
+                        "tag": tag,
+                        "tag_match": tag_match,
+                        "type": type,
+                    },
+                    record_export_params.RecordExportParams,
+                ),
             ),
             cast_to=str,
         )
@@ -10739,6 +11016,12 @@ class AsyncRecordsResource(AsyncAPIResource):
         [BIND config](https://en.wikipedia.org/wiki/Zone_file "Zone file") through this
         endpoint. It assumes that cURL is called from a location with bind_config.txt
         (valid BIND config) present.
+
+        Each import accepts zone files up to 32 MiB and parses at most the zone or
+        account record quota plus a small buffer for skipped records, including records
+        expanded by `$GENERATE` directives, which may expand to at most 1,000,000
+        records in total. Up to 1,000 warning or error messages are returned per import,
+        followed by a warning with the number of messages left out, if any.
 
         See
         [the documentation](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/ "Import and export records")

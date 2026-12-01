@@ -31,7 +31,6 @@ class TestZone:
         zone = client.dns.settings.zone.edit(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             flatten_all_cnames=False,
-            foundation_dns=False,
             internal_dns={"reference_zone_id": "reference_zone_id"},
             multi_provider=False,
             nameservers={"type": "cloudflare.standard"},
@@ -146,7 +145,6 @@ class TestAsyncZone:
         zone = await async_client.dns.settings.zone.edit(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             flatten_all_cnames=False,
-            foundation_dns=False,
             internal_dns={"reference_zone_id": "reference_zone_id"},
             multi_provider=False,
             nameservers={"type": "cloudflare.standard"},

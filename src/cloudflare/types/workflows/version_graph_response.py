@@ -23,24 +23,29 @@ __all__ = [
     "GraphWorkflowNodeUnionMember2PayloadUnionMember1",
     "GraphWorkflowNodeUnionMember3",
     "GraphWorkflowNodeUnionMember4",
+    "GraphWorkflowNodeUnionMember4Config",
+    "GraphWorkflowNodeUnionMember4ConfigRetries",
+    "GraphWorkflowNodeUnionMember4Options",
     "GraphWorkflowNodeUnionMember5",
     "GraphWorkflowNodeUnionMember6",
-    "GraphWorkflowNodeUnionMember6CatchBlock",
-    "GraphWorkflowNodeUnionMember6FinallyBlock",
-    "GraphWorkflowNodeUnionMember6TryBlock",
     "GraphWorkflowNodeUnionMember7",
     "GraphWorkflowNodeUnionMember8",
-    "GraphWorkflowNodeUnionMember8Branch",
+    "GraphWorkflowNodeUnionMember8CatchBlock",
+    "GraphWorkflowNodeUnionMember8FinallyBlock",
+    "GraphWorkflowNodeUnionMember8TryBlock",
     "GraphWorkflowNodeUnionMember9",
-    "GraphWorkflowNodeUnionMember9Branch",
     "GraphWorkflowNodeUnionMember10",
-    "GraphWorkflowNodeUnionMember10Functions",
-    "GraphWorkflowNodeUnionMember10Payload",
-    "GraphWorkflowNodeUnionMember10PayloadType",
-    "GraphWorkflowNodeUnionMember10PayloadUnionMember1",
+    "GraphWorkflowNodeUnionMember10Branch",
     "GraphWorkflowNodeUnionMember11",
+    "GraphWorkflowNodeUnionMember11Branch",
     "GraphWorkflowNodeUnionMember12",
+    "GraphWorkflowNodeUnionMember12Functions",
+    "GraphWorkflowNodeUnionMember12Payload",
+    "GraphWorkflowNodeUnionMember12PayloadType",
+    "GraphWorkflowNodeUnionMember12PayloadUnionMember1",
     "GraphWorkflowNodeUnionMember13",
+    "GraphWorkflowNodeUnionMember14",
+    "GraphWorkflowNodeUnionMember15",
     "GraphWorkflowPayload",
     "GraphWorkflowPayloadType",
     "GraphWorkflowPayloadUnionMember1",
@@ -160,14 +165,99 @@ class GraphWorkflowNodeUnionMember3(BaseModel):
     starts: Optional[float] = None
 
 
+class GraphWorkflowNodeUnionMember4ConfigRetries(BaseModel):
+    """Retry policy for a step."""
+
+    backoff: Literal["constant", "linear", "exponential"]
+    """Backoff strategy for step retries."""
+
+    delay: Union[float, str]
+    """Duration as milliseconds (number) or human-readable string."""
+
+    limit: float
+
+
+class GraphWorkflowNodeUnionMember4Config(BaseModel):
+    """Configuration for a step (retries and timeout)."""
+
+    retries: GraphWorkflowNodeUnionMember4ConfigRetries
+    """Retry policy for a step."""
+
+    timeout: Union[float, str]
+    """Duration as milliseconds (number) or human-readable string."""
+
+
+class GraphWorkflowNodeUnionMember4Options(BaseModel):
+    """Statically known step.runner() options.
+
+    A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set).
+    """
+
+    allow_failure: Optional[bool] = None
+
+    command: Optional[str] = None
+
+    image: Optional[str] = None
+
+    instance_size: Optional[str] = None
+
+    outputs: List[str]
+
+
 class GraphWorkflowNodeUnionMember4(BaseModel):
+    """
+    A step.runner() call (managed CI): a shell command run in a container as one durable step.
+    """
+
+    config: GraphWorkflowNodeUnionMember4Config
+    """Configuration for a step (retries and timeout)."""
+
+    name: str
+
+    options: GraphWorkflowNodeUnionMember4Options
+    """Statically known step.runner() options.
+
+    A null field is not statically known (a non-literal value, an options object
+    passed as a variable, or a field a spread may set).
+    """
+
+    type: Literal["step_runner"]
+
+    resolves: Optional[float] = None
+
+    starts: Optional[float] = None
+
+
+class GraphWorkflowNodeUnionMember5(BaseModel):
+    """A step.dynamic() call (managed CI): runs a workflow bundle in a dynamic Worker.
+
+    The steps of the child workflow are not known statically, so nodes is empty.
+    """
+
+    entrypoint: Optional[str] = None
+
+    isolation_key: Optional[str] = None
+
+    name: str
+
+    nodes: List[object]
+    """Child nodes (recursive)."""
+
+    type: Literal["step_dynamic"]
+
+    resolves: Optional[float] = None
+
+    starts: Optional[float] = None
+
+
+class GraphWorkflowNodeUnionMember6(BaseModel):
     nodes: List[object]
     """Child nodes (recursive)."""
 
     type: Literal["loop"]
 
 
-class GraphWorkflowNodeUnionMember5(BaseModel):
+class GraphWorkflowNodeUnionMember7(BaseModel):
     kind: Literal["all", "any", "all_settled", "race"]
     """Parallel execution strategy."""
 
@@ -177,73 +267,73 @@ class GraphWorkflowNodeUnionMember5(BaseModel):
     type: Literal["parallel"]
 
 
-class GraphWorkflowNodeUnionMember6CatchBlock(BaseModel):
+class GraphWorkflowNodeUnionMember8CatchBlock(BaseModel):
     nodes: List[object]
     """Child nodes (recursive)."""
 
     type: Literal["block"]
 
 
-class GraphWorkflowNodeUnionMember6FinallyBlock(BaseModel):
+class GraphWorkflowNodeUnionMember8FinallyBlock(BaseModel):
     nodes: List[object]
     """Child nodes (recursive)."""
 
     type: Literal["block"]
 
 
-class GraphWorkflowNodeUnionMember6TryBlock(BaseModel):
+class GraphWorkflowNodeUnionMember8TryBlock(BaseModel):
     nodes: List[object]
     """Child nodes (recursive)."""
 
     type: Literal["block"]
 
 
-class GraphWorkflowNodeUnionMember6(BaseModel):
-    catch_block: Optional[GraphWorkflowNodeUnionMember6CatchBlock] = None
+class GraphWorkflowNodeUnionMember8(BaseModel):
+    catch_block: Optional[GraphWorkflowNodeUnionMember8CatchBlock] = None
 
-    finally_block: Optional[GraphWorkflowNodeUnionMember6FinallyBlock] = None
+    finally_block: Optional[GraphWorkflowNodeUnionMember8FinallyBlock] = None
 
-    try_block: Optional[GraphWorkflowNodeUnionMember6TryBlock] = None
+    try_block: Optional[GraphWorkflowNodeUnionMember8TryBlock] = None
 
     type: Literal["try"]
 
 
-class GraphWorkflowNodeUnionMember7(BaseModel):
+class GraphWorkflowNodeUnionMember9(BaseModel):
     nodes: List[object]
     """Child nodes (recursive)."""
 
     type: Literal["block"]
 
 
-class GraphWorkflowNodeUnionMember8Branch(BaseModel):
+class GraphWorkflowNodeUnionMember10Branch(BaseModel):
     condition: Optional[str] = None
 
     nodes: List[object]
     """Child nodes (recursive)."""
 
 
-class GraphWorkflowNodeUnionMember8(BaseModel):
-    branches: List[GraphWorkflowNodeUnionMember8Branch]
+class GraphWorkflowNodeUnionMember10(BaseModel):
+    branches: List[GraphWorkflowNodeUnionMember10Branch]
 
     type: Literal["if"]
 
 
-class GraphWorkflowNodeUnionMember9Branch(BaseModel):
+class GraphWorkflowNodeUnionMember11Branch(BaseModel):
     condition: Optional[str] = None
 
     nodes: List[object]
     """Child nodes (recursive)."""
 
 
-class GraphWorkflowNodeUnionMember9(BaseModel):
-    branches: List[GraphWorkflowNodeUnionMember9Branch]
+class GraphWorkflowNodeUnionMember11(BaseModel):
+    branches: List[GraphWorkflowNodeUnionMember11Branch]
 
     discriminant: str
 
     type: Literal["switch"]
 
 
-class GraphWorkflowNodeUnionMember10Functions(BaseModel):
+class GraphWorkflowNodeUnionMember12Functions(BaseModel):
     name: str
 
     nodes: List[object]
@@ -252,37 +342,37 @@ class GraphWorkflowNodeUnionMember10Functions(BaseModel):
     type: Literal["function_def"]
 
 
-class GraphWorkflowNodeUnionMember10PayloadType(BaseModel):
+class GraphWorkflowNodeUnionMember12PayloadType(BaseModel):
     type: Literal["unknown"]
 
 
-class GraphWorkflowNodeUnionMember10PayloadUnionMember1(BaseModel):
+class GraphWorkflowNodeUnionMember12PayloadUnionMember1(BaseModel):
     fields: Dict[str, object]
     """Nested JsonShape fields (recursive structure)."""
 
     type: Literal["object"]
 
 
-GraphWorkflowNodeUnionMember10Payload: TypeAlias = Union[
-    GraphWorkflowNodeUnionMember10PayloadType, GraphWorkflowNodeUnionMember10PayloadUnionMember1
+GraphWorkflowNodeUnionMember12Payload: TypeAlias = Union[
+    GraphWorkflowNodeUnionMember12PayloadType, GraphWorkflowNodeUnionMember12PayloadUnionMember1
 ]
 
 
-class GraphWorkflowNodeUnionMember10(BaseModel):
+class GraphWorkflowNodeUnionMember12(BaseModel):
     class_name: str
 
-    functions: Dict[str, GraphWorkflowNodeUnionMember10Functions]
+    functions: Dict[str, GraphWorkflowNodeUnionMember12Functions]
 
     nodes: List[object]
     """Child nodes (recursive)."""
 
     type: Literal["start"]
 
-    payload: Optional[GraphWorkflowNodeUnionMember10Payload] = None
+    payload: Optional[GraphWorkflowNodeUnionMember12Payload] = None
     """Shape descriptor for JSON payloads."""
 
 
-class GraphWorkflowNodeUnionMember11(BaseModel):
+class GraphWorkflowNodeUnionMember13(BaseModel):
     name: str
 
     type: Literal["function_call"]
@@ -292,7 +382,7 @@ class GraphWorkflowNodeUnionMember11(BaseModel):
     starts: Optional[float] = None
 
 
-class GraphWorkflowNodeUnionMember12(BaseModel):
+class GraphWorkflowNodeUnionMember14(BaseModel):
     name: str
 
     nodes: List[object]
@@ -301,7 +391,7 @@ class GraphWorkflowNodeUnionMember12(BaseModel):
     type: Literal["function_def"]
 
 
-class GraphWorkflowNodeUnionMember13(BaseModel):
+class GraphWorkflowNodeUnionMember15(BaseModel):
     kind: Literal["break", "return"]
     """Break or return from a loop."""
 
@@ -323,6 +413,8 @@ GraphWorkflowNode: TypeAlias = Union[
     GraphWorkflowNodeUnionMember11,
     GraphWorkflowNodeUnionMember12,
     GraphWorkflowNodeUnionMember13,
+    GraphWorkflowNodeUnionMember14,
+    GraphWorkflowNodeUnionMember15,
 ]
 
 

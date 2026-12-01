@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Type, Optional, cast
+from typing_extensions import Literal
 
 import httpx
 
@@ -14,8 +15,8 @@ from .summary import (
     SummaryResourceWithStreamingResponse,
     AsyncSummaryResourceWithStreamingResponse,
 )
-from ...._types import Body, Query, Headers, NotGiven, not_given
-from ...._utils import path_template
+from ...._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ...._utils import path_template, maybe_transform, async_maybe_transform
 from ...._compat import cached_property
 from .behaviours import (
     BehavioursResource,
@@ -34,6 +35,7 @@ from ...._response import (
 )
 from ...._wrappers import ResultWrapper
 from ...._base_client import make_request_options
+from ....types.zero_trust import risk_scoring_get_params
 from .integrations.integrations import (
     IntegrationsResource,
     AsyncIntegrationsResource,
@@ -84,6 +86,12 @@ class RiskScoringResource(SyncAPIResource):
         user_id: str,
         *,
         account_id: str,
+        direction: Literal["asc", "desc"] | Omit = omit,
+        order_by: Literal["timestamp", "risk_level"] | Omit = omit,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
+        time_zone: str | Omit = omit,
+        timestamp: risk_scoring_get_params.Timestamp | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -91,11 +99,25 @@ class RiskScoringResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[RiskScoringGetResponse]:
-        """
-        Retrieves the detailed risk score breakdown for a specific user, including
-        contributing factors.
+        """Gets the risk level, the last reset time, and the risk events of one user.
+
+        The
+        server reads risk events from at most 180 days before the current time, and
+        after the last reset of the user. Returns 404 when the request reaches a server
+        outside of the configured region of the account.
 
         Args:
+          direction: Sort direction.
+
+          order_by: Field to sort the events by.
+
+          page: Page number, starting at 1.
+
+          per_page: Number of results per page. The server uses 100 for a larger value.
+
+          time_zone: IANA time zone name. The server validates the value. The value does not change
+              the response.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -115,6 +137,17 @@ class RiskScoringResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "direction": direction,
+                        "order_by": order_by,
+                        "page": page,
+                        "per_page": per_page,
+                        "time_zone": time_zone,
+                        "timestamp": timestamp,
+                    },
+                    risk_scoring_get_params.RiskScoringGetParams,
+                ),
                 post_parser=ResultWrapper[Optional[RiskScoringGetResponse]]._unwrapper,
             ),
             cast_to=cast(Type[Optional[RiskScoringGetResponse]], ResultWrapper[RiskScoringGetResponse]),
@@ -132,8 +165,10 @@ class RiskScoringResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> object:
-        """
-        Resets risk scores for specified users, clearing their accumulated risk history.
+        """Resets the risk score of one user.
+
+        Risk events before the reset do not count
+        toward the score of the user.
 
         Args:
           extra_headers: Send extra headers
@@ -200,6 +235,12 @@ class AsyncRiskScoringResource(AsyncAPIResource):
         user_id: str,
         *,
         account_id: str,
+        direction: Literal["asc", "desc"] | Omit = omit,
+        order_by: Literal["timestamp", "risk_level"] | Omit = omit,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
+        time_zone: str | Omit = omit,
+        timestamp: risk_scoring_get_params.Timestamp | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -207,11 +248,25 @@ class AsyncRiskScoringResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[RiskScoringGetResponse]:
-        """
-        Retrieves the detailed risk score breakdown for a specific user, including
-        contributing factors.
+        """Gets the risk level, the last reset time, and the risk events of one user.
+
+        The
+        server reads risk events from at most 180 days before the current time, and
+        after the last reset of the user. Returns 404 when the request reaches a server
+        outside of the configured region of the account.
 
         Args:
+          direction: Sort direction.
+
+          order_by: Field to sort the events by.
+
+          page: Page number, starting at 1.
+
+          per_page: Number of results per page. The server uses 100 for a larger value.
+
+          time_zone: IANA time zone name. The server validates the value. The value does not change
+              the response.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -231,6 +286,17 @@ class AsyncRiskScoringResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "direction": direction,
+                        "order_by": order_by,
+                        "page": page,
+                        "per_page": per_page,
+                        "time_zone": time_zone,
+                        "timestamp": timestamp,
+                    },
+                    risk_scoring_get_params.RiskScoringGetParams,
+                ),
                 post_parser=ResultWrapper[Optional[RiskScoringGetResponse]]._unwrapper,
             ),
             cast_to=cast(Type[Optional[RiskScoringGetResponse]], ResultWrapper[RiskScoringGetResponse]),
@@ -248,8 +314,10 @@ class AsyncRiskScoringResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> object:
-        """
-        Resets risk scores for specified users, clearing their accumulated risk history.
+        """Resets the risk score of one user.
+
+        Risk events before the reset do not count
+        toward the score of the user.
 
         Args:
           extra_headers: Send extra headers

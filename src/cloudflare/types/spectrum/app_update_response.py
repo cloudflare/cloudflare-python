@@ -50,6 +50,17 @@ class SpectrumConfigAppConfig(BaseModel):
     or UDP applications with traffic_type set to "direct".
     """
 
+    edge_alpn_protocols: Optional[List[str]] = None
+    """
+    ALPN protocol IDs the edge offers on client TLS connections, in preference
+    order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct
+    TLS. When set, clients that offer none of these protocols, or no ALPN at all,
+    are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or
+    "strict", and is not available with traffic_type "ftp". IDs are case-sensitive
+    and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes,
+    counting each ID plus one length byte.
+    """
+
     edge_ips: Optional[EdgeIPs] = None
     """The anycast edge IP configuration for the hostname of this application."""
 
@@ -81,9 +92,10 @@ class SpectrumConfigAppConfig(BaseModel):
     origin_worker_id: Optional[str] = None
     """Optional Worker script tag (worker ID) to use as the application's origin.
 
-    Only supported for TCP applications with traffic_type "worker"; mutually
-    exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and
-    argo_smart_routing. tls may only be "off" or "flexible".
+    Requires traffic_type "worker"; mutually exclusive with origin_direct,
+    origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP
+    applications, tls may be "off" or "flexible"; UDP applications require tls
+    "off".
     """
 
     origin_worker_name: Optional[str] = None
@@ -142,6 +154,39 @@ class SpectrumConfigPaygoAppConfig(BaseModel):
     """List of origin IP addresses.
 
     Array may contain multiple IP addresses for load balancing.
+    """
+
+    origin_worker_id: Optional[str] = None
+    """Optional Worker script tag (worker ID) to use as the application's origin.
+
+    Requires traffic_type "worker"; mutually exclusive with origin_direct,
+    origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP
+    applications, tls may be "off" or "flexible"; UDP applications require tls
+    "off".
+    """
+
+    origin_worker_name: Optional[str] = None
+    """Name of the Worker origin.
+
+    Omitted when the Worker is not found or its name cannot be resolved.
+    """
+
+    origin_worker_status: Optional[Literal["available", "not_found", "unknown"]] = None
+    """Lookup status of the Worker origin.
+
+    Unknown indicates that its name could not be resolved. Only returned for Worker
+    origins.
+    """
+
+    traffic_type: Union[Literal["direct", "worker"], str, None] = None
+    """Determines how traffic is sent to the origin.
+
+    If absent or empty, defaults to "direct". Direct mode uses origin_direct. Worker
+    mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS;
+    origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have
+    at most one Worker application per transport (one TCP and one UDP); creating
+    another for the same transport, or converting another application to Worker
+    while that quota is full, is rejected with error code 11034 and HTTP status 400.
     """
 
 

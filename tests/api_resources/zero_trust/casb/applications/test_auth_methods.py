@@ -31,6 +31,7 @@ class TestAuthMethods:
         auth_method = client.zero_trust.casb.applications.auth_methods.list(
             application_id="ANTHROPIC",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            environment="fedramp",
             page=0,
             page_size=0,
         )
@@ -89,6 +90,7 @@ class TestAsyncAuthMethods:
         auth_method = await async_client.zero_trust.casb.applications.auth_methods.list(
             application_id="ANTHROPIC",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            environment="fedramp",
             page=0,
             page_size=0,
         )

@@ -265,6 +265,24 @@ Methods:
 
 - <code title="get /zones/{zone_id}/available_rate_plans">client.zones.rate_plans.<a href="./src/cloudflare/resources/zones/rate_plans.py">get</a>(\*, zone_id) -> <a href="./src/cloudflare/types/zones/rate_plan_get_response.py">SyncSinglePage[RatePlanGetResponse]</a></code>
 
+## OhttpGateway
+
+Types:
+
+```python
+from cloudflare.types.zones import (
+    OhttpGatewayCreateResponse,
+    OhttpGatewayDeleteResponse,
+    OhttpGatewayGetResponse,
+)
+```
+
+Methods:
+
+- <code title="put /zones/{zone_id}/settings/ohttp-gateway">client.zones.ohttp_gateway.<a href="./src/cloudflare/resources/zones/ohttp_gateway.py">create</a>(\*, zone_id) -> <a href="./src/cloudflare/types/zones/ohttp_gateway_create_response.py">OhttpGatewayCreateResponse</a></code>
+- <code title="delete /zones/{zone_id}/settings/ohttp-gateway">client.zones.ohttp_gateway.<a href="./src/cloudflare/resources/zones/ohttp_gateway.py">delete</a>(\*, zone_id) -> <a href="./src/cloudflare/types/zones/ohttp_gateway_delete_response.py">OhttpGatewayDeleteResponse</a></code>
+- <code title="get /zones/{zone_id}/settings/ohttp-gateway">client.zones.ohttp_gateway.<a href="./src/cloudflare/resources/zones/ohttp_gateway.py">get</a>(\*, zone_id) -> <a href="./src/cloudflare/types/zones/ohttp_gateway_get_response.py">OhttpGatewayGetResponse</a></code>
+
 ## Entitlements
 
 Types:

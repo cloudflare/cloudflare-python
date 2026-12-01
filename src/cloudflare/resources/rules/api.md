@@ -43,7 +43,6 @@ Types:
 ```python
 from cloudflare.types.rules.lists import (
     ListCursor,
-    ListItem,
     ItemCreateResponse,
     ItemUpdateResponse,
     ItemListResponse,

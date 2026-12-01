@@ -59,11 +59,17 @@ class ServerUpdateParams(TypedDict, total=False):
     Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
     """
 
-    updated_prompts: Iterable[UpdatedPrompt]
-    """Server-wide prompt capability overrides."""
+    updated_prompts: Optional[Iterable[UpdatedPrompt]]
+    """Prompt overrides.
 
-    updated_tools: Iterable[UpdatedTool]
-    """Server-wide tool capability overrides."""
+    Omit to preserve, send [] to clear, or null to reset the field to absence.
+    """
+
+    updated_tools: Optional[Iterable[UpdatedTool]]
+    """Tool overrides.
+
+    Omit to preserve, send [] to clear, or null to reset the field to absence.
+    """
 
 
 class UpdatedPrompt(TypedDict, total=False):

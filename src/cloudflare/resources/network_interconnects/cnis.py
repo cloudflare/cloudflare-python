@@ -54,7 +54,7 @@ class CNIsResource(SyncAPIResource):
         account: str,
         interconnect: str,
         magic: cni_create_params.Magic,
-        bgp: cni_create_params.BGP | Omit = omit,
+        bgp: Optional[cni_create_params.BGP] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -71,6 +71,10 @@ class CNIsResource(SyncAPIResource):
           account_id: Customer account tag
 
           account: Customer account tag
+
+          bgp: BGP Control settings. For GCP CNIs, omitting this field or setting it to null
+              enables BGP with the Google ASN and AdvertiseOnly mode by default. For other CNI
+              types, omission or null leaves BGP disabled.
 
           extra_headers: Send extra headers
 
@@ -110,8 +114,8 @@ class CNIsResource(SyncAPIResource):
         interconnect: str,
         magic: cni_update_params.Magic,
         p2p_ip: str,
-        bgp: cni_update_params.BGP | Omit = omit,
-        bgp_mode: Literal["dynamic_route_exchange", "advertise_only"] | Omit = omit,
+        bgp: Optional[cni_update_params.BGP] | Omit = omit,
+        bgp_mode: Optional[Literal["dynamic_route_exchange", "advertise_only"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -136,11 +140,14 @@ class CNIsResource(SyncAPIResource):
 
           p2p_ip: Cloudflare end of the point-to-point link
 
-          bgp_mode:
-              The BGP mode for a CNI. One of the following:
+          bgp: BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs
+              require BGP configuration, so explicit null is rejected; omission preserves
+              stored settings or repairs missing settings with the Google defaults.
 
-              - `dynamic_route_exchange`
-              - `advertise_only`
+          bgp_mode: Controls the customer-facing route exchange behavior. Omitting this field during
+              an update preserves the current mode. When enabling BGP on a BGP-disabled CNI,
+              an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the
+              explicitly selected mode.
 
           extra_headers: Send extra headers
 
@@ -339,7 +346,7 @@ class AsyncCNIsResource(AsyncAPIResource):
         account: str,
         interconnect: str,
         magic: cni_create_params.Magic,
-        bgp: cni_create_params.BGP | Omit = omit,
+        bgp: Optional[cni_create_params.BGP] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -356,6 +363,10 @@ class AsyncCNIsResource(AsyncAPIResource):
           account_id: Customer account tag
 
           account: Customer account tag
+
+          bgp: BGP Control settings. For GCP CNIs, omitting this field or setting it to null
+              enables BGP with the Google ASN and AdvertiseOnly mode by default. For other CNI
+              types, omission or null leaves BGP disabled.
 
           extra_headers: Send extra headers
 
@@ -395,8 +406,8 @@ class AsyncCNIsResource(AsyncAPIResource):
         interconnect: str,
         magic: cni_update_params.Magic,
         p2p_ip: str,
-        bgp: cni_update_params.BGP | Omit = omit,
-        bgp_mode: Literal["dynamic_route_exchange", "advertise_only"] | Omit = omit,
+        bgp: Optional[cni_update_params.BGP] | Omit = omit,
+        bgp_mode: Optional[Literal["dynamic_route_exchange", "advertise_only"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -421,11 +432,14 @@ class AsyncCNIsResource(AsyncAPIResource):
 
           p2p_ip: Cloudflare end of the point-to-point link
 
-          bgp_mode:
-              The BGP mode for a CNI. One of the following:
+          bgp: BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs
+              require BGP configuration, so explicit null is rejected; omission preserves
+              stored settings or repairs missing settings with the Google defaults.
 
-              - `dynamic_route_exchange`
-              - `advertise_only`
+          bgp_mode: Controls the customer-facing route exchange behavior. Omitting this field during
+              an update preserves the current mode. When enabling BGP on a BGP-disabled CNI,
+              an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the
+              explicitly selected mode.
 
           extra_headers: Send extra headers
 

@@ -35,7 +35,7 @@ class TestBulk:
                 {
                     "frequency": "monthly",
                     "rate_plan": {
-                        "id": "free",
+                        "id": "business",
                         "currency": "USD",
                         "externally_managed": False,
                         "is_contract": False,
@@ -104,7 +104,7 @@ class TestAsyncBulk:
                 {
                     "frequency": "monthly",
                     "rate_plan": {
-                        "id": "free",
+                        "id": "business",
                         "currency": "USD",
                         "externally_managed": False,
                         "is_contract": False,

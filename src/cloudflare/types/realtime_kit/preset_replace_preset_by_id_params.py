@@ -285,6 +285,9 @@ class Permissions(TypedDict, total=False):
 
     accept_stage_requests: bool
 
+    can_edit_meeting_title: bool
+    """Allows renaming the meeting for the current session"""
+
     is_recorder: bool
 
     stage_access: Literal["ALLOWED", "NOT_ALLOWED", "CAN_REQUEST"]

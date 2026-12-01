@@ -25,14 +25,15 @@ class TestLayer7:
     @parametrize
     def test_method_summary_v2(self, client: Cloudflare) -> None:
         layer7 = client.radar.attacks.layer7.summary_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         )
         assert_matches_type(Layer7SummaryV2Response, layer7, path=["response"])
 
     @parametrize
     def test_method_summary_v2_with_all_params(self, client: Cloudflare) -> None:
         layer7 = client.radar.attacks.layer7.summary_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
@@ -52,7 +53,7 @@ class TestLayer7:
     @parametrize
     def test_raw_response_summary_v2(self, client: Cloudflare) -> None:
         response = client.radar.attacks.layer7.with_raw_response.summary_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         )
 
         assert response.is_closed is True
@@ -63,7 +64,7 @@ class TestLayer7:
     @parametrize
     def test_streaming_response_summary_v2(self, client: Cloudflare) -> None:
         with client.radar.attacks.layer7.with_streaming_response.summary_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -82,6 +83,7 @@ class TestLayer7:
     def test_method_timeseries_with_all_params(self, client: Cloudflare) -> None:
         layer7 = client.radar.attacks.layer7.timeseries(
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
@@ -121,15 +123,16 @@ class TestLayer7:
     @parametrize
     def test_method_timeseries_groups_v2(self, client: Cloudflare) -> None:
         layer7 = client.radar.attacks.layer7.timeseries_groups_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         )
         assert_matches_type(Layer7TimeseriesGroupsV2Response, layer7, path=["response"])
 
     @parametrize
     def test_method_timeseries_groups_v2_with_all_params(self, client: Cloudflare) -> None:
         layer7 = client.radar.attacks.layer7.timeseries_groups_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
@@ -150,7 +153,7 @@ class TestLayer7:
     @parametrize
     def test_raw_response_timeseries_groups_v2(self, client: Cloudflare) -> None:
         response = client.radar.attacks.layer7.with_raw_response.timeseries_groups_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         )
 
         assert response.is_closed is True
@@ -161,7 +164,7 @@ class TestLayer7:
     @parametrize
     def test_streaming_response_timeseries_groups_v2(self, client: Cloudflare) -> None:
         with client.radar.attacks.layer7.with_streaming_response.timeseries_groups_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -180,14 +183,15 @@ class TestAsyncLayer7:
     @parametrize
     async def test_method_summary_v2(self, async_client: AsyncCloudflare) -> None:
         layer7 = await async_client.radar.attacks.layer7.summary_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         )
         assert_matches_type(Layer7SummaryV2Response, layer7, path=["response"])
 
     @parametrize
     async def test_method_summary_v2_with_all_params(self, async_client: AsyncCloudflare) -> None:
         layer7 = await async_client.radar.attacks.layer7.summary_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
@@ -207,7 +211,7 @@ class TestAsyncLayer7:
     @parametrize
     async def test_raw_response_summary_v2(self, async_client: AsyncCloudflare) -> None:
         response = await async_client.radar.attacks.layer7.with_raw_response.summary_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         )
 
         assert response.is_closed is True
@@ -218,7 +222,7 @@ class TestAsyncLayer7:
     @parametrize
     async def test_streaming_response_summary_v2(self, async_client: AsyncCloudflare) -> None:
         async with async_client.radar.attacks.layer7.with_streaming_response.summary_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -237,6 +241,7 @@ class TestAsyncLayer7:
     async def test_method_timeseries_with_all_params(self, async_client: AsyncCloudflare) -> None:
         layer7 = await async_client.radar.attacks.layer7.timeseries(
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
@@ -276,15 +281,16 @@ class TestAsyncLayer7:
     @parametrize
     async def test_method_timeseries_groups_v2(self, async_client: AsyncCloudflare) -> None:
         layer7 = await async_client.radar.attacks.layer7.timeseries_groups_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         )
         assert_matches_type(Layer7TimeseriesGroupsV2Response, layer7, path=["response"])
 
     @parametrize
     async def test_method_timeseries_groups_v2_with_all_params(self, async_client: AsyncCloudflare) -> None:
         layer7 = await async_client.radar.attacks.layer7.timeseries_groups_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
@@ -305,7 +311,7 @@ class TestAsyncLayer7:
     @parametrize
     async def test_raw_response_timeseries_groups_v2(self, async_client: AsyncCloudflare) -> None:
         response = await async_client.radar.attacks.layer7.with_raw_response.timeseries_groups_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         )
 
         assert response.is_closed is True
@@ -316,7 +322,7 @@ class TestAsyncLayer7:
     @parametrize
     async def test_streaming_response_timeseries_groups_v2(self, async_client: AsyncCloudflare) -> None:
         async with async_client.radar.attacks.layer7.with_streaming_response.timeseries_groups_v2(
-            dimension="HTTP_METHOD",
+            dimension="AS_CATEGORY",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"

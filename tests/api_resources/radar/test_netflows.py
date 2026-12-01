@@ -82,6 +82,7 @@ class TestNetFlows:
     def test_method_summary_v2_with_all_params(self, client: Cloudflare) -> None:
         netflows = client.radar.netflows.summary_v2(
             dimension="ADM1",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
@@ -129,6 +130,7 @@ class TestNetFlows:
     def test_method_timeseries_with_all_params(self, client: Cloudflare) -> None:
         netflows = client.radar.netflows.timeseries(
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
@@ -175,6 +177,7 @@ class TestNetFlows:
         netflows = client.radar.netflows.timeseries_groups(
             dimension="ADM1",
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
@@ -277,6 +280,7 @@ class TestAsyncNetFlows:
     async def test_method_summary_v2_with_all_params(self, async_client: AsyncCloudflare) -> None:
         netflows = await async_client.radar.netflows.summary_v2(
             dimension="ADM1",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
@@ -324,6 +328,7 @@ class TestAsyncNetFlows:
     async def test_method_timeseries_with_all_params(self, async_client: AsyncCloudflare) -> None:
         netflows = await async_client.radar.netflows.timeseries(
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
@@ -370,6 +375,7 @@ class TestAsyncNetFlows:
         netflows = await async_client.radar.netflows.timeseries_groups(
             dimension="ADM1",
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],

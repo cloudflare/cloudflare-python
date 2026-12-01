@@ -55,6 +55,7 @@ class MatchesResource(SyncAPIResource):
         offset: str | Omit = omit,
         order: Literal["asc", "desc"] | Omit = omit,
         order_by: Literal["domain", "first_seen", "registrar"] | Omit = omit,
+        quality: Literal["high", "low"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -63,21 +64,37 @@ class MatchesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MatchGetResponse:
         """
-        Get paginated list of domain matches for one or more brand protection queries.
-        When multiple query_ids are provided (comma-separated), matches are deduplicated
-        across queries and each match includes a match_details array with per-match
-        query metadata and individual dismissed state.
+        Lists domains that matched one or more saved domain queries, most recently
+        matched first by default. When you pass several comma-separated `query_id`
+        values, matches are deduplicated by domain and each match includes a
+        `match_details` array with per-query dismissed state. Set
+        `include_domain_id=true` to get the `domain_id` needed to dismiss or undismiss a
+        match.
 
         Args:
-          query_id: Query ID or comma-separated list of Query IDs. When multiple IDs are provided,
-              matches are deduplicated across queries and each match includes a match_details
-              array with per-match query metadata and dismissed state.
+          query_id: ID of a domain query, or a comma-separated list of domain query IDs. When you
+              pass several IDs, matches are deduplicated by domain and each match includes a
+              `match_details` array with per-query metadata and dismissed state.
 
-          domain_search: Filter matches by domain name (substring match)
+          domain_search: Return only matches whose domain contains this text (case-insensitive).
 
-          order: Sort order. Options: 'asc' (ascending) or 'desc' (descending)
+          include_dismissed: Set to `false` to exclude dismissed matches. Dismissed matches are included when
+              this is omitted or `true`.
 
-          order_by: Column to sort by. Options: 'domain', 'first_seen', or 'registrar'
+          include_domain_id: Set to `true` to include `domain_id` on each match. Required to dismiss or
+              undismiss a match. Defaults to `false`.
+
+          limit: Maximum number of matches to return. Defaults to 50.
+
+          offset: Number of matches to skip, for pagination. Defaults to 0.
+
+          order: Sort direction: `asc` or `desc`. Defaults to `desc`. For single-query requests,
+              `asc` applies only when `orderBy` is set.
+
+          order_by: Field to sort by: `domain`, `first_seen`, or `registrar`. Defaults to
+              `first_seen`.
+
+          quality: Filter matches by quality. Options: 'high' or 'low'
 
           extra_headers: Send extra headers
 
@@ -108,6 +125,7 @@ class MatchesResource(SyncAPIResource):
                         "offset": offset,
                         "order": order,
                         "order_by": order_by,
+                        "quality": quality,
                     },
                     match_get_params.MatchGetParams,
                 ),
@@ -148,6 +166,7 @@ class AsyncMatchesResource(AsyncAPIResource):
         offset: str | Omit = omit,
         order: Literal["asc", "desc"] | Omit = omit,
         order_by: Literal["domain", "first_seen", "registrar"] | Omit = omit,
+        quality: Literal["high", "low"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -156,21 +175,37 @@ class AsyncMatchesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> MatchGetResponse:
         """
-        Get paginated list of domain matches for one or more brand protection queries.
-        When multiple query_ids are provided (comma-separated), matches are deduplicated
-        across queries and each match includes a match_details array with per-match
-        query metadata and individual dismissed state.
+        Lists domains that matched one or more saved domain queries, most recently
+        matched first by default. When you pass several comma-separated `query_id`
+        values, matches are deduplicated by domain and each match includes a
+        `match_details` array with per-query dismissed state. Set
+        `include_domain_id=true` to get the `domain_id` needed to dismiss or undismiss a
+        match.
 
         Args:
-          query_id: Query ID or comma-separated list of Query IDs. When multiple IDs are provided,
-              matches are deduplicated across queries and each match includes a match_details
-              array with per-match query metadata and dismissed state.
+          query_id: ID of a domain query, or a comma-separated list of domain query IDs. When you
+              pass several IDs, matches are deduplicated by domain and each match includes a
+              `match_details` array with per-query metadata and dismissed state.
 
-          domain_search: Filter matches by domain name (substring match)
+          domain_search: Return only matches whose domain contains this text (case-insensitive).
 
-          order: Sort order. Options: 'asc' (ascending) or 'desc' (descending)
+          include_dismissed: Set to `false` to exclude dismissed matches. Dismissed matches are included when
+              this is omitted or `true`.
 
-          order_by: Column to sort by. Options: 'domain', 'first_seen', or 'registrar'
+          include_domain_id: Set to `true` to include `domain_id` on each match. Required to dismiss or
+              undismiss a match. Defaults to `false`.
+
+          limit: Maximum number of matches to return. Defaults to 50.
+
+          offset: Number of matches to skip, for pagination. Defaults to 0.
+
+          order: Sort direction: `asc` or `desc`. Defaults to `desc`. For single-query requests,
+              `asc` applies only when `orderBy` is set.
+
+          order_by: Field to sort by: `domain`, `first_seen`, or `registrar`. Defaults to
+              `first_seen`.
+
+          quality: Filter matches by quality. Options: 'high' or 'low'
 
           extra_headers: Send extra headers
 
@@ -201,6 +236,7 @@ class AsyncMatchesResource(AsyncAPIResource):
                         "offset": offset,
                         "order": order,
                         "order_by": order_by,
+                        "quality": quality,
                     },
                     match_get_params.MatchGetParams,
                 ),

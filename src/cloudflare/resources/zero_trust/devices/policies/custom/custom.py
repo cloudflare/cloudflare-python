@@ -46,6 +46,7 @@ from .fallback_domains import (
 from ......_base_client import AsyncPaginator, make_request_options
 from ......types.zero_trust.devices.policies import custom_edit_params, custom_list_params, custom_create_params
 from ......types.zero_trust.devices.settings_policy import SettingsPolicy
+from ......types.zero_trust.devices.fallback_domain_param import FallbackDomainParam
 from ......types.zero_trust.devices.split_tunnel_exclude_param import SplitTunnelExcludeParam
 from ......types.zero_trust.devices.split_tunnel_include_param import SplitTunnelIncludeParam
 
@@ -100,13 +101,15 @@ class CustomResource(SyncAPIResource):
         disable_auto_fallback: bool | Omit = omit,
         dns_search_suffixes: Iterable[custom_create_params.DNSSearchSuffix] | Omit = omit,
         enable_device_credential_authentication: bool | Omit = omit,
+        enable_netbt: bool | Omit = omit,
         enabled: bool | Omit = omit,
         exclude: Iterable[SplitTunnelExcludeParam] | Omit = omit,
         exclude_office_ips: bool | Omit = omit,
+        fallback_domains: Iterable[FallbackDomainParam] | Omit = omit,
         global_acceleration: Optional[custom_create_params.GlobalAcceleration] | Omit = omit,
         include: Iterable[SplitTunnelIncludeParam] | Omit = omit,
-        lan_allow_minutes: float | Omit = omit,
-        lan_allow_subnet_size: float | Omit = omit,
+        lan_allow_minutes: Optional[float] | Omit = omit,
+        lan_allow_subnet_size: Optional[float] | Omit = omit,
         match: str | Omit = omit,
         precedence: float | Omit = omit,
         profile_type: Literal["warp", "browser_extension"] | Omit = omit,
@@ -162,6 +165,9 @@ class CustomResource(SyncAPIResource):
               device credentials (Microsoft Entra) instead of prompting for browser-based
               reauthentication.
 
+          enable_netbt: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+              interface. (Windows only). NetBT is disabled by default for security reasons.
+
           enabled: Whether the policy will be applied to matching devices.
 
           exclude: List of routes excluded in the WARP client's tunnel. Both 'exclude' and
@@ -179,11 +185,9 @@ class CustomResource(SyncAPIResource):
 
           lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of
               0 will allow LAN access until the next WARP reconnection, such as a reboot or a
-              laptop waking from sleep. Note that this field is omitted from the response if
-              null or unset.
+              laptop waking from sleep. Set to null to unset.
 
-          lan_allow_subnet_size: The size of the subnet for the local access network. Note that this field is
-              omitted from the response if null or unset.
+          lan_allow_subnet_size: The size of the subnet for the local access network. Set to null to unset.
 
           match: The wirefilter expression to match devices. Available values: "identity.email",
               "identity.groups.id", "identity.groups.name", "identity.groups.email",
@@ -239,9 +243,11 @@ class CustomResource(SyncAPIResource):
                     "disable_auto_fallback": disable_auto_fallback,
                     "dns_search_suffixes": dns_search_suffixes,
                     "enable_device_credential_authentication": enable_device_credential_authentication,
+                    "enable_netbt": enable_netbt,
                     "enabled": enabled,
                     "exclude": exclude,
                     "exclude_office_ips": exclude_office_ips,
+                    "fallback_domains": fallback_domains,
                     "global_acceleration": global_acceleration,
                     "include": include,
                     "lan_allow_minutes": lan_allow_minutes,
@@ -368,13 +374,14 @@ class CustomResource(SyncAPIResource):
         disable_auto_fallback: bool | Omit = omit,
         dns_search_suffixes: Iterable[custom_edit_params.DNSSearchSuffix] | Omit = omit,
         enable_device_credential_authentication: bool | Omit = omit,
+        enable_netbt: bool | Omit = omit,
         enabled: bool | Omit = omit,
         exclude: Iterable[SplitTunnelExcludeParam] | Omit = omit,
         exclude_office_ips: bool | Omit = omit,
         global_acceleration: Optional[custom_edit_params.GlobalAcceleration] | Omit = omit,
         include: Iterable[SplitTunnelIncludeParam] | Omit = omit,
-        lan_allow_minutes: float | Omit = omit,
-        lan_allow_subnet_size: float | Omit = omit,
+        lan_allow_minutes: Optional[float] | Omit = omit,
+        lan_allow_subnet_size: Optional[float] | Omit = omit,
         match: str | Omit = omit,
         name: str | Omit = omit,
         precedence: float | Omit = omit,
@@ -427,6 +434,9 @@ class CustomResource(SyncAPIResource):
               device credentials (Microsoft Entra) instead of prompting for browser-based
               reauthentication.
 
+          enable_netbt: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+              interface. (Windows only). NetBT is disabled by default for security reasons.
+
           enabled: Whether the policy will be applied to matching devices.
 
           exclude: List of routes excluded in the WARP client's tunnel. Both 'exclude' and
@@ -444,11 +454,9 @@ class CustomResource(SyncAPIResource):
 
           lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of
               0 will allow LAN access until the next WARP reconnection, such as a reboot or a
-              laptop waking from sleep. Note that this field is omitted from the response if
-              null or unset.
+              laptop waking from sleep. Set to null to unset.
 
-          lan_allow_subnet_size: The size of the subnet for the local access network. Note that this field is
-              omitted from the response if null or unset.
+          lan_allow_subnet_size: The size of the subnet for the local access network. Set to null to unset.
 
           match: The wirefilter expression to match devices. Available values: "identity.email",
               "identity.groups.id", "identity.groups.name", "identity.groups.email",
@@ -506,6 +514,7 @@ class CustomResource(SyncAPIResource):
                     "disable_auto_fallback": disable_auto_fallback,
                     "dns_search_suffixes": dns_search_suffixes,
                     "enable_device_credential_authentication": enable_device_credential_authentication,
+                    "enable_netbt": enable_netbt,
                     "enabled": enabled,
                     "exclude": exclude,
                     "exclude_office_ips": exclude_office_ips,
@@ -628,13 +637,15 @@ class AsyncCustomResource(AsyncAPIResource):
         disable_auto_fallback: bool | Omit = omit,
         dns_search_suffixes: Iterable[custom_create_params.DNSSearchSuffix] | Omit = omit,
         enable_device_credential_authentication: bool | Omit = omit,
+        enable_netbt: bool | Omit = omit,
         enabled: bool | Omit = omit,
         exclude: Iterable[SplitTunnelExcludeParam] | Omit = omit,
         exclude_office_ips: bool | Omit = omit,
+        fallback_domains: Iterable[FallbackDomainParam] | Omit = omit,
         global_acceleration: Optional[custom_create_params.GlobalAcceleration] | Omit = omit,
         include: Iterable[SplitTunnelIncludeParam] | Omit = omit,
-        lan_allow_minutes: float | Omit = omit,
-        lan_allow_subnet_size: float | Omit = omit,
+        lan_allow_minutes: Optional[float] | Omit = omit,
+        lan_allow_subnet_size: Optional[float] | Omit = omit,
         match: str | Omit = omit,
         precedence: float | Omit = omit,
         profile_type: Literal["warp", "browser_extension"] | Omit = omit,
@@ -690,6 +701,9 @@ class AsyncCustomResource(AsyncAPIResource):
               device credentials (Microsoft Entra) instead of prompting for browser-based
               reauthentication.
 
+          enable_netbt: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+              interface. (Windows only). NetBT is disabled by default for security reasons.
+
           enabled: Whether the policy will be applied to matching devices.
 
           exclude: List of routes excluded in the WARP client's tunnel. Both 'exclude' and
@@ -707,11 +721,9 @@ class AsyncCustomResource(AsyncAPIResource):
 
           lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of
               0 will allow LAN access until the next WARP reconnection, such as a reboot or a
-              laptop waking from sleep. Note that this field is omitted from the response if
-              null or unset.
+              laptop waking from sleep. Set to null to unset.
 
-          lan_allow_subnet_size: The size of the subnet for the local access network. Note that this field is
-              omitted from the response if null or unset.
+          lan_allow_subnet_size: The size of the subnet for the local access network. Set to null to unset.
 
           match: The wirefilter expression to match devices. Available values: "identity.email",
               "identity.groups.id", "identity.groups.name", "identity.groups.email",
@@ -767,9 +779,11 @@ class AsyncCustomResource(AsyncAPIResource):
                     "disable_auto_fallback": disable_auto_fallback,
                     "dns_search_suffixes": dns_search_suffixes,
                     "enable_device_credential_authentication": enable_device_credential_authentication,
+                    "enable_netbt": enable_netbt,
                     "enabled": enabled,
                     "exclude": exclude,
                     "exclude_office_ips": exclude_office_ips,
+                    "fallback_domains": fallback_domains,
                     "global_acceleration": global_acceleration,
                     "include": include,
                     "lan_allow_minutes": lan_allow_minutes,
@@ -896,13 +910,14 @@ class AsyncCustomResource(AsyncAPIResource):
         disable_auto_fallback: bool | Omit = omit,
         dns_search_suffixes: Iterable[custom_edit_params.DNSSearchSuffix] | Omit = omit,
         enable_device_credential_authentication: bool | Omit = omit,
+        enable_netbt: bool | Omit = omit,
         enabled: bool | Omit = omit,
         exclude: Iterable[SplitTunnelExcludeParam] | Omit = omit,
         exclude_office_ips: bool | Omit = omit,
         global_acceleration: Optional[custom_edit_params.GlobalAcceleration] | Omit = omit,
         include: Iterable[SplitTunnelIncludeParam] | Omit = omit,
-        lan_allow_minutes: float | Omit = omit,
-        lan_allow_subnet_size: float | Omit = omit,
+        lan_allow_minutes: Optional[float] | Omit = omit,
+        lan_allow_subnet_size: Optional[float] | Omit = omit,
         match: str | Omit = omit,
         name: str | Omit = omit,
         precedence: float | Omit = omit,
@@ -955,6 +970,9 @@ class AsyncCustomResource(AsyncAPIResource):
               device credentials (Microsoft Entra) instead of prompting for browser-based
               reauthentication.
 
+          enable_netbt: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+              interface. (Windows only). NetBT is disabled by default for security reasons.
+
           enabled: Whether the policy will be applied to matching devices.
 
           exclude: List of routes excluded in the WARP client's tunnel. Both 'exclude' and
@@ -972,11 +990,9 @@ class AsyncCustomResource(AsyncAPIResource):
 
           lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of
               0 will allow LAN access until the next WARP reconnection, such as a reboot or a
-              laptop waking from sleep. Note that this field is omitted from the response if
-              null or unset.
+              laptop waking from sleep. Set to null to unset.
 
-          lan_allow_subnet_size: The size of the subnet for the local access network. Note that this field is
-              omitted from the response if null or unset.
+          lan_allow_subnet_size: The size of the subnet for the local access network. Set to null to unset.
 
           match: The wirefilter expression to match devices. Available values: "identity.email",
               "identity.groups.id", "identity.groups.name", "identity.groups.email",
@@ -1034,6 +1050,7 @@ class AsyncCustomResource(AsyncAPIResource):
                     "disable_auto_fallback": disable_auto_fallback,
                     "dns_search_suffixes": dns_search_suffixes,
                     "enable_device_credential_authentication": enable_device_credential_authentication,
+                    "enable_netbt": enable_netbt,
                     "enabled": enabled,
                     "exclude": exclude,
                     "exclude_office_ips": exclude_office_ips,

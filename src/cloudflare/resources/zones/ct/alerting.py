@@ -76,7 +76,8 @@ class AlertingResource(SyncAPIResource):
 
           emails: Email addresses that receive CT alert notifications for the zone. A maximum of
               100 addresses may be configured. Each address must be a valid RFC 5322 email
-              address and must not contain a comma.
+              address and must not contain a comma. Omitted from responses when no addresses
+              are configured.
 
           extra_headers: Send extra headers
 
@@ -201,7 +202,8 @@ class AsyncAlertingResource(AsyncAPIResource):
 
           emails: Email addresses that receive CT alert notifications for the zone. A maximum of
               100 addresses may be configured. Each address must be a valid RFC 5322 email
-              address and must not contain a comma.
+              address and must not contain a comma. Omitted from responses when no addresses
+              are configured.
 
           extra_headers: Send extra headers
 

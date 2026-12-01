@@ -38,7 +38,7 @@ class TestStream:
             upload_length=0,
             direct_user=True,
             upload_creator="creator-id_abcde12345",
-            upload_metadata="name aGVsbG8gd29ybGQ=, requiresignedurls, allowedorigins ZXhhbXBsZS5jb20sdGVzdC5jb20=",
+            upload_metadata="name aGVsbG8gd29ybGQ=, requiresignedurls, allowedorigins ZXhhbXBsZS5jb20sdGVzdC5jb20=, encodingmode cHJldmlld0ZpcnN0",
         )
         assert stream is None
 
@@ -334,7 +334,7 @@ class TestAsyncStream:
             upload_length=0,
             direct_user=True,
             upload_creator="creator-id_abcde12345",
-            upload_metadata="name aGVsbG8gd29ybGQ=, requiresignedurls, allowedorigins ZXhhbXBsZS5jb20sdGVzdC5jb20=",
+            upload_metadata="name aGVsbG8gd29ybGQ=, requiresignedurls, allowedorigins ZXhhbXBsZS5jb20sdGVzdC5jb20=, encodingmode cHJldmlld0ZpcnN0",
         )
         assert stream is None
 

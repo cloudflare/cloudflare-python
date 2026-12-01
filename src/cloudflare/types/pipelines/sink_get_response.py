@@ -24,6 +24,7 @@ __all__ = [
     "FormatCloudflarePipelinesSinkJsonFormat",
     "FormatCloudflarePipelinesSinkParquetFormat",
     "Schema",
+    "UsedBy",
 ]
 
 
@@ -155,11 +156,25 @@ class Schema(BaseModel):
     inferred: Optional[bool] = None
 
 
+class UsedBy(BaseModel):
+    id: str
+    """Indicates the unique identifier of the pipeline."""
+
+    href: str
+    """Indicates the API URL of the pipeline."""
+
+    type: Literal["pipeline"]
+    """Indicates the type of resource using this sink."""
+
+
 class SinkGetResponse(BaseModel):
     id: str
     """Indicates a unique identifier for this sink."""
 
     created_at: datetime
+
+    latest: int
+    """Indicates the latest version of this sink."""
 
     modified_at: datetime
 
@@ -169,6 +184,9 @@ class SinkGetResponse(BaseModel):
     type: Literal["r2", "r2_data_catalog", "basin_catalog"]
     """Specifies the type of sink."""
 
+    version: int
+    """Indicates the version of this sink."""
+
     config: Optional[Config] = None
     """Defines the configuration of the R2 Sink."""
 
@@ -177,6 +195,9 @@ class SinkGetResponse(BaseModel):
 
     schema_: Optional[Schema] = FieldInfo(alias="schema", default=None)
     """Defines the schema of the events in the data stream."""
+
+    used_by: Optional[List[UsedBy]] = None
+    """Lists the pipelines that use this sink. Omitted when no pipeline uses it."""
 
 
 from .source_field import SourceField

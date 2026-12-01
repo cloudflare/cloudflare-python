@@ -21,22 +21,13 @@ class AccountListParams(TypedDict, total=False):
     include_total: bool
     """
     Whether to calculate and return the exact `result_info.total_size` for cursor
-    pagination. Defaults to true. When false, `total_size` is omitted. Legacy
-    `page`/`per_page` requests always calculate `total_count`.
+    pagination. Defaults to true. When false, `total_size` is omitted.
     """
 
     name: Name
 
     order_by: Literal["account_name"]
     """Field to order results by. Currently supported values: `account_name`."""
-
-    page: int
-    """Legacy offset page number.
-
-    Must be provided with `per_page`. Values below 1 are treated as
-
-    1. Cursor pagination takes precedence when requested.
-    """
 
     page_size: int
     """The amount of items to return. Defaults to 10."""
@@ -48,13 +39,6 @@ class AccountListParams(TypedDict, total=False):
 
     Parameters used to filter the retrieved list must remain in subsequent requests
     with a page token.
-    """
-
-    per_page: int
-    """Legacy offset page size.
-
-    Must be provided with `page`. Values are clamped to the range 1-100. Cursor
-    pagination takes precedence when requested.
     """
 
     status: Literal["active", "deleted"]

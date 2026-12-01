@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Dict, List, Optional
+from typing import Dict, List, Union, Optional
 from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
@@ -49,13 +49,34 @@ class Record(BaseModel):
     """Crawled URL."""
 
     html: Optional[str] = None
-    """HTML content of the crawled URL."""
+    """HTML content of the crawled URL. Null if unreadable."""
 
-    json_: Optional[Dict[str, Optional[object]]] = FieldInfo(alias="json", default=None)
-    """JSON of the content of the crawled URL."""
+    json_: Union[
+        Optional[
+            Dict[
+                str,
+                Union[
+                    Optional[str], Optional[float], Optional[bool], Optional[List[object]], Optional[Dict[str, object]]
+                ],
+            ]
+        ],
+        Optional[
+            List[
+                Union[
+                    Optional[str], Optional[float], Optional[bool], Optional[List[object]], Optional[Dict[str, object]]
+                ]
+            ]
+        ],
+        Optional[str],
+        None,
+    ] = FieldInfo(alias="json", default=None)
+    """
+    JSON of the content of the crawled URL, or the raw text if it is not an object
+    or array. Null if unreadable.
+    """
 
     markdown: Optional[str] = None
-    """Markdown of the content of the crawled URL."""
+    """Markdown of the content of the crawled URL. Null if unreadable."""
 
     metadata: Optional[RecordMetadata] = None
     """Absent for urls that never reached a fetch."""

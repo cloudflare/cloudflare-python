@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Type, Union, Optional, cast
 from datetime import datetime
+from typing_extensions import Literal
 
 import httpx
 
@@ -52,6 +53,7 @@ class CopyResource(SyncAPIResource):
         account_id: str,
         allowed_origins: SequenceNotStr[AllowedOrigins] | Omit = omit,
         creator: str | Omit = omit,
+        encoding_mode: Literal["default", "previewFirst"] | Omit = omit,
         input: str | Omit = omit,
         meta: object | Omit = omit,
         name: str | Omit = omit,
@@ -79,6 +81,10 @@ class CopyResource(SyncAPIResource):
               viewed on any origin.
 
           creator: A user-defined identifier for the media creator.
+
+          encoding_mode: Specifies whether to generate a preview rendition before the standard encoding
+              ladder. `default` generates only the standard encoding ladder. `previewFirst`
+              generates a preview rendition first.
 
           input: A video's URL. The server must be publicly routable and support `HTTP HEAD`
               requests and `HTTP GET` range requests. The server should respond to `HTTP HEAD`
@@ -126,6 +132,7 @@ class CopyResource(SyncAPIResource):
                 {
                     "allowed_origins": allowed_origins,
                     "creator": creator,
+                    "encoding_mode": encoding_mode,
                     "input": input,
                     "meta": meta,
                     "name": name,
@@ -174,6 +181,7 @@ class AsyncCopyResource(AsyncAPIResource):
         account_id: str,
         allowed_origins: SequenceNotStr[AllowedOrigins] | Omit = omit,
         creator: str | Omit = omit,
+        encoding_mode: Literal["default", "previewFirst"] | Omit = omit,
         input: str | Omit = omit,
         meta: object | Omit = omit,
         name: str | Omit = omit,
@@ -201,6 +209,10 @@ class AsyncCopyResource(AsyncAPIResource):
               viewed on any origin.
 
           creator: A user-defined identifier for the media creator.
+
+          encoding_mode: Specifies whether to generate a preview rendition before the standard encoding
+              ladder. `default` generates only the standard encoding ladder. `previewFirst`
+              generates a preview rendition first.
 
           input: A video's URL. The server must be publicly routable and support `HTTP HEAD`
               requests and `HTTP GET` range requests. The server should respond to `HTTP HEAD`
@@ -248,6 +260,7 @@ class AsyncCopyResource(AsyncAPIResource):
                 {
                     "allowed_origins": allowed_origins,
                     "creator": creator,
+                    "encoding_mode": encoding_mode,
                     "input": input,
                     "meta": meta,
                     "name": name,

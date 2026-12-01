@@ -121,9 +121,10 @@ class AbuseReportsDmcaReport(TypedDict, total=False):
     comments: str
     """Any additional comments about the infringement not exceeding 2000 characters.
 
-    Comments are kept internal to Cloudflare and not shared with the host or
-    customer as part of regular processing. For delegated reports, comments may be
-    shared in full.
+    With the exception of delegated reports, comments are kept internal to
+    Cloudflare and not shared with the host or customer as part of regular
+    processing. For the limited circumstances where we delegate reports to customers
+    with established abuse-handling programs, comments may be shared in full.
     """
 
     company: str
@@ -216,9 +217,10 @@ class AbuseReportsTrademarkReport(TypedDict, total=False):
     comments: str
     """Any additional comments about the infringement not exceeding 2000 characters.
 
-    Comments are kept internal to Cloudflare and not shared with the host or
-    customer as part of regular processing. For delegated reports, comments may be
-    shared in full.
+    With the exception of delegated reports, comments are kept internal to
+    Cloudflare and not shared with the host or customer as part of regular
+    processing. For the limited circumstances where we delegate reports to customers
+    with established abuse-handling programs, comments may be shared in full.
     """
 
     company: str
@@ -302,9 +304,10 @@ class AbuseReportsGeneralReport(TypedDict, total=False):
     comments: str
     """Any additional comments about the infringement not exceeding 2000 characters.
 
-    Comments are kept internal to Cloudflare and not shared with the host or
-    customer as part of regular processing. For delegated reports, comments may be
-    shared in full.
+    With the exception of delegated reports, comments are kept internal to
+    Cloudflare and not shared with the host or customer as part of regular
+    processing. For the limited circumstances where we delegate reports to customers
+    with established abuse-handling programs, comments may be shared in full.
     """
 
     company: str
@@ -410,9 +413,10 @@ class AbuseReportsPhishingReport(TypedDict, total=False):
     comments: str
     """Any additional comments about the infringement not exceeding 2000 characters.
 
-    Comments are kept internal to Cloudflare and not shared with the host or
-    customer as part of regular processing. For delegated reports, comments may be
-    shared in full.
+    With the exception of delegated reports, comments are kept internal to
+    Cloudflare and not shared with the host or customer as part of regular
+    processing. For the limited circumstances where we delegate reports to customers
+    with established abuse-handling programs, comments may be shared in full.
     """
 
     company: str
@@ -509,9 +513,10 @@ class AbuseReportsCsamReport(TypedDict, total=False):
     comments: str
     """Any additional comments about the infringement not exceeding 2000 characters.
 
-    Comments are kept internal to Cloudflare and not shared with the host or
-    customer as part of regular processing. For delegated reports, comments may be
-    shared in full.
+    With the exception of delegated reports, comments are kept internal to
+    Cloudflare and not shared with the host or customer as part of regular
+    processing. For the limited circumstances where we delegate reports to customers
+    with established abuse-handling programs, comments may be shared in full.
     """
 
     company: str
@@ -602,9 +607,10 @@ class AbuseReportsThreatReport(TypedDict, total=False):
     comments: str
     """Any additional comments about the infringement not exceeding 2000 characters.
 
-    Comments are kept internal to Cloudflare and not shared with the host or
-    customer as part of regular processing. For delegated reports, comments may be
-    shared in full.
+    With the exception of delegated reports, comments are kept internal to
+    Cloudflare and not shared with the host or customer as part of regular
+    processing. For the limited circumstances where we delegate reports to customers
+    with established abuse-handling programs, comments may be shared in full.
     """
 
     company: str
@@ -673,9 +679,10 @@ class AbuseReportsRegistrarWhoisReport(TypedDict, total=False):
     comments: str
     """Any additional comments about the infringement not exceeding 2000 characters.
 
-    Comments are kept internal to Cloudflare and not shared with the host or
-    customer as part of regular processing. For delegated reports, comments may be
-    shared in full.
+    With the exception of delegated reports, comments are kept internal to
+    Cloudflare and not shared with the host or customer as part of regular
+    processing. For the limited circumstances where we delegate reports to customers
+    with established abuse-handling programs, comments may be shared in full.
     """
 
     company: str
@@ -814,9 +821,10 @@ class AbuseReportsNcseiReport(TypedDict, total=False):
     comments: str
     """Any additional comments about the infringement not exceeding 2000 characters.
 
-    Comments are kept internal to Cloudflare and not shared with the host or
-    customer as part of regular processing. For delegated reports, comments may be
-    shared in full.
+    With the exception of delegated reports, comments are kept internal to
+    Cloudflare and not shared with the host or customer as part of regular
+    processing. For the limited circumstances where we delegate reports to customers
+    with established abuse-handling programs, comments may be shared in full.
     """
 
     company: str

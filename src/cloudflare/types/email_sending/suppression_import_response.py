@@ -35,7 +35,7 @@ class Item(BaseModel):
     """Outcome for this item."""
 
     id: Optional[str] = None
-    """The created or promoted suppression's identifier.
+    """The created or updated suppression's identifier.
 
     Present when `status` is `processed`.
     """
@@ -73,12 +73,12 @@ class SuppressionImportResponse(BaseModel):
     """Per-item results, in the same order as the request body."""
 
     processed: int
-    """Number of items successfully created or promoted."""
+    """Number of items successfully created or updated."""
 
     skipped: int
     """
-    Number of items skipped because the existing suppression is not customer-managed
-    (for example, a read-only policy suppression).
+    Number of items skipped because the existing suppression is not
+    customer-managed.
     """
 
     total: int

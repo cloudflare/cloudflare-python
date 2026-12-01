@@ -41,6 +41,7 @@ class TestDefault:
                 }
             ],
             enable_device_credential_authentication=False,
+            enable_netbt=False,
             exclude=[
                 {
                     "address": "192.0.2.0/24",
@@ -180,6 +181,7 @@ class TestAsyncDefault:
                 }
             ],
             enable_device_credential_authentication=False,
+            enable_netbt=False,
             exclude=[
                 {
                     "address": "192.0.2.0/24",
