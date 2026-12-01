@@ -106,6 +106,12 @@ class TestIntegrations:
         integration = client.zero_trust.casb.integrations.update(
             id="id",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            config={
+                "gitlab": {
+                    "group_ids": ["x"],
+                    "project_ids": ["x"],
+                }
+            },
             credentials={
                 "access_token": "bar",
                 "refresh_token": "bar",
@@ -490,6 +496,12 @@ class TestAsyncIntegrations:
         integration = await async_client.zero_trust.casb.integrations.update(
             id="id",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            config={
+                "gitlab": {
+                    "group_ids": ["x"],
+                    "project_ids": ["x"],
+                }
+            },
             credentials={
                 "access_token": "bar",
                 "refresh_token": "bar",

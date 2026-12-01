@@ -32,7 +32,7 @@ class TestSubscriptions:
             identifier="506e3185e9c882d175a2d0cb0093d9f2",
             frequency="monthly",
             rate_plan={
-                "id": "free",
+                "id": "business",
                 "currency": "USD",
                 "externally_managed": False,
                 "is_contract": False,
@@ -156,7 +156,7 @@ class TestAsyncSubscriptions:
             identifier="506e3185e9c882d175a2d0cb0093d9f2",
             frequency="monthly",
             rate_plan={
-                "id": "free",
+                "id": "business",
                 "currency": "USD",
                 "externally_managed": False,
                 "is_contract": False,

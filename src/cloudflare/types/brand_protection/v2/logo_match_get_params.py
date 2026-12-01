@@ -13,18 +13,25 @@ class LogoMatchGetParams(TypedDict, total=False):
     account_id: Required[str]
 
     query_id: Required[str]
+    """ID of the logo query whose matches to list."""
 
     download: str
+    """
+    Set to `true` to include each matched image as base64 data in `image_data`, with
+    its MIME type in `content_type`.
+    """
 
     limit: str
+    """Maximum number of matches to return. Defaults to 50."""
 
     offset: str
+    """Number of matches to skip, for pagination. Defaults to 0."""
 
     order: Literal["asc", "desc"]
-    """Sort order. Options: 'asc' (ascending) or 'desc' (descending)"""
+    """Sort direction: `asc` or `desc`. Defaults to `desc`."""
 
     order_by: Annotated[Literal["matchedAt", "domain", "similarityScore", "registrar"], PropertyInfo(alias="orderBy")]
-    """Column to sort by.
+    """Field to sort by: `matchedAt`, `domain`, `similarityScore`, or `registrar`.
 
-    Options: 'matchedAt', 'domain', 'similarityScore', or 'registrar'
+    Defaults to `matchedAt`.
     """

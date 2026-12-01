@@ -30,7 +30,7 @@ class TestSearch:
         search = client.cloudforce_one.threat_signals.search.search(
             account_id="account_id",
             query="x",
-            feed_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            feed_id=["550e8400-e29b-41d4-a716-446655440000"],
             max_results="",
         )
         assert_matches_type(SearchSearchResponse, search, path=["response"])
@@ -88,7 +88,7 @@ class TestAsyncSearch:
         search = await async_client.cloudforce_one.threat_signals.search.search(
             account_id="account_id",
             query="x",
-            feed_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+            feed_id=["550e8400-e29b-41d4-a716-446655440000"],
             max_results="",
         )
         assert_matches_type(SearchSearchResponse, search, path=["response"])

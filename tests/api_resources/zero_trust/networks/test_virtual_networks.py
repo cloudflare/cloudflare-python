@@ -9,7 +9,7 @@ import pytest
 
 from cloudflare import Cloudflare, AsyncCloudflare
 from tests.utils import assert_matches_type
-from cloudflare.pagination import SyncSinglePage, AsyncSinglePage
+from cloudflare.pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
 from cloudflare.types.zero_trust.networks import (
     VirtualNetwork,
 )
@@ -78,7 +78,7 @@ class TestVirtualNetworks:
         virtual_network = client.zero_trust.networks.virtual_networks.list(
             account_id="699d98642c564d2e855e9661899b7252",
         )
-        assert_matches_type(SyncSinglePage[VirtualNetwork], virtual_network, path=["response"])
+        assert_matches_type(SyncV4PagePaginationArray[VirtualNetwork], virtual_network, path=["response"])
 
     @parametrize
     def test_method_list_with_all_params(self, client: Cloudflare) -> None:
@@ -89,8 +89,10 @@ class TestVirtualNetworks:
             is_default_network=True,
             is_deleted=True,
             name="us-east-1-vpc",
+            page=1,
+            per_page=1,
         )
-        assert_matches_type(SyncSinglePage[VirtualNetwork], virtual_network, path=["response"])
+        assert_matches_type(SyncV4PagePaginationArray[VirtualNetwork], virtual_network, path=["response"])
 
     @parametrize
     def test_raw_response_list(self, client: Cloudflare) -> None:
@@ -101,7 +103,7 @@ class TestVirtualNetworks:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         virtual_network = response.parse()
-        assert_matches_type(SyncSinglePage[VirtualNetwork], virtual_network, path=["response"])
+        assert_matches_type(SyncV4PagePaginationArray[VirtualNetwork], virtual_network, path=["response"])
 
     @parametrize
     def test_streaming_response_list(self, client: Cloudflare) -> None:
@@ -112,7 +114,7 @@ class TestVirtualNetworks:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             virtual_network = response.parse()
-            assert_matches_type(SyncSinglePage[VirtualNetwork], virtual_network, path=["response"])
+            assert_matches_type(SyncV4PagePaginationArray[VirtualNetwork], virtual_network, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -342,7 +344,7 @@ class TestAsyncVirtualNetworks:
         virtual_network = await async_client.zero_trust.networks.virtual_networks.list(
             account_id="699d98642c564d2e855e9661899b7252",
         )
-        assert_matches_type(AsyncSinglePage[VirtualNetwork], virtual_network, path=["response"])
+        assert_matches_type(AsyncV4PagePaginationArray[VirtualNetwork], virtual_network, path=["response"])
 
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncCloudflare) -> None:
@@ -353,8 +355,10 @@ class TestAsyncVirtualNetworks:
             is_default_network=True,
             is_deleted=True,
             name="us-east-1-vpc",
+            page=1,
+            per_page=1,
         )
-        assert_matches_type(AsyncSinglePage[VirtualNetwork], virtual_network, path=["response"])
+        assert_matches_type(AsyncV4PagePaginationArray[VirtualNetwork], virtual_network, path=["response"])
 
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncCloudflare) -> None:
@@ -365,7 +369,7 @@ class TestAsyncVirtualNetworks:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         virtual_network = await response.parse()
-        assert_matches_type(AsyncSinglePage[VirtualNetwork], virtual_network, path=["response"])
+        assert_matches_type(AsyncV4PagePaginationArray[VirtualNetwork], virtual_network, path=["response"])
 
     @parametrize
     async def test_streaming_response_list(self, async_client: AsyncCloudflare) -> None:
@@ -376,7 +380,7 @@ class TestAsyncVirtualNetworks:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             virtual_network = await response.parse()
-            assert_matches_type(AsyncSinglePage[VirtualNetwork], virtual_network, path=["response"])
+            assert_matches_type(AsyncV4PagePaginationArray[VirtualNetwork], virtual_network, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

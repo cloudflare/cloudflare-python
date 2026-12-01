@@ -73,6 +73,9 @@ class Settings(BaseModel):
     auto_inject_script: bool = FieldInfo(alias="autoInjectScript")
     """Automatic injection of Zaraz scripts enabled."""
 
+    bot_score_threshold: Optional[int] = FieldInfo(alias="botScoreThreshold", default=None)
+    """Minimum bot score required to load Zaraz."""
+
     context_enricher: Optional[SettingsContextEnricher] = FieldInfo(alias="contextEnricher", default=None)
     """Details of the worker that receives and edits Zaraz Context object."""
 
@@ -118,7 +121,7 @@ class ToolsZarazManagedComponent(BaseModel):
     """List of blocking trigger IDs."""
 
     component: str
-    """Tool's internal name."""
+    """Name of the Managed Component the tool runs, for example `google-analytics_v4`."""
 
     default_fields: Dict[str, Union[str, bool]] = FieldInfo(alias="defaultFields")
     """Default fields for tool's actions."""
@@ -164,11 +167,16 @@ class ToolsZarazManagedComponent(BaseModel):
 
 
 class ToolsWorkerWorker(BaseModel):
-    """Cloudflare worker that acts as a managed component."""
+    """Cloudflare Worker that acts as a Managed Component."""
 
     escaped_worker_name: str = FieldInfo(alias="escapedWorkerName")
+    """Name of the Worker script."""
 
     worker_tag: str = FieldInfo(alias="workerTag")
+    """Tag of the Worker script."""
+
+    mutable_id: Optional[str] = FieldInfo(alias="mutableId", default=None)
+    """Set by Cloudflare when the config is saved. Do not set or change it."""
 
 
 class ToolsWorker(BaseModel):
@@ -176,7 +184,7 @@ class ToolsWorker(BaseModel):
     """List of blocking trigger IDs."""
 
     component: str
-    """Tool's internal name."""
+    """Name of the Managed Component the tool runs, for example `google-analytics_v4`."""
 
     default_fields: Dict[str, Union[str, bool]] = FieldInfo(alias="defaultFields")
     """Default fields for tool's actions."""
@@ -196,7 +204,7 @@ class ToolsWorker(BaseModel):
     type: Literal["custom-mc"]
 
     worker: ToolsWorkerWorker
-    """Cloudflare worker that acts as a managed component."""
+    """Cloudflare Worker that acts as a Managed Component."""
 
     actions: Optional[Dict[str, NeoEvent]] = None
     """Actions configured on a tool. Either this or neoEvents field is required."""

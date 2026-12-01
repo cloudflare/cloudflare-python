@@ -31,6 +31,14 @@ class LogListResponse(BaseModel):
 
     tokens_out: Optional[int] = None
 
+    collect_log_payload: Optional[bool] = None
+    """Whether the request and response bodies were eligible to be stored.
+
+    False when the request sent `cf-aig-collect-log-payload: false`, logging was
+    off, or the gateway does not store bodies for the request. Null for logs written
+    before this field existed.
+    """
+
     cost: Optional[float] = None
 
     custom_cost: Optional[bool] = None

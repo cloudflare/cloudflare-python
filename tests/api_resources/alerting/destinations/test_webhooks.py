@@ -103,21 +103,6 @@ class TestWebhooks:
             webhook_id="b115d5ec15c641ee8b7692c449b5227b",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Slack Webhook",
-            url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
-        )
-        assert_matches_type(Optional[WebhookUpdateResponse], webhook, path=["response"])
-
-    @pytest.mark.skip(
-        reason="prism errors - https://github.com/cloudflare/cloudflare-python/actions/runs/9327225061/job/25676826349?pr=482#step:5:4291"
-    )
-    @parametrize
-    def test_method_update_with_all_params(self, client: Cloudflare) -> None:
-        webhook = client.alerting.destinations.webhooks.update(
-            webhook_id="b115d5ec15c641ee8b7692c449b5227b",
-            account_id="023e105f4ecef8ad9ca31a8372d0c353",
-            name="Slack Webhook",
-            url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
-            secret="secret",
         )
         assert_matches_type(Optional[WebhookUpdateResponse], webhook, path=["response"])
 
@@ -130,7 +115,6 @@ class TestWebhooks:
             webhook_id="b115d5ec15c641ee8b7692c449b5227b",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Slack Webhook",
-            url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
         )
 
         assert response.is_closed is True
@@ -147,7 +131,6 @@ class TestWebhooks:
             webhook_id="b115d5ec15c641ee8b7692c449b5227b",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Slack Webhook",
-            url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -167,7 +150,6 @@ class TestWebhooks:
                 webhook_id="b115d5ec15c641ee8b7692c449b5227b",
                 account_id="",
                 name="Slack Webhook",
-                url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
             )
 
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `webhook_id` but received ''"):
@@ -175,7 +157,6 @@ class TestWebhooks:
                 webhook_id="",
                 account_id="023e105f4ecef8ad9ca31a8372d0c353",
                 name="Slack Webhook",
-                url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
             )
 
     @parametrize
@@ -410,21 +391,6 @@ class TestAsyncWebhooks:
             webhook_id="b115d5ec15c641ee8b7692c449b5227b",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Slack Webhook",
-            url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
-        )
-        assert_matches_type(Optional[WebhookUpdateResponse], webhook, path=["response"])
-
-    @pytest.mark.skip(
-        reason="prism errors - https://github.com/cloudflare/cloudflare-python/actions/runs/9327225061/job/25676826349?pr=482#step:5:4291"
-    )
-    @parametrize
-    async def test_method_update_with_all_params(self, async_client: AsyncCloudflare) -> None:
-        webhook = await async_client.alerting.destinations.webhooks.update(
-            webhook_id="b115d5ec15c641ee8b7692c449b5227b",
-            account_id="023e105f4ecef8ad9ca31a8372d0c353",
-            name="Slack Webhook",
-            url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
-            secret="secret",
         )
         assert_matches_type(Optional[WebhookUpdateResponse], webhook, path=["response"])
 
@@ -437,7 +403,6 @@ class TestAsyncWebhooks:
             webhook_id="b115d5ec15c641ee8b7692c449b5227b",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Slack Webhook",
-            url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
         )
 
         assert response.is_closed is True
@@ -454,7 +419,6 @@ class TestAsyncWebhooks:
             webhook_id="b115d5ec15c641ee8b7692c449b5227b",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Slack Webhook",
-            url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -474,7 +438,6 @@ class TestAsyncWebhooks:
                 webhook_id="b115d5ec15c641ee8b7692c449b5227b",
                 account_id="",
                 name="Slack Webhook",
-                url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
             )
 
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `webhook_id` but received ''"):
@@ -482,7 +445,6 @@ class TestAsyncWebhooks:
                 webhook_id="",
                 account_id="023e105f4ecef8ad9ca31a8372d0c353",
                 name="Slack Webhook",
-                url="https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd",
             )
 
     @parametrize

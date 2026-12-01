@@ -259,8 +259,11 @@ class WorkloadsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WorkloadDeleteResponse:
-        """
-        Deletes the workload if it is not targeted by a policy set.
+        """Deletes the workload if it is not targeted by a policy set.
+
+        When policy sets
+        still reference it, the error identifies each policy set by ID and name so those
+        relationships can be removed first.
 
         Args:
           account_id: Cloudflare account ID (32-character hexadecimal string)
@@ -572,8 +575,11 @@ class AsyncWorkloadsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> WorkloadDeleteResponse:
-        """
-        Deletes the workload if it is not targeted by a policy set.
+        """Deletes the workload if it is not targeted by a policy set.
+
+        When policy sets
+        still reference it, the error identifies each policy set by ID and name so those
+        relationships can be removed first.
 
         Args:
           account_id: Cloudflare account ID (32-character hexadecimal string)

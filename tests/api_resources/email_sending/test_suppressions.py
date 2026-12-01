@@ -93,7 +93,7 @@ class TestSuppressions:
     def test_method_list_with_all_params(self, client: Cloudflare) -> None:
         suppression = client.email_sending.suppressions.list(
             account_id="12345678",
-            cursor="eyJ0Ijo0LCJwaCI6ImRvbWFpbiIsInAiOjEyMywiYyI6ImMzZGM1ZjBiMzRhMTRmZjhlMWIzZWMwNDg5NWUxYjIyIn0",
+            cursor="eyJ0Ijo1LCJrIjoiZXlKcFpDSTZNVEl6ZlEiLCJjIjoiYzNkYzVmMGIzNGExNGZmOGUxYjNlYzA0ODk1ZTFiMjIifQ",
             email="user@example.com",
             per_page=100,
             reason="hard_bounce",
@@ -404,7 +404,7 @@ class TestAsyncSuppressions:
     async def test_method_list_with_all_params(self, async_client: AsyncCloudflare) -> None:
         suppression = await async_client.email_sending.suppressions.list(
             account_id="12345678",
-            cursor="eyJ0Ijo0LCJwaCI6ImRvbWFpbiIsInAiOjEyMywiYyI6ImMzZGM1ZjBiMzRhMTRmZjhlMWIzZWMwNDg5NWUxYjIyIn0",
+            cursor="eyJ0Ijo1LCJrIjoiZXlKcFpDSTZNVEl6ZlEiLCJjIjoiYzNkYzVmMGIzNGExNGZmOGUxYjNlYzA0ODk1ZTFiMjIifQ",
             email="user@example.com",
             per_page=100,
             reason="hard_bounce",

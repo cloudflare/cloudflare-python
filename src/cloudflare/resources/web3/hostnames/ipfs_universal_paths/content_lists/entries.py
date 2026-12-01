@@ -65,7 +65,7 @@ class EntriesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> EntryCreateResponse:
         """
-        Create IPFS Universal Path Gateway Content List Entry
+        Creates a new entry in an IPFS Universal Path Gateway content list.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -131,7 +131,7 @@ class EntriesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> EntryUpdateResponse:
         """
-        Edit IPFS Universal Path Gateway Content List Entry
+        Updates an IPFS Universal Path Gateway content list entry.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -198,9 +198,9 @@ class EntriesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> Optional[EntryListResponse]:
+    ) -> EntryListResponse:
         """
-        List IPFS Universal Path Gateway Content List Entries
+        Lists entries in an IPFS Universal Path Gateway content list.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -230,9 +230,9 @@ class EntriesResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                post_parser=ResultWrapper[Optional[EntryListResponse]]._unwrapper,
+                post_parser=ResultWrapper[EntryListResponse]._unwrapper,
             ),
-            cast_to=cast(Type[Optional[EntryListResponse]], ResultWrapper[EntryListResponse]),
+            cast_to=cast(Type[EntryListResponse], ResultWrapper[EntryListResponse]),
         )
 
     def delete(
@@ -249,7 +249,7 @@ class EntriesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[EntryDeleteResponse]:
         """
-        Delete IPFS Universal Path Gateway Content List Entry
+        Deletes an entry from an IPFS Universal Path Gateway content list.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -305,7 +305,7 @@ class EntriesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> EntryGetResponse:
         """
-        IPFS Universal Path Gateway Content List Entry Details
+        Retrieves details for a specific IPFS Universal Path Gateway content list entry.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -384,7 +384,7 @@ class AsyncEntriesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> EntryCreateResponse:
         """
-        Create IPFS Universal Path Gateway Content List Entry
+        Creates a new entry in an IPFS Universal Path Gateway content list.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -450,7 +450,7 @@ class AsyncEntriesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> EntryUpdateResponse:
         """
-        Edit IPFS Universal Path Gateway Content List Entry
+        Updates an IPFS Universal Path Gateway content list entry.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -517,9 +517,9 @@ class AsyncEntriesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> Optional[EntryListResponse]:
+    ) -> EntryListResponse:
         """
-        List IPFS Universal Path Gateway Content List Entries
+        Lists entries in an IPFS Universal Path Gateway content list.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -549,9 +549,9 @@ class AsyncEntriesResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                post_parser=ResultWrapper[Optional[EntryListResponse]]._unwrapper,
+                post_parser=ResultWrapper[EntryListResponse]._unwrapper,
             ),
-            cast_to=cast(Type[Optional[EntryListResponse]], ResultWrapper[EntryListResponse]),
+            cast_to=cast(Type[EntryListResponse], ResultWrapper[EntryListResponse]),
         )
 
     async def delete(
@@ -568,7 +568,7 @@ class AsyncEntriesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[EntryDeleteResponse]:
         """
-        Delete IPFS Universal Path Gateway Content List Entry
+        Deletes an entry from an IPFS Universal Path Gateway content list.
 
         Args:
           zone_id: Specify the identifier of the hostname.
@@ -624,7 +624,7 @@ class AsyncEntriesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> EntryGetResponse:
         """
-        IPFS Universal Path Gateway Content List Entry Details
+        Retrieves details for a specific IPFS Universal Path Gateway content list entry.
 
         Args:
           zone_id: Specify the identifier of the hostname.

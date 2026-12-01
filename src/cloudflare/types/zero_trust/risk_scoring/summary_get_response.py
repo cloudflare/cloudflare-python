@@ -10,18 +10,32 @@ __all__ = ["SummaryGetResponse", "User"]
 
 
 class User(BaseModel):
+    """Risk summary of one user."""
+
     email: str
+    """Email address of the user."""
 
     event_count: int
+    """Number of risk events of the user."""
 
     last_event: datetime
+    """Time of the most recent risk event of the user."""
 
-    max_risk_level: Literal["info", "low", "medium", "high"]
+    max_risk_level: Literal["unset", "info", "low", "medium", "high"]
+    """Highest risk level.
+
+    The value is unset when no event maps to a configured behavior.
+    """
 
     name: str
+    """Name of the user."""
 
     user_id: str
+    """User ID (UUID v4)."""
 
 
 class SummaryGetResponse(BaseModel):
+    """Risk summary of the users in an account."""
+
     users: List[User]
+    """Users on this page, with their risk summary."""

@@ -40,7 +40,7 @@ class TestContent:
             min_affliction_date=parse_datetime("2019-12-27T18:11:19.117Z"),
             order="asset_name",
             page=0,
-            per_page=0,
+            per_page=1,
             search="search",
             vendor="GOOGLE_WORKSPACE",
         )
@@ -223,7 +223,7 @@ class TestAsyncContent:
             min_affliction_date=parse_datetime("2019-12-27T18:11:19.117Z"),
             order="asset_name",
             page=0,
-            per_page=0,
+            per_page=1,
             search="search",
             vendor="GOOGLE_WORKSPACE",
         )

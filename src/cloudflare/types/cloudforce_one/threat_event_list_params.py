@@ -17,6 +17,7 @@ __all__ = [
     "SearchUnionMember3",
     "SearchUnionMember4",
     "SearchUnionMember5",
+    "SearchUnionMember6",
     "SearchBranch",
     "SearchBranchUnionMember0",
     "SearchBranchUnionMember1",
@@ -24,6 +25,7 @@ __all__ = [
     "SearchBranchUnionMember3",
     "SearchBranchUnionMember4",
     "SearchBranchUnionMember5",
+    "SearchBranchUnionMember6",
 ]
 
 
@@ -74,6 +76,17 @@ class ThreatEventListParams(TypedDict, total=False):
     """Number of results per page. Maximum 25,000."""
 
     search: Iterable[Search]
+    """JSON-encoded.
+
+    Structured search as a JSON array of {field, op, value} objects, AND'd together.
+    Max 10 conditions per request. `in` and `notIn` take an array of up to 100
+    values. `containsAny` takes an array of up to 50 strings and matches when the
+    field contains any of them; it is not supported for `indicator`, `date`,
+    `killChain`, or `hasChildren`. Exclusions: `not` drops events without a value
+    for the field; `notIn` and `notContains` keep them. On intelligence datasets, a
+    `notIn` list containing `"unknown"` also drops them; analytics datasets treat
+    `"unknown"` as a literal value.
+    """
 
     search_branches: Annotated[Iterable[Iterable[SearchBranch]], PropertyInfo(alias="searchBranches")]
     """JSON-encoded.
@@ -109,7 +122,20 @@ class SearchUnionMember0(TypedDict, total=False):
     ]
 
     op: Required[
-        Literal["equals", "not", "gt", "gte", "lt", "lte", "like", "contains", "startsWith", "endsWith", "find"]
+        Literal[
+            "equals",
+            "not",
+            "gt",
+            "gte",
+            "lt",
+            "lte",
+            "like",
+            "contains",
+            "startsWith",
+            "endsWith",
+            "find",
+            "notContains",
+        ]
     ]
 
     value: Required[str]
@@ -136,12 +162,36 @@ class SearchUnionMember1(TypedDict, total=False):
         ]
     ]
 
-    op: Required[Literal["in"]]
+    op: Required[Literal["in", "notIn"]]
 
     value: Required[SequenceNotStr[str]]
 
 
 class SearchUnionMember2(TypedDict, total=False):
+    field: Required[
+        Literal[
+            "attacker",
+            "attackerCountry",
+            "category",
+            "createdAt",
+            "event",
+            "indicatorType",
+            "mitreAttack",
+            "mitreCapec",
+            "tags",
+            "targetCountry",
+            "targetIndustry",
+            "tlp",
+            "uuid",
+        ]
+    ]
+
+    op: Required[Literal["containsAny"]]
+
+    value: Required[SequenceNotStr[str]]
+
+
+class SearchUnionMember3(TypedDict, total=False):
     field: Required[Literal["killChain"]]
 
     op: Required[Literal["equals", "not", "gt", "gte", "lt", "lte"]]
@@ -149,15 +199,15 @@ class SearchUnionMember2(TypedDict, total=False):
     value: Required[Union[float, str]]
 
 
-class SearchUnionMember3(TypedDict, total=False):
+class SearchUnionMember4(TypedDict, total=False):
     field: Required[Literal["killChain"]]
 
-    op: Required[Literal["in"]]
+    op: Required[Literal["in", "notIn"]]
 
     value: Required[SequenceNotStr[Union[float, str]]]
 
 
-class SearchUnionMember4(TypedDict, total=False):
+class SearchUnionMember5(TypedDict, total=False):
     field: Required[Literal["hasChildren"]]
 
     op: Required[Literal["equals", "not", "gt", "gte", "lt", "lte"]]
@@ -165,10 +215,10 @@ class SearchUnionMember4(TypedDict, total=False):
     value: Required[Union[bool, object]]
 
 
-class SearchUnionMember5(TypedDict, total=False):
+class SearchUnionMember6(TypedDict, total=False):
     field: Required[Literal["hasChildren"]]
 
-    op: Required[Literal["in"]]
+    op: Required[Literal["in", "notIn"]]
 
     value: Required[Iterable[Union[bool, object]]]
 
@@ -180,6 +230,7 @@ Search: TypeAlias = Union[
     SearchUnionMember3,
     SearchUnionMember4,
     SearchUnionMember5,
+    SearchUnionMember6,
 ]
 
 
@@ -205,7 +256,20 @@ class SearchBranchUnionMember0(TypedDict, total=False):
     ]
 
     op: Required[
-        Literal["equals", "not", "gt", "gte", "lt", "lte", "like", "contains", "startsWith", "endsWith", "find"]
+        Literal[
+            "equals",
+            "not",
+            "gt",
+            "gte",
+            "lt",
+            "lte",
+            "like",
+            "contains",
+            "startsWith",
+            "endsWith",
+            "find",
+            "notContains",
+        ]
     ]
 
     value: Required[str]
@@ -232,12 +296,36 @@ class SearchBranchUnionMember1(TypedDict, total=False):
         ]
     ]
 
-    op: Required[Literal["in"]]
+    op: Required[Literal["in", "notIn"]]
 
     value: Required[SequenceNotStr[str]]
 
 
 class SearchBranchUnionMember2(TypedDict, total=False):
+    field: Required[
+        Literal[
+            "attacker",
+            "attackerCountry",
+            "category",
+            "createdAt",
+            "event",
+            "indicatorType",
+            "mitreAttack",
+            "mitreCapec",
+            "tags",
+            "targetCountry",
+            "targetIndustry",
+            "tlp",
+            "uuid",
+        ]
+    ]
+
+    op: Required[Literal["containsAny"]]
+
+    value: Required[SequenceNotStr[str]]
+
+
+class SearchBranchUnionMember3(TypedDict, total=False):
     field: Required[Literal["killChain"]]
 
     op: Required[Literal["equals", "not", "gt", "gte", "lt", "lte"]]
@@ -245,15 +333,15 @@ class SearchBranchUnionMember2(TypedDict, total=False):
     value: Required[Union[float, str]]
 
 
-class SearchBranchUnionMember3(TypedDict, total=False):
+class SearchBranchUnionMember4(TypedDict, total=False):
     field: Required[Literal["killChain"]]
 
-    op: Required[Literal["in"]]
+    op: Required[Literal["in", "notIn"]]
 
     value: Required[SequenceNotStr[Union[float, str]]]
 
 
-class SearchBranchUnionMember4(TypedDict, total=False):
+class SearchBranchUnionMember5(TypedDict, total=False):
     field: Required[Literal["hasChildren"]]
 
     op: Required[Literal["equals", "not", "gt", "gte", "lt", "lte"]]
@@ -261,10 +349,10 @@ class SearchBranchUnionMember4(TypedDict, total=False):
     value: Required[Union[bool, object]]
 
 
-class SearchBranchUnionMember5(TypedDict, total=False):
+class SearchBranchUnionMember6(TypedDict, total=False):
     field: Required[Literal["hasChildren"]]
 
-    op: Required[Literal["in"]]
+    op: Required[Literal["in", "notIn"]]
 
     value: Required[Iterable[Union[bool, object]]]
 
@@ -276,4 +364,5 @@ SearchBranch: TypeAlias = Union[
     SearchBranchUnionMember3,
     SearchBranchUnionMember4,
     SearchBranchUnionMember5,
+    SearchBranchUnionMember6,
 ]

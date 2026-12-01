@@ -284,10 +284,10 @@ class PoliciesResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PolicyDeleteResponse:
-        """Deletes the policy and cascades its policy-set membership rows.
+        """Deletes the policy when no policy set references it.
 
-        The policy sets
-        remain.
+        If referenced, the request
+        is rejected with the policy set IDs and names; detach the policy first.
 
         Args:
           account_id: Cloudflare account ID (32-character hexadecimal string)
@@ -624,10 +624,10 @@ class AsyncPoliciesResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PolicyDeleteResponse:
-        """Deletes the policy and cascades its policy-set membership rows.
+        """Deletes the policy when no policy set references it.
 
-        The policy sets
-        remain.
+        If referenced, the request
+        is rejected with the policy set IDs and names; detach the policy first.
 
         Args:
           account_id: Cloudflare account ID (32-character hexadecimal string)

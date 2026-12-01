@@ -10,7 +10,10 @@ __all__ = ["ZeroRTT"]
 
 
 class ZeroRTT(BaseModel):
-    """0-RTT session resumption enabled for this zone."""
+    """
+    0-RTT session resumption enabled for this zone.
+    Changing this setting does not enable or disable TLS 1.3. Writing the `tls_1_3` setting also changes 0-RTT: `zrt` enables it, and `on` or `off` disables it.
+    """
 
     id: Literal["0rtt"]
     """ID of the zone setting."""

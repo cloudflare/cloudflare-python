@@ -51,7 +51,6 @@ class ZoneResource(SyncAPIResource):
         *,
         zone_id: str,
         flatten_all_cnames: bool | Omit = omit,
-        foundation_dns: bool | Omit = omit,
         internal_dns: zone_edit_params.InternalDNS | Omit = omit,
         multi_provider: bool | Omit = omit,
         nameservers: zone_edit_params.Nameservers | Omit = omit,
@@ -74,8 +73,6 @@ class ZoneResource(SyncAPIResource):
 
           flatten_all_cnames: Whether to flatten all CNAME records in the zone. Note that, due to DNS
               limitations, a CNAME record at the zone apex will always be flattened.
-
-          foundation_dns: Deprecated. Use nameservers.type to configure Advanced Nameservers.
 
           internal_dns: Settings for this internal zone.
 
@@ -109,7 +106,6 @@ class ZoneResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "flatten_all_cnames": flatten_all_cnames,
-                    "foundation_dns": foundation_dns,
                     "internal_dns": internal_dns,
                     "multi_provider": multi_provider,
                     "nameservers": nameservers,
@@ -195,7 +191,6 @@ class AsyncZoneResource(AsyncAPIResource):
         *,
         zone_id: str,
         flatten_all_cnames: bool | Omit = omit,
-        foundation_dns: bool | Omit = omit,
         internal_dns: zone_edit_params.InternalDNS | Omit = omit,
         multi_provider: bool | Omit = omit,
         nameservers: zone_edit_params.Nameservers | Omit = omit,
@@ -218,8 +213,6 @@ class AsyncZoneResource(AsyncAPIResource):
 
           flatten_all_cnames: Whether to flatten all CNAME records in the zone. Note that, due to DNS
               limitations, a CNAME record at the zone apex will always be flattened.
-
-          foundation_dns: Deprecated. Use nameservers.type to configure Advanced Nameservers.
 
           internal_dns: Settings for this internal zone.
 
@@ -253,7 +246,6 @@ class AsyncZoneResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "flatten_all_cnames": flatten_all_cnames,
-                    "foundation_dns": foundation_dns,
                     "internal_dns": internal_dns,
                     "multi_provider": multi_provider,
                     "nameservers": nameservers,

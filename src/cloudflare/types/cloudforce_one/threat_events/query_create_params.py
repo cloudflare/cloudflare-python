@@ -18,7 +18,11 @@ class QueryCreateParams(TypedDict, total=False):
     """JSON string containing the query parameters"""
 
     alert_enabled: bool
-    """Deprecated and ignored: saved-query alerting and rules were removed."""
+    """Send an hourly notification when new events match this saved view.
+
+    Receive it by adding the view to a Threat Events saved query notification
+    policy.
+    """
 
     alert_rollup_enabled: bool
     """Deprecated and ignored: saved-query alerting and rules were removed."""

@@ -13,6 +13,10 @@ __all__ = [
     "InterfaceIPAddress",
     "Mount",
     "Netdev",
+    "Qdisc",
+    "QdiscCakeStats",
+    "QdiscCakeStatsOptions",
+    "QdiscCakeStatsTin",
     "Route",
     "Thermal",
     "Tunnel",
@@ -233,6 +237,204 @@ class Netdev(BaseModel):
 
     sent_packets: float
     """Total packets transmitted"""
+
+
+class QdiscCakeStatsOptions(BaseModel):
+    """Snapshot Qdisc CAKE Options"""
+
+    ack_filter: str
+    """ACK filter mode"""
+
+    bandwidth: float
+    """Shaped rate (bytes per second, 0 when unlimited)"""
+
+    diffserv: str
+    """Diffserv mode"""
+
+    flowmode: str
+    """Flow isolation mode"""
+
+    fwmark: str
+    """Firewall mark mask used to select a tin"""
+
+    ingress: bool
+    """Set when shaping in ingress mode"""
+
+    nat: bool
+    """Set when flow isolation uses post-NAT addresses"""
+
+    overhead: float
+    """Per-packet overhead compensation (bytes)"""
+
+    raw: bool
+    """Set when no overhead compensation is applied"""
+
+    rtt: float
+    """Expected round-trip time (microseconds)"""
+
+    split_gso: bool
+    """Set when GSO super-packets are split"""
+
+    wash: bool
+    """Set when DSCP markings are cleared on egress"""
+
+    atm: Optional[str] = None
+    """ATM cell compensation mode (absent when raw without ATM or PTM compensation)"""
+
+    autorate: Optional[str] = None
+    """Automatic rate estimation mode (absent when disabled)"""
+
+    memlimit: Optional[float] = None
+    """Configured memory limit for queued packets (bytes, absent when unset)"""
+
+    mpu: Optional[float] = None
+    """Minimum packet size (bytes, absent when unset)"""
+
+
+class QdiscCakeStatsTin(BaseModel):
+    """Snapshot Qdisc CAKE Tin"""
+
+    ack_drops: float
+    """Total ACKs dropped by the ACK filter"""
+
+    avg_delay_us: float
+    """Average queueing delay (microseconds)"""
+
+    backlog_bytes: float
+    """Bytes currently queued"""
+
+    base_delay_us: float
+    """Minimum queueing delay (microseconds)"""
+
+    bulk_flows: float
+    """Current number of bulk flows"""
+
+    drops: float
+    """Total packets dropped"""
+
+    ecn_mark: float
+    """Total packets marked with ECN Congestion Experienced"""
+
+    flow_quantum: float
+    """Bytes each flow may send per scheduling round"""
+
+    interval_us: float
+    """AQM interval (microseconds)"""
+
+    max_pkt_len: float
+    """Largest packet seen (bytes)"""
+
+    peak_delay_us: float
+    """Peak queueing delay (microseconds)"""
+
+    sent_bytes: float
+    """Total bytes sent"""
+
+    sent_packets: float
+    """Total packets sent"""
+
+    sparse_flows: float
+    """Current number of sparse flows"""
+
+    target_us: float
+    """Target queueing delay (microseconds)"""
+
+    threshold_rate: float
+    """Rate above which the tin yields to lower-priority tins (bytes per second)"""
+
+    unresponsive_flows: float
+    """Current number of unresponsive flows"""
+
+    way_collisions: float
+    """Total flow hash collisions"""
+
+    way_indirect_hits: float
+    """Total flow hash lookups resolved by set-associative probing"""
+
+    way_misses: float
+    """Total flow hash lookups that allocated a new queue"""
+
+
+class QdiscCakeStats(BaseModel):
+    """Snapshot Qdisc CAKE"""
+
+    avg_hdr_offset: float
+    """Average offset of the network header within packets (bytes)"""
+
+    capacity_estimate: float
+    """Estimated link capacity (bytes per second)"""
+
+    max_adj_size: float
+    """Largest overhead-adjusted packet seen (bytes)"""
+
+    max_network_size: float
+    """Largest network-layer packet seen (bytes)"""
+
+    memory_limit: float
+    """Memory limit for queued packets (bytes)"""
+
+    memory_used: float
+    """Peak memory used by queued packets (bytes)"""
+
+    min_adj_size: float
+    """
+    Smallest overhead-adjusted packet seen (bytes, 65535 until the first packet
+    after creation or an overhead change)
+    """
+
+    min_network_size: float
+    """
+    Smallest network-layer packet seen (bytes, 65535 until the first packet after
+    creation or an overhead change)
+    """
+
+    options: QdiscCakeStatsOptions
+    """Snapshot Qdisc CAKE Options"""
+
+    tins: List[QdiscCakeStatsTin]
+
+
+class Qdisc(BaseModel):
+    """Snapshot Qdisc"""
+
+    backlog: float
+    """Bytes currently queued"""
+
+    bytes: float
+    """Total bytes sent"""
+
+    dev: str
+    """Interface the qdisc is attached to"""
+
+    drops: float
+    """Total packets dropped"""
+
+    handle: str
+    """Qdisc handle"""
+
+    kind: str
+    """Kind of qdisc"""
+
+    overlimits: float
+    """Total times the qdisc was over its limit"""
+
+    packets: float
+    """Total packets sent"""
+
+    qlen: float
+    """Packets currently queued"""
+
+    requeues: float
+    """Total packets requeued"""
+
+    cake_stats: Optional[QdiscCakeStats] = None
+    """Snapshot Qdisc CAKE"""
+
+    parent: Optional[str] = None
+    """Parent class handle (absent when root)"""
+
+    root: Optional[bool] = None
+    """Set when attached at the root of the interface"""
 
 
 class Route(BaseModel):
@@ -634,6 +836,8 @@ class SnapshotGetResponse(BaseModel):
 
     platform: Optional[str] = None
     """Platform identifier"""
+
+    qdiscs: Optional[List[Qdisc]] = None
 
     routes: Optional[List[Route]] = None
 

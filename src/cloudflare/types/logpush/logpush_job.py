@@ -69,6 +69,9 @@ class LogpushJob(BaseModel):
     may be included.
     """
 
+    destination_name: Optional[str] = None
+    """Sanitized destination descriptor with credentials removed."""
+
     enabled: Optional[bool] = None
     """Flag that indicates if the job is enabled."""
 

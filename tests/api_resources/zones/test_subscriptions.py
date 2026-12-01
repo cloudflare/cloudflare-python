@@ -34,7 +34,7 @@ class TestSubscriptions:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             frequency="monthly",
             rate_plan={
-                "id": "free",
+                "id": "business",
                 "currency": "USD",
                 "externally_managed": False,
                 "is_contract": False,
@@ -89,7 +89,7 @@ class TestSubscriptions:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             frequency="monthly",
             rate_plan={
-                "id": "free",
+                "id": "business",
                 "currency": "USD",
                 "externally_managed": False,
                 "is_contract": False,
@@ -188,7 +188,7 @@ class TestAsyncSubscriptions:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             frequency="monthly",
             rate_plan={
-                "id": "free",
+                "id": "business",
                 "currency": "USD",
                 "externally_managed": False,
                 "is_contract": False,
@@ -243,7 +243,7 @@ class TestAsyncSubscriptions:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             frequency="monthly",
             rate_plan={
-                "id": "free",
+                "id": "business",
                 "currency": "USD",
                 "externally_managed": False,
                 "is_contract": False,

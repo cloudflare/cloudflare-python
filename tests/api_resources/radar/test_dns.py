@@ -33,6 +33,7 @@ class TestDNS:
     def test_method_summary_v2_with_all_params(self, client: Cloudflare) -> None:
         dns = client.radar.dns.summary_v2(
             dimension="AS",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             cache_hit=[True],
             continent=["string"],
@@ -90,6 +91,7 @@ class TestDNS:
     def test_method_timeseries_with_all_params(self, client: Cloudflare) -> None:
         dns = client.radar.dns.timeseries(
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             cache_hit=[True],
             continent=["string"],
@@ -145,6 +147,7 @@ class TestDNS:
         dns = client.radar.dns.timeseries_groups_v2(
             dimension="AS",
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             cache_hit=[True],
             continent=["string"],
@@ -211,6 +214,7 @@ class TestAsyncDNS:
     async def test_method_summary_v2_with_all_params(self, async_client: AsyncCloudflare) -> None:
         dns = await async_client.radar.dns.summary_v2(
             dimension="AS",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             cache_hit=[True],
             continent=["string"],
@@ -268,6 +272,7 @@ class TestAsyncDNS:
     async def test_method_timeseries_with_all_params(self, async_client: AsyncCloudflare) -> None:
         dns = await async_client.radar.dns.timeseries(
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             cache_hit=[True],
             continent=["string"],
@@ -323,6 +328,7 @@ class TestAsyncDNS:
         dns = await async_client.radar.dns.timeseries_groups_v2(
             dimension="AS",
             agg_interval="1h",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             cache_hit=[True],
             continent=["string"],

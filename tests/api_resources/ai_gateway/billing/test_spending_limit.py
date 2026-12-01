@@ -81,17 +81,20 @@ class TestSpendingLimit:
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     def test_method_delete(self, client: Cloudflare) -> None:
-        spending_limit = client.ai_gateway.billing.spending_limit.delete(
-            account_id="account_id",
-        )
+        with pytest.warns(DeprecationWarning):
+            spending_limit = client.ai_gateway.billing.spending_limit.delete(
+                account_id="account_id",
+            )
+
         assert_matches_type(object, spending_limit, path=["response"])
 
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     def test_raw_response_delete(self, client: Cloudflare) -> None:
-        response = client.ai_gateway.billing.spending_limit.with_raw_response.delete(
-            account_id="account_id",
-        )
+        with pytest.warns(DeprecationWarning):
+            response = client.ai_gateway.billing.spending_limit.with_raw_response.delete(
+                account_id="account_id",
+            )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -101,39 +104,44 @@ class TestSpendingLimit:
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     def test_streaming_response_delete(self, client: Cloudflare) -> None:
-        with client.ai_gateway.billing.spending_limit.with_streaming_response.delete(
-            account_id="account_id",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        with pytest.warns(DeprecationWarning):
+            with client.ai_gateway.billing.spending_limit.with_streaming_response.delete(
+                account_id="account_id",
+            ) as response:
+                assert not response.is_closed
+                assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
-            spending_limit = response.parse()
-            assert_matches_type(object, spending_limit, path=["response"])
+                spending_limit = response.parse()
+                assert_matches_type(object, spending_limit, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     def test_path_params_delete(self, client: Cloudflare) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
-            client.ai_gateway.billing.spending_limit.with_raw_response.delete(
-                account_id="",
-            )
+        with pytest.warns(DeprecationWarning):
+            with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
+                client.ai_gateway.billing.spending_limit.with_raw_response.delete(
+                    account_id="",
+                )
 
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     def test_method_get(self, client: Cloudflare) -> None:
-        spending_limit = client.ai_gateway.billing.spending_limit.get(
-            account_id="account_id",
-        )
+        with pytest.warns(DeprecationWarning):
+            spending_limit = client.ai_gateway.billing.spending_limit.get(
+                account_id="account_id",
+            )
+
         assert_matches_type(SpendingLimitGetResponse, spending_limit, path=["response"])
 
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     def test_raw_response_get(self, client: Cloudflare) -> None:
-        response = client.ai_gateway.billing.spending_limit.with_raw_response.get(
-            account_id="account_id",
-        )
+        with pytest.warns(DeprecationWarning):
+            response = client.ai_gateway.billing.spending_limit.with_raw_response.get(
+                account_id="account_id",
+            )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -143,24 +151,26 @@ class TestSpendingLimit:
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     def test_streaming_response_get(self, client: Cloudflare) -> None:
-        with client.ai_gateway.billing.spending_limit.with_streaming_response.get(
-            account_id="account_id",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        with pytest.warns(DeprecationWarning):
+            with client.ai_gateway.billing.spending_limit.with_streaming_response.get(
+                account_id="account_id",
+            ) as response:
+                assert not response.is_closed
+                assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
-            spending_limit = response.parse()
-            assert_matches_type(SpendingLimitGetResponse, spending_limit, path=["response"])
+                spending_limit = response.parse()
+                assert_matches_type(SpendingLimitGetResponse, spending_limit, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     def test_path_params_get(self, client: Cloudflare) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
-            client.ai_gateway.billing.spending_limit.with_raw_response.get(
-                account_id="",
-            )
+        with pytest.warns(DeprecationWarning):
+            with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
+                client.ai_gateway.billing.spending_limit.with_raw_response.get(
+                    account_id="",
+                )
 
 
 class TestAsyncSpendingLimit:
@@ -230,17 +240,20 @@ class TestAsyncSpendingLimit:
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     async def test_method_delete(self, async_client: AsyncCloudflare) -> None:
-        spending_limit = await async_client.ai_gateway.billing.spending_limit.delete(
-            account_id="account_id",
-        )
+        with pytest.warns(DeprecationWarning):
+            spending_limit = await async_client.ai_gateway.billing.spending_limit.delete(
+                account_id="account_id",
+            )
+
         assert_matches_type(object, spending_limit, path=["response"])
 
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     async def test_raw_response_delete(self, async_client: AsyncCloudflare) -> None:
-        response = await async_client.ai_gateway.billing.spending_limit.with_raw_response.delete(
-            account_id="account_id",
-        )
+        with pytest.warns(DeprecationWarning):
+            response = await async_client.ai_gateway.billing.spending_limit.with_raw_response.delete(
+                account_id="account_id",
+            )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -250,39 +263,44 @@ class TestAsyncSpendingLimit:
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     async def test_streaming_response_delete(self, async_client: AsyncCloudflare) -> None:
-        async with async_client.ai_gateway.billing.spending_limit.with_streaming_response.delete(
-            account_id="account_id",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        with pytest.warns(DeprecationWarning):
+            async with async_client.ai_gateway.billing.spending_limit.with_streaming_response.delete(
+                account_id="account_id",
+            ) as response:
+                assert not response.is_closed
+                assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
-            spending_limit = await response.parse()
-            assert_matches_type(object, spending_limit, path=["response"])
+                spending_limit = await response.parse()
+                assert_matches_type(object, spending_limit, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     async def test_path_params_delete(self, async_client: AsyncCloudflare) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
-            await async_client.ai_gateway.billing.spending_limit.with_raw_response.delete(
-                account_id="",
-            )
+        with pytest.warns(DeprecationWarning):
+            with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
+                await async_client.ai_gateway.billing.spending_limit.with_raw_response.delete(
+                    account_id="",
+                )
 
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     async def test_method_get(self, async_client: AsyncCloudflare) -> None:
-        spending_limit = await async_client.ai_gateway.billing.spending_limit.get(
-            account_id="account_id",
-        )
+        with pytest.warns(DeprecationWarning):
+            spending_limit = await async_client.ai_gateway.billing.spending_limit.get(
+                account_id="account_id",
+            )
+
         assert_matches_type(SpendingLimitGetResponse, spending_limit, path=["response"])
 
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     async def test_raw_response_get(self, async_client: AsyncCloudflare) -> None:
-        response = await async_client.ai_gateway.billing.spending_limit.with_raw_response.get(
-            account_id="account_id",
-        )
+        with pytest.warns(DeprecationWarning):
+            response = await async_client.ai_gateway.billing.spending_limit.with_raw_response.get(
+                account_id="account_id",
+            )
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -292,21 +310,23 @@ class TestAsyncSpendingLimit:
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     async def test_streaming_response_get(self, async_client: AsyncCloudflare) -> None:
-        async with async_client.ai_gateway.billing.spending_limit.with_streaming_response.get(
-            account_id="account_id",
-        ) as response:
-            assert not response.is_closed
-            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        with pytest.warns(DeprecationWarning):
+            async with async_client.ai_gateway.billing.spending_limit.with_streaming_response.get(
+                account_id="account_id",
+            ) as response:
+                assert not response.is_closed
+                assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
-            spending_limit = await response.parse()
-            assert_matches_type(SpendingLimitGetResponse, spending_limit, path=["response"])
+                spending_limit = await response.parse()
+                assert_matches_type(SpendingLimitGetResponse, spending_limit, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
     @pytest.mark.skip(reason="HTTP 404 error from prism")
     @parametrize
     async def test_path_params_get(self, async_client: AsyncCloudflare) -> None:
-        with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
-            await async_client.ai_gateway.billing.spending_limit.with_raw_response.get(
-                account_id="",
-            )
+        with pytest.warns(DeprecationWarning):
+            with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
+                await async_client.ai_gateway.billing.spending_limit.with_raw_response.get(
+                    account_id="",
+                )

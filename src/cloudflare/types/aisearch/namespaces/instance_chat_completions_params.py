@@ -112,6 +112,10 @@ class AISearchOptionsReranking(TypedDict, total=False):
     enabled: bool
 
     match_threshold: float
+    """Minimum reranker relevance score a chunk must reach to be returned.
+
+    When omitted, falls back to the instance-level score_threshold, then to 0.4.
+    """
 
     model: str
 

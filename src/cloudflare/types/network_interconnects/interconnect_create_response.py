@@ -20,8 +20,6 @@ class NscInterconnectPhysicalBodyFacility(BaseModel):
 
 
 class NscInterconnectPhysicalBody(BaseModel):
-    account: str
-
     facility: NscInterconnectPhysicalBodyFacility
 
     name: str
@@ -39,12 +37,8 @@ class NscInterconnectPhysicalBody(BaseModel):
 
     ccr_device_name: Optional[str] = None
 
-    owner: Optional[str] = None
-
 
 class NscInterconnectGcpPartnerBody(BaseModel):
-    account: str
-
     name: str
 
     region: str
@@ -52,8 +46,6 @@ class NscInterconnectGcpPartnerBody(BaseModel):
     type: str
 
     virtual_port_reservation_id: str
-
-    owner: Optional[str] = None
 
     speed: Optional[Literal["50M", "100M", "200M", "300M", "400M", "500M", "1G", "2G", "5G", "10G", "20G", "50G"]] = (
         None

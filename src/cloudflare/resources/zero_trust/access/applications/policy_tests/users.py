@@ -69,6 +69,8 @@ class UsersResource(SyncAPIResource):
 
           page: Page number of results.
 
+          per_page: Number of results per page.
+
           status: Filter users by their policy evaluation status.
 
           extra_headers: Send extra headers
@@ -152,6 +154,8 @@ class AsyncUsersResource(AsyncAPIResource):
           policy_test_id: The UUID of the policy test.
 
           page: Page number of results.
+
+          per_page: Number of results per page.
 
           status: Filter users by their policy evaluation status.
 

@@ -64,6 +64,7 @@ class TestInstances:
                 "vector": True,
             },
             indexing_options={
+                "file_summary": True,
                 "keyword_tokenizer": "porter",
                 "use_ocr": True,
             },
@@ -109,6 +110,10 @@ class TestInstances:
             score_threshold=0,
             source="source",
             source_params={
+                "d1": {
+                    "query": "x",
+                    "template": "labelled",
+                },
                 "exclude_items": ["/admin/**", "/private/**", "**\\temp\\**"],
                 "include_items": ["/blog/**", "/docs/**/*.html", "**\\blog\\**.html"],
                 "prefix": "prefix",
@@ -123,6 +128,7 @@ class TestInstances:
                         "source": "all",
                     },
                     "parse_options": {
+                        "browser_rendering_wait_until": "load",
                         "content_selector": [
                             {
                                 "path": "**/blog/**",
@@ -230,6 +236,7 @@ class TestInstances:
                 "vector": True,
             },
             indexing_options={
+                "file_summary": True,
                 "keyword_tokenizer": "porter",
                 "use_ocr": True,
             },
@@ -276,6 +283,10 @@ class TestInstances:
             score_threshold=0,
             source="source",
             source_params={
+                "d1": {
+                    "query": "x",
+                    "template": "labelled",
+                },
                 "exclude_items": ["/admin/**", "/private/**", "**\\temp\\**"],
                 "include_items": ["/blog/**", "/docs/**/*.html", "**\\blog\\**.html"],
                 "prefix": "prefix",
@@ -290,6 +301,7 @@ class TestInstances:
                         "source": "all",
                     },
                     "parse_options": {
+                        "browser_rendering_wait_until": "load",
                         "content_selector": [
                             {
                                 "path": "**/blog/**",
@@ -984,6 +996,7 @@ class TestAsyncInstances:
                 "vector": True,
             },
             indexing_options={
+                "file_summary": True,
                 "keyword_tokenizer": "porter",
                 "use_ocr": True,
             },
@@ -1029,6 +1042,10 @@ class TestAsyncInstances:
             score_threshold=0,
             source="source",
             source_params={
+                "d1": {
+                    "query": "x",
+                    "template": "labelled",
+                },
                 "exclude_items": ["/admin/**", "/private/**", "**\\temp\\**"],
                 "include_items": ["/blog/**", "/docs/**/*.html", "**\\blog\\**.html"],
                 "prefix": "prefix",
@@ -1043,6 +1060,7 @@ class TestAsyncInstances:
                         "source": "all",
                     },
                     "parse_options": {
+                        "browser_rendering_wait_until": "load",
                         "content_selector": [
                             {
                                 "path": "**/blog/**",
@@ -1150,6 +1168,7 @@ class TestAsyncInstances:
                 "vector": True,
             },
             indexing_options={
+                "file_summary": True,
                 "keyword_tokenizer": "porter",
                 "use_ocr": True,
             },
@@ -1196,6 +1215,10 @@ class TestAsyncInstances:
             score_threshold=0,
             source="source",
             source_params={
+                "d1": {
+                    "query": "x",
+                    "template": "labelled",
+                },
                 "exclude_items": ["/admin/**", "/private/**", "**\\temp\\**"],
                 "include_items": ["/blog/**", "/docs/**/*.html", "**\\blog\\**.html"],
                 "prefix": "prefix",
@@ -1210,6 +1233,7 @@ class TestAsyncInstances:
                         "source": "all",
                     },
                     "parse_options": {
+                        "browser_rendering_wait_until": "load",
                         "content_selector": [
                             {
                                 "path": "**/blog/**",

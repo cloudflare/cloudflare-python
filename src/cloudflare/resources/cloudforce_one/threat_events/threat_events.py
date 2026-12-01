@@ -137,7 +137,6 @@ from ....types.cloudforce_one import (
     threat_event_list_params,
     threat_event_create_params,
     threat_event_bulk_create_params,
-    threat_event_bulk_create_relationships_params,
 )
 from .target_industries.target_industries import (
     TargetIndustriesResource,
@@ -152,9 +151,6 @@ from ....types.cloudforce_one.threat_event_edit_response import ThreatEventEditR
 from ....types.cloudforce_one.threat_event_list_response import ThreatEventListResponse
 from ....types.cloudforce_one.threat_event_create_response import ThreatEventCreateResponse
 from ....types.cloudforce_one.threat_event_bulk_create_response import ThreatEventBulkCreateResponse
-from ....types.cloudforce_one.threat_event_bulk_create_relationships_response import (
-    ThreatEventBulkCreateRelationshipsResponse,
-)
 
 __all__ = ["ThreatEventsResource", "AsyncThreatEventsResource"]
 
@@ -267,10 +263,11 @@ class ThreatEventsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ThreatEventCreateResponse:
-        """Creates an event.
+        """Creates an event in the dataset given by `datasetId`.
 
-        Without `datasetId`, the event is created in the default
-        Cloudforce One Threat Events dataset. To create a dataset, use
+        Omitting `datasetId` is
+        deprecated: the event is created in the default Cloudforce One Threat Events
+        dataset, and a future release will reject the request. To create a dataset, use
         `threat-intel datasets create`.
 
         Args:
@@ -374,6 +371,15 @@ class ThreatEventsResource(SyncAPIResource):
 
           page_size: Number of results per page. Maximum 25,000.
 
+          search: JSON-encoded. Structured search as a JSON array of {field, op, value} objects,
+              AND'd together. Max 10 conditions per request. `in` and `notIn` take an array of
+              up to 100 values. `containsAny` takes an array of up to 50 strings and matches
+              when the field contains any of them; it is not supported for `indicator`,
+              `date`, `killChain`, or `hasChildren`. Exclusions: `not` drops events without a
+              value for the field; `notIn` and `notContains` keep them. On intelligence
+              datasets, a `notIn` list containing `"unknown"` also drops them; analytics
+              datasets treat `"unknown"` as a literal value.
+
           search_branches: JSON-encoded. OR branches of structured search filters. Filters within a branch
               are AND'd, branches are OR'd, and the result is AND'd with `search`:
               `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions
@@ -468,56 +474,6 @@ class ThreatEventsResource(SyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=ThreatEventBulkCreateResponse,
-        )
-
-    @typing_extensions.deprecated("This endpoint is deprecated and will be removed in a future version.")
-    def bulk_create_relationships(
-        self,
-        *,
-        account_id: str,
-        data: Iterable[threat_event_bulk_create_relationships_params.Data],
-        dataset_id: str,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ThreatEventBulkCreateRelationshipsResponse:
-        """Legacy.
-
-        Use `threat-intel events bulk-create` (`POST /events/create/bulk`) and
-        `threat-intel events relationships create` (`POST /events/relationships/create`)
-        instead.
-
-        Args:
-          account_id: Account ID.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not account_id:
-            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
-        return self._post(
-            path_template(
-                "/accounts/{account_id}/cloudforce-one/events/create/bulk/relationships", account_id=account_id
-            ),
-            body=maybe_transform(
-                {
-                    "data": data,
-                    "dataset_id": dataset_id,
-                },
-                threat_event_bulk_create_relationships_params.ThreatEventBulkCreateRelationshipsParams,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=ThreatEventBulkCreateRelationshipsResponse,
         )
 
     def edit(
@@ -754,10 +710,11 @@ class AsyncThreatEventsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ThreatEventCreateResponse:
-        """Creates an event.
+        """Creates an event in the dataset given by `datasetId`.
 
-        Without `datasetId`, the event is created in the default
-        Cloudforce One Threat Events dataset. To create a dataset, use
+        Omitting `datasetId` is
+        deprecated: the event is created in the default Cloudforce One Threat Events
+        dataset, and a future release will reject the request. To create a dataset, use
         `threat-intel datasets create`.
 
         Args:
@@ -861,6 +818,15 @@ class AsyncThreatEventsResource(AsyncAPIResource):
 
           page_size: Number of results per page. Maximum 25,000.
 
+          search: JSON-encoded. Structured search as a JSON array of {field, op, value} objects,
+              AND'd together. Max 10 conditions per request. `in` and `notIn` take an array of
+              up to 100 values. `containsAny` takes an array of up to 50 strings and matches
+              when the field contains any of them; it is not supported for `indicator`,
+              `date`, `killChain`, or `hasChildren`. Exclusions: `not` drops events without a
+              value for the field; `notIn` and `notContains` keep them. On intelligence
+              datasets, a `notIn` list containing `"unknown"` also drops them; analytics
+              datasets treat `"unknown"` as a literal value.
+
           search_branches: JSON-encoded. OR branches of structured search filters. Filters within a branch
               are AND'd, branches are OR'd, and the result is AND'd with `search`:
               `AND(search) AND OR(AND(branch 1), ...)`. Max 8 branches of 1-10 conditions
@@ -955,56 +921,6 @@ class AsyncThreatEventsResource(AsyncAPIResource):
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
             cast_to=ThreatEventBulkCreateResponse,
-        )
-
-    @typing_extensions.deprecated("This endpoint is deprecated and will be removed in a future version.")
-    async def bulk_create_relationships(
-        self,
-        *,
-        account_id: str,
-        data: Iterable[threat_event_bulk_create_relationships_params.Data],
-        dataset_id: str,
-        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
-        # The extra values given here take precedence over values defined on the client or passed to this method.
-        extra_headers: Headers | None = None,
-        extra_query: Query | None = None,
-        extra_body: Body | None = None,
-        timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ThreatEventBulkCreateRelationshipsResponse:
-        """Legacy.
-
-        Use `threat-intel events bulk-create` (`POST /events/create/bulk`) and
-        `threat-intel events relationships create` (`POST /events/relationships/create`)
-        instead.
-
-        Args:
-          account_id: Account ID.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        if not account_id:
-            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
-        return await self._post(
-            path_template(
-                "/accounts/{account_id}/cloudforce-one/events/create/bulk/relationships", account_id=account_id
-            ),
-            body=await async_maybe_transform(
-                {
-                    "data": data,
-                    "dataset_id": dataset_id,
-                },
-                threat_event_bulk_create_relationships_params.ThreatEventBulkCreateRelationshipsParams,
-            ),
-            options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
-            ),
-            cast_to=ThreatEventBulkCreateRelationshipsResponse,
         )
 
     async def edit(
@@ -1146,11 +1062,6 @@ class ThreatEventsResourceWithRawResponse:
         self.bulk_create = to_raw_response_wrapper(
             threat_events.bulk_create,
         )
-        self.bulk_create_relationships = (  # pyright: ignore[reportDeprecated]
-            to_raw_response_wrapper(
-                threat_events.bulk_create_relationships,  # pyright: ignore[reportDeprecated],
-            )
-        )
         self.edit = to_raw_response_wrapper(
             threat_events.edit,
         )
@@ -1233,11 +1144,6 @@ class AsyncThreatEventsResourceWithRawResponse:
         )
         self.bulk_create = async_to_raw_response_wrapper(
             threat_events.bulk_create,
-        )
-        self.bulk_create_relationships = (  # pyright: ignore[reportDeprecated]
-            async_to_raw_response_wrapper(
-                threat_events.bulk_create_relationships,  # pyright: ignore[reportDeprecated],
-            )
         )
         self.edit = async_to_raw_response_wrapper(
             threat_events.edit,
@@ -1322,11 +1228,6 @@ class ThreatEventsResourceWithStreamingResponse:
         self.bulk_create = to_streamed_response_wrapper(
             threat_events.bulk_create,
         )
-        self.bulk_create_relationships = (  # pyright: ignore[reportDeprecated]
-            to_streamed_response_wrapper(
-                threat_events.bulk_create_relationships,  # pyright: ignore[reportDeprecated],
-            )
-        )
         self.edit = to_streamed_response_wrapper(
             threat_events.edit,
         )
@@ -1409,11 +1310,6 @@ class AsyncThreatEventsResourceWithStreamingResponse:
         )
         self.bulk_create = async_to_streamed_response_wrapper(
             threat_events.bulk_create,
-        )
-        self.bulk_create_relationships = (  # pyright: ignore[reportDeprecated]
-            async_to_streamed_response_wrapper(
-                threat_events.bulk_create_relationships,  # pyright: ignore[reportDeprecated],
-            )
         )
         self.edit = async_to_streamed_response_wrapper(
             threat_events.edit,

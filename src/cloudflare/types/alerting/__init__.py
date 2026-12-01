@@ -7,9 +7,11 @@ from .history import History as History
 from .mechanism import Mechanism as Mechanism
 from .policy_filter import PolicyFilter as PolicyFilter
 from .mechanism_param import MechanismParam as MechanismParam
+from .policy_test_params import PolicyTestParams as PolicyTestParams
 from .history_list_params import HistoryListParams as HistoryListParams
 from .policy_filter_param import PolicyFilterParam as PolicyFilterParam
 from .policy_create_params import PolicyCreateParams as PolicyCreateParams
+from .policy_test_response import PolicyTestResponse as PolicyTestResponse
 from .policy_update_params import PolicyUpdateParams as PolicyUpdateParams
 from .silence_get_response import SilenceGetResponse as SilenceGetResponse
 from .silence_create_params import SilenceCreateParams as SilenceCreateParams

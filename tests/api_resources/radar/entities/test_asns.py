@@ -153,6 +153,7 @@ class TestASNs:
         asn = client.radar.entities.asns.get(
             asn=174,
             format="JSON",
+            include_confidence_level=True,
         )
         assert_matches_type(ASNGetResponse, asn, path=["response"])
 
@@ -393,6 +394,7 @@ class TestAsyncASNs:
         asn = await async_client.radar.entities.asns.get(
             asn=174,
             format="JSON",
+            include_confidence_level=True,
         )
         assert_matches_type(ASNGetResponse, asn, path=["response"])
 

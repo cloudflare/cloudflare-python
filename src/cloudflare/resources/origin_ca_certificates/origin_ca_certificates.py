@@ -56,6 +56,7 @@ class OriginCACertificatesResource(SyncAPIResource):
         hostnames: SequenceNotStr[str],
         request_type: CertificateRequestType,
         requested_validity: RequestValidity | Omit = omit,
+        zone_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -65,8 +66,10 @@ class OriginCACertificatesResource(SyncAPIResource):
     ) -> Optional[OriginCACertificate]:
         """Create an Origin CA certificate.
 
-        You can use an Origin CA Key as your User
-        Service Key or an API token when calling this endpoint ([see above](#requests)).
+        For `keyless-certificate` requests, `zone_id`
+        is required and the response contains only `id`, `certificate`, and
+        `expires_on`. You can use an Origin CA Key as your User Service Key or an API
+        token when calling this endpoint ([see above](#requests)).
 
         Args:
           csr: The Certificate Signing Request (CSR). Must be newline-encoded.
@@ -85,6 +88,9 @@ class OriginCACertificatesResource(SyncAPIResource):
 
           requested_validity: The number of days for which the certificate should be valid.
 
+          zone_id: Identifier of the zone whose keyless servers the certificate is for. Required
+              when `request_type` is `keyless-certificate`; ignored otherwise.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -101,6 +107,7 @@ class OriginCACertificatesResource(SyncAPIResource):
                     "hostnames": hostnames,
                     "request_type": request_type,
                     "requested_validity": requested_validity,
+                    "zone_id": zone_id,
                 },
                 origin_ca_certificate_create_params.OriginCACertificateCreateParams,
             ),
@@ -118,8 +125,6 @@ class OriginCACertificatesResource(SyncAPIResource):
         self,
         *,
         zone_id: str,
-        limit: int | Omit = omit,
-        offset: int | Omit = omit,
         page: float | Omit = omit,
         per_page: float | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -131,16 +136,12 @@ class OriginCACertificatesResource(SyncAPIResource):
     ) -> SyncV4PagePaginationArray[OriginCACertificate]:
         """List all existing Origin CA certificates for a given zone.
 
-        You can use an Origin
-        CA Key as your User Service Key or an API token when calling this endpoint
-        ([see above](#requests)).
+        Revoked certificates
+        are not included. You can use an Origin CA Key as your User Service Key or an
+        API token when calling this endpoint ([see above](#requests)).
 
         Args:
           zone_id: Identifier.
-
-          limit: Limit to the number of records returned.
-
-          offset: Offset the results.
 
           page: Page number of paginated results.
 
@@ -165,8 +166,6 @@ class OriginCACertificatesResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "zone_id": zone_id,
-                        "limit": limit,
-                        "offset": offset,
                         "page": page,
                         "per_page": per_page,
                     },
@@ -290,6 +289,7 @@ class AsyncOriginCACertificatesResource(AsyncAPIResource):
         hostnames: SequenceNotStr[str],
         request_type: CertificateRequestType,
         requested_validity: RequestValidity | Omit = omit,
+        zone_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -299,8 +299,10 @@ class AsyncOriginCACertificatesResource(AsyncAPIResource):
     ) -> Optional[OriginCACertificate]:
         """Create an Origin CA certificate.
 
-        You can use an Origin CA Key as your User
-        Service Key or an API token when calling this endpoint ([see above](#requests)).
+        For `keyless-certificate` requests, `zone_id`
+        is required and the response contains only `id`, `certificate`, and
+        `expires_on`. You can use an Origin CA Key as your User Service Key or an API
+        token when calling this endpoint ([see above](#requests)).
 
         Args:
           csr: The Certificate Signing Request (CSR). Must be newline-encoded.
@@ -319,6 +321,9 @@ class AsyncOriginCACertificatesResource(AsyncAPIResource):
 
           requested_validity: The number of days for which the certificate should be valid.
 
+          zone_id: Identifier of the zone whose keyless servers the certificate is for. Required
+              when `request_type` is `keyless-certificate`; ignored otherwise.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -335,6 +340,7 @@ class AsyncOriginCACertificatesResource(AsyncAPIResource):
                     "hostnames": hostnames,
                     "request_type": request_type,
                     "requested_validity": requested_validity,
+                    "zone_id": zone_id,
                 },
                 origin_ca_certificate_create_params.OriginCACertificateCreateParams,
             ),
@@ -352,8 +358,6 @@ class AsyncOriginCACertificatesResource(AsyncAPIResource):
         self,
         *,
         zone_id: str,
-        limit: int | Omit = omit,
-        offset: int | Omit = omit,
         page: float | Omit = omit,
         per_page: float | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -365,16 +369,12 @@ class AsyncOriginCACertificatesResource(AsyncAPIResource):
     ) -> AsyncPaginator[OriginCACertificate, AsyncV4PagePaginationArray[OriginCACertificate]]:
         """List all existing Origin CA certificates for a given zone.
 
-        You can use an Origin
-        CA Key as your User Service Key or an API token when calling this endpoint
-        ([see above](#requests)).
+        Revoked certificates
+        are not included. You can use an Origin CA Key as your User Service Key or an
+        API token when calling this endpoint ([see above](#requests)).
 
         Args:
           zone_id: Identifier.
-
-          limit: Limit to the number of records returned.
-
-          offset: Offset the results.
 
           page: Page number of paginated results.
 
@@ -399,8 +399,6 @@ class AsyncOriginCACertificatesResource(AsyncAPIResource):
                 query=maybe_transform(
                     {
                         "zone_id": zone_id,
-                        "limit": limit,
-                        "offset": offset,
                         "page": page,
                         "per_page": per_page,
                     },

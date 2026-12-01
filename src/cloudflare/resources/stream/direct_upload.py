@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Type, Union, Optional, cast
 from datetime import datetime
+from typing_extensions import Literal
 
 import httpx
 
@@ -53,6 +54,7 @@ class DirectUploadResource(SyncAPIResource):
         max_duration_seconds: int,
         allowed_origins: SequenceNotStr[AllowedOrigins] | Omit = omit,
         creator: str | Omit = omit,
+        encoding_mode: Literal["default", "previewFirst"] | Omit = omit,
         expiry: Union[str, datetime] | Omit = omit,
         meta: object | Omit = omit,
         require_signed_urls: bool | Omit = omit,
@@ -69,7 +71,8 @@ class DirectUploadResource(SyncAPIResource):
     ) -> Optional[DirectUploadCreateResponse]:
         """
         Creates a direct upload endpoint that allows an end-user to upload a video
-        without an API key.
+        without an API key. `encodingMode` is fixed when the upload URL is created and
+        cannot be changed when the generated URL is used.
 
         Args:
           account_id: The account identifier tag.
@@ -84,6 +87,10 @@ class DirectUploadResource(SyncAPIResource):
               viewed on any origin.
 
           creator: A user-defined identifier for the media creator.
+
+          encoding_mode: Specifies whether to generate a preview rendition before the standard encoding
+              ladder. `default` generates only the standard encoding ladder. `previewFirst`
+              generates a preview rendition first.
 
           expiry: The date and time after upload when videos will not be accepted.
 
@@ -122,6 +129,7 @@ class DirectUploadResource(SyncAPIResource):
                     "max_duration_seconds": max_duration_seconds,
                     "allowed_origins": allowed_origins,
                     "creator": creator,
+                    "encoding_mode": encoding_mode,
                     "expiry": expiry,
                     "meta": meta,
                     "require_signed_urls": require_signed_urls,
@@ -169,6 +177,7 @@ class AsyncDirectUploadResource(AsyncAPIResource):
         max_duration_seconds: int,
         allowed_origins: SequenceNotStr[AllowedOrigins] | Omit = omit,
         creator: str | Omit = omit,
+        encoding_mode: Literal["default", "previewFirst"] | Omit = omit,
         expiry: Union[str, datetime] | Omit = omit,
         meta: object | Omit = omit,
         require_signed_urls: bool | Omit = omit,
@@ -185,7 +194,8 @@ class AsyncDirectUploadResource(AsyncAPIResource):
     ) -> Optional[DirectUploadCreateResponse]:
         """
         Creates a direct upload endpoint that allows an end-user to upload a video
-        without an API key.
+        without an API key. `encodingMode` is fixed when the upload URL is created and
+        cannot be changed when the generated URL is used.
 
         Args:
           account_id: The account identifier tag.
@@ -200,6 +210,10 @@ class AsyncDirectUploadResource(AsyncAPIResource):
               viewed on any origin.
 
           creator: A user-defined identifier for the media creator.
+
+          encoding_mode: Specifies whether to generate a preview rendition before the standard encoding
+              ladder. `default` generates only the standard encoding ladder. `previewFirst`
+              generates a preview rendition first.
 
           expiry: The date and time after upload when videos will not be accepted.
 
@@ -238,6 +252,7 @@ class AsyncDirectUploadResource(AsyncAPIResource):
                     "max_duration_seconds": max_duration_seconds,
                     "allowed_origins": allowed_origins,
                     "creator": creator,
+                    "encoding_mode": encoding_mode,
                     "expiry": expiry,
                     "meta": meta,
                     "require_signed_urls": require_signed_urls,

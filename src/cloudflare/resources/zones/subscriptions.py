@@ -61,8 +61,10 @@ class SubscriptionsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SubscriptionCreateResponse:
-        """
-        Create a zone subscription, either plan or add-ons.
+        """Create a zone subscription, either plan or add-ons.
+
+        Requesting the `free` rate
+        plan does not create a subscription.
 
         Args:
           zone_id: Identifier
@@ -113,8 +115,11 @@ class SubscriptionsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SubscriptionUpdateResponse:
-        """
-        Updates zone subscriptions, either plan or add-ons.
+        """Updates zone subscriptions, either plan or add-ons.
+
+        Updating to the `free` rate
+        plan downgrades the zone to the Free plan, after which the zone has no zone
+        subscription.
 
         Args:
           zone_id: Identifier
@@ -163,8 +168,10 @@ class SubscriptionsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SubscriptionGetResponse:
-        """
-        Lists zone subscription details.
+        """Lists zone subscription details.
+
+        Zones on the Free plan normally have no zone
+        subscription, so this returns 404 with error code 1207.
 
         Args:
           zone_id: Identifier
@@ -225,8 +232,10 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SubscriptionCreateResponse:
-        """
-        Create a zone subscription, either plan or add-ons.
+        """Create a zone subscription, either plan or add-ons.
+
+        Requesting the `free` rate
+        plan does not create a subscription.
 
         Args:
           zone_id: Identifier
@@ -277,8 +286,11 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SubscriptionUpdateResponse:
-        """
-        Updates zone subscriptions, either plan or add-ons.
+        """Updates zone subscriptions, either plan or add-ons.
+
+        Updating to the `free` rate
+        plan downgrades the zone to the Free plan, after which the zone has no zone
+        subscription.
 
         Args:
           zone_id: Identifier
@@ -327,8 +339,10 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SubscriptionGetResponse:
-        """
-        Lists zone subscription details.
+        """Lists zone subscription details.
+
+        Zones on the Free plan normally have no zone
+        subscription, so this returns 404 with error code 1207.
 
         Args:
           zone_id: Identifier

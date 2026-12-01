@@ -36,6 +36,7 @@ from .domain_joined_input import DomainJoinedInput as DomainJoinedInput
 from .setting_edit_params import SettingEditParams as SettingEditParams
 from .workspace_one_input import WorkspaceOneInput as WorkspaceOneInput
 from .device_list_response import DeviceListResponse as DeviceListResponse
+from .device_update_params import DeviceUpdateParams as DeviceUpdateParams
 from .dex_test_list_params import DEXTestListParams as DEXTestListParams
 from .firewall_input_param import FirewallInputParam as FirewallInputParam
 from .revoke_create_params import RevokeCreateParams as RevokeCreateParams
@@ -49,6 +50,7 @@ from .posture_create_params import PostureCreateParams as PostureCreateParams
 from .posture_update_params import PostureUpdateParams as PostureUpdateParams
 from .sentinelone_s2s_input import SentineloneS2sInput as SentineloneS2sInput
 from .setting_update_params import SettingUpdateParams as SettingUpdateParams
+from .device_update_response import DeviceUpdateResponse as DeviceUpdateResponse
 from .dex_test_create_params import DEXTestCreateParams as DEXTestCreateParams
 from .dex_test_update_params import DEXTestUpdateParams as DEXTestUpdateParams
 from .ip_profile_list_params import IPProfileListParams as IPProfileListParams
@@ -79,13 +81,16 @@ from .registration_revoke_params import RegistrationRevokeParams as Registration
 from .split_tunnel_exclude_param import SplitTunnelExcludeParam as SplitTunnelExcludeParam
 from .split_tunnel_include_param import SplitTunnelIncludeParam as SplitTunnelIncludeParam
 from .disk_encryption_input_param import DiskEncryptionInputParam as DiskEncryptionInputParam
+from .override_code_create_params import OverrideCodeCreateParams as OverrideCodeCreateParams
 from .override_code_list_response import OverrideCodeListResponse as OverrideCodeListResponse
 from .sentinelone_s2s_input_param import SentineloneS2sInputParam as SentineloneS2sInputParam
 from .deployment_group_edit_params import DeploymentGroupEditParams as DeploymentGroupEditParams
 from .deployment_group_list_params import DeploymentGroupListParams as DeploymentGroupListParams
 from .registration_unrevoke_params import RegistrationUnrevokeParams as RegistrationUnrevokeParams
 from .unique_client_id_input_param import UniqueClientIDInputParam as UniqueClientIDInputParam
+from .override_code_create_response import OverrideCodeCreateResponse as OverrideCodeCreateResponse
 from .client_certificate_input_param import ClientCertificateInputParam as ClientCertificateInputParam
 from .deployment_group_create_params import DeploymentGroupCreateParams as DeploymentGroupCreateParams
+from .deployment_group_list_response import DeploymentGroupListResponse as DeploymentGroupListResponse
 from .registration_bulk_delete_params import RegistrationBulkDeleteParams as RegistrationBulkDeleteParams
 from .deployment_group_delete_response import DeploymentGroupDeleteResponse as DeploymentGroupDeleteResponse

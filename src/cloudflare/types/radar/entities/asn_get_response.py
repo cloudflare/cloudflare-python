@@ -1,6 +1,7 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
 from typing import List, Optional
+from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
 
@@ -28,6 +29,14 @@ class ASNEstimatedUsers(BaseModel):
 class ASNRelated(BaseModel):
     asn: int
 
+    category: Optional[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION"]] = None
+    """
+    Inferred network type of the AS: `ACCESS_ISP` (networks connecting end users,
+    plus transit), `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs) or
+    `ORGANIZATION` (enterprises, universities, governments, banks and IXP route
+    servers). `null` when the AS is not classified.
+    """
+
     name: str
 
     aka: Optional[str] = None
@@ -39,7 +48,13 @@ class ASNRelated(BaseModel):
 class ASN(BaseModel):
     asn: int
 
-    confidence_level: int = FieldInfo(alias="confidenceLevel")
+    category: Optional[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION"]] = None
+    """
+    Inferred network type of the AS: `ACCESS_ISP` (networks connecting end users,
+    plus transit), `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs) or
+    `ORGANIZATION` (enterprises, universities, governments, banks and IXP route
+    servers). `null` when the AS is not classified.
+    """
 
     country: str
 
@@ -59,6 +74,9 @@ class ASN(BaseModel):
     website: str
 
     aka: Optional[str] = None
+
+    confidence_level: Optional[int] = FieldInfo(alias="confidenceLevel", default=None)
+    """Omitted when `includeConfidenceLevel` is `false`."""
 
 
 class ASNGetResponse(BaseModel):

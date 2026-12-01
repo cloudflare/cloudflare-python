@@ -21,6 +21,7 @@ __all__ = [
     "ResourceTaggingTaggedResourceObjectAlertingPolicy",
     "ResourceTaggingTaggedResourceObjectAlertingWebhook",
     "ResourceTaggingTaggedResourceObjectAPIGatewayOperation",
+    "ResourceTaggingTaggedResourceObjectAppLibraryApplication",
     "ResourceTaggingTaggedResourceObjectCloudflaredTunnel",
     "ResourceTaggingTaggedResourceObjectCustomCertificate",
     "ResourceTaggingTaggedResourceObjectCustomHostname",
@@ -523,6 +524,45 @@ class ResourceTaggingTaggedResourceObjectAPIGatewayOperation(BaseModel):
 
     zone_id: str
     """Zone ID is required only for zone-level resources"""
+
+    tags_updated_at: Optional[datetime] = None
+    """
+    Monotonic version of the resource's tags: the timestamp assigned when the tags
+    were last written. Returned by read endpoints, by 2PC prepare (the version that
+    will be assigned on commit, unless a concurrent write lands first, in which case
+    a newer version is assigned), and by 2PC commit (the authoritative committed
+    version). Omitted for untagged resources and delete commits: a deleted resource
+    has no current version, and deletions are ordered by event order rather than by
+    version.
+    """
+
+
+class ResourceTaggingTaggedResourceObjectAppLibraryApplication(BaseModel):
+    """Response for app_library_application resources"""
+
+    id: str
+    """Identifies the unique resource."""
+
+    etag: str
+    """ETag identifier for optimistic concurrency control.
+
+    Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256
+    (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON
+    Canonicalization Scheme). Clients should treat ETags as opaque strings and pass
+    them back via the If-Match header on write operations.
+    """
+
+    name: str
+    """Human-readable name of the resource."""
+
+    tags: Dict[str, str]
+    """Contains key-value pairs of tags.
+
+    Keys may contain at most 256 characters. Values may contain at most 1024
+    characters and may be empty for key-only tags.
+    """
+
+    type: Literal["app_library_application"]
 
     tags_updated_at: Optional[datetime] = None
     """
@@ -1929,6 +1969,7 @@ AccountTagUpdateResponse: TypeAlias = Annotated[
         ResourceTaggingTaggedResourceObjectAlertingPolicy,
         ResourceTaggingTaggedResourceObjectAlertingWebhook,
         ResourceTaggingTaggedResourceObjectAPIGatewayOperation,
+        ResourceTaggingTaggedResourceObjectAppLibraryApplication,
         ResourceTaggingTaggedResourceObjectCloudflaredTunnel,
         ResourceTaggingTaggedResourceObjectCustomCertificate,
         ResourceTaggingTaggedResourceObjectCustomHostname,

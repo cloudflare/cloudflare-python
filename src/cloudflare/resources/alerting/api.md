@@ -91,16 +91,31 @@ from cloudflare.types.alerting import (
     PolicyCreateResponse,
     PolicyUpdateResponse,
     PolicyDeleteResponse,
+    PolicyTestResponse,
 )
 ```
 
 Methods:
 
-- <code title="post /accounts/{account_id}/alerting/v3/policies">client.alerting.policies.<a href="./src/cloudflare/resources/alerting/policies.py">create</a>(\*, account_id, \*\*<a href="src/cloudflare/types/alerting/policy_create_params.py">params</a>) -> <a href="./src/cloudflare/types/alerting/policy_create_response.py">Optional[PolicyCreateResponse]</a></code>
-- <code title="put /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/cloudflare/resources/alerting/policies.py">update</a>(policy_id, \*, account_id, \*\*<a href="src/cloudflare/types/alerting/policy_update_params.py">params</a>) -> <a href="./src/cloudflare/types/alerting/policy_update_response.py">Optional[PolicyUpdateResponse]</a></code>
-- <code title="get /accounts/{account_id}/alerting/v3/policies">client.alerting.policies.<a href="./src/cloudflare/resources/alerting/policies.py">list</a>(\*, account_id) -> <a href="./src/cloudflare/types/alerting/policy.py">SyncSinglePage[Policy]</a></code>
-- <code title="delete /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/cloudflare/resources/alerting/policies.py">delete</a>(policy_id, \*, account_id) -> <a href="./src/cloudflare/types/alerting/policy_delete_response.py">PolicyDeleteResponse</a></code>
-- <code title="get /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/cloudflare/resources/alerting/policies.py">get</a>(policy_id, \*, account_id) -> <a href="./src/cloudflare/types/alerting/policy.py">Optional[Policy]</a></code>
+- <code title="post /accounts/{account_id}/alerting/v3/policies">client.alerting.policies.<a href="./src/cloudflare/resources/alerting/policies/policies.py">create</a>(\*, account_id, \*\*<a href="src/cloudflare/types/alerting/policy_create_params.py">params</a>) -> <a href="./src/cloudflare/types/alerting/policy_create_response.py">Optional[PolicyCreateResponse]</a></code>
+- <code title="put /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/cloudflare/resources/alerting/policies/policies.py">update</a>(policy_id, \*, account_id, \*\*<a href="src/cloudflare/types/alerting/policy_update_params.py">params</a>) -> <a href="./src/cloudflare/types/alerting/policy_update_response.py">Optional[PolicyUpdateResponse]</a></code>
+- <code title="get /accounts/{account_id}/alerting/v3/policies">client.alerting.policies.<a href="./src/cloudflare/resources/alerting/policies/policies.py">list</a>(\*, account_id) -> <a href="./src/cloudflare/types/alerting/policy.py">SyncSinglePage[Policy]</a></code>
+- <code title="delete /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/cloudflare/resources/alerting/policies/policies.py">delete</a>(policy_id, \*, account_id) -> <a href="./src/cloudflare/types/alerting/policy_delete_response.py">PolicyDeleteResponse</a></code>
+- <code title="get /accounts/{account_id}/alerting/v3/policies/{policy_id}">client.alerting.policies.<a href="./src/cloudflare/resources/alerting/policies/policies.py">get</a>(policy_id, \*, account_id) -> <a href="./src/cloudflare/types/alerting/policy.py">Optional[Policy]</a></code>
+- <code title="post /accounts/{account_id}/alerting/v3/policies/{policy_id}/test">client.alerting.policies.<a href="./src/cloudflare/resources/alerting/policies/policies.py">test</a>(policy_id, \*, account_id, \*\*<a href="src/cloudflare/types/alerting/policy_test_params.py">params</a>) -> <a href="./src/cloudflare/types/alerting/policy_test_response.py">PolicyTestResponse</a></code>
+
+### Email
+
+Types:
+
+```python
+from cloudflare.types.alerting.policies import EmailDetailsResponse, EmailUnsubscribeResponse
+```
+
+Methods:
+
+- <code title="get /accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe">client.alerting.policies.email.<a href="./src/cloudflare/resources/alerting/policies/email.py">details</a>(policy_id, \*, account_id, \*\*<a href="src/cloudflare/types/alerting/policies/email_details_params.py">params</a>) -> <a href="./src/cloudflare/types/alerting/policies/email_details_response.py">Optional[EmailDetailsResponse]</a></code>
+- <code title="post /accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe">client.alerting.policies.email.<a href="./src/cloudflare/resources/alerting/policies/email.py">unsubscribe</a>(policy_id, \*, account_id, \*\*<a href="src/cloudflare/types/alerting/policies/email_unsubscribe_params.py">params</a>) -> <a href="./src/cloudflare/types/alerting/policies/email_unsubscribe_response.py">Optional[EmailUnsubscribeResponse]</a></code>
 
 ## Silences
 

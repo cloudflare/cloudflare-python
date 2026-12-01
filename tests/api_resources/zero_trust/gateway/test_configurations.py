@@ -75,6 +75,12 @@ class TestConfigurations:
                 "inspection": {"mode": "static"},
                 "max_ttl_secs": 3600,
                 "protocol_detection": {"enabled": True},
+                "regions": {
+                    "wnam": {
+                        "tls_decrypt": {"enabled": True},
+                        "certificate": {"id": "d1b364c5-1311-466e-a194-f0e943e0799f"},
+                    }
+                },
                 "sandbox": {
                     "enabled": True,
                     "fallback_action": "allow",
@@ -169,6 +175,12 @@ class TestConfigurations:
                 "inspection": {"mode": "static"},
                 "max_ttl_secs": 3600,
                 "protocol_detection": {"enabled": True},
+                "regions": {
+                    "wnam": {
+                        "tls_decrypt": {"enabled": True},
+                        "certificate": {"id": "d1b364c5-1311-466e-a194-f0e943e0799f"},
+                    }
+                },
                 "sandbox": {
                     "enabled": True,
                     "fallback_action": "allow",
@@ -307,6 +319,12 @@ class TestAsyncConfigurations:
                 "inspection": {"mode": "static"},
                 "max_ttl_secs": 3600,
                 "protocol_detection": {"enabled": True},
+                "regions": {
+                    "wnam": {
+                        "tls_decrypt": {"enabled": True},
+                        "certificate": {"id": "d1b364c5-1311-466e-a194-f0e943e0799f"},
+                    }
+                },
                 "sandbox": {
                     "enabled": True,
                     "fallback_action": "allow",
@@ -401,6 +419,12 @@ class TestAsyncConfigurations:
                 "inspection": {"mode": "static"},
                 "max_ttl_secs": 3600,
                 "protocol_detection": {"enabled": True},
+                "regions": {
+                    "wnam": {
+                        "tls_decrypt": {"enabled": True},
+                        "certificate": {"id": "d1b364c5-1311-466e-a194-f0e943e0799f"},
+                    }
+                },
                 "sandbox": {
                     "enabled": True,
                     "fallback_action": "allow",

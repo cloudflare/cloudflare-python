@@ -50,6 +50,7 @@ class BotClassResource(SyncAPIResource):
         self,
         bot_class: Literal["LIKELY_AUTOMATED", "LIKELY_HUMAN"],
         *,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         browser_family: List[Literal["CHROME", "EDGE", "FIREFOX", "SAFARI"]] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
@@ -80,6 +81,14 @@ class BotClassResource(SyncAPIResource):
         Args:
           bot_class: Bot class. Refer to
               [Bot classes](https://developers.cloudflare.com/radar/concepts/bot-classes/).
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -162,6 +171,7 @@ class BotClassResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "as_category": as_category,
                         "asn": asn,
                         "browser_family": browser_family,
                         "continent": continent,
@@ -212,6 +222,7 @@ class AsyncBotClassResource(AsyncAPIResource):
         self,
         bot_class: Literal["LIKELY_AUTOMATED", "LIKELY_HUMAN"],
         *,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         browser_family: List[Literal["CHROME", "EDGE", "FIREFOX", "SAFARI"]] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
@@ -242,6 +253,14 @@ class AsyncBotClassResource(AsyncAPIResource):
         Args:
           bot_class: Bot class. Refer to
               [Bot classes](https://developers.cloudflare.com/radar/concepts/bot-classes/).
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -324,6 +343,7 @@ class AsyncBotClassResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "as_category": as_category,
                         "asn": asn,
                         "browser_family": browser_family,
                         "continent": continent,

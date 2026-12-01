@@ -23,7 +23,6 @@ class TestConfig:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             enabled=True,
             endpoint="/metrics",
-            hide_original_ip=True,
             measurement_id="GTM-P2F3N47Q",
         )
         assert_matches_type(Optional[Config], config, path=["response"])
@@ -34,8 +33,8 @@ class TestConfig:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             enabled=True,
             endpoint="/metrics",
-            hide_original_ip=True,
             measurement_id="GTM-P2F3N47Q",
+            hide_original_ip=True,
             set_up_tag=True,
         )
         assert_matches_type(Optional[Config], config, path=["response"])
@@ -46,7 +45,6 @@ class TestConfig:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             enabled=True,
             endpoint="/metrics",
-            hide_original_ip=True,
             measurement_id="GTM-P2F3N47Q",
         )
 
@@ -61,7 +59,6 @@ class TestConfig:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             enabled=True,
             endpoint="/metrics",
-            hide_original_ip=True,
             measurement_id="GTM-P2F3N47Q",
         ) as response:
             assert not response.is_closed
@@ -79,7 +76,6 @@ class TestConfig:
                 zone_id="",
                 enabled=True,
                 endpoint="/metrics",
-                hide_original_ip=True,
                 measurement_id="GTM-P2F3N47Q",
             )
 
@@ -133,7 +129,6 @@ class TestAsyncConfig:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             enabled=True,
             endpoint="/metrics",
-            hide_original_ip=True,
             measurement_id="GTM-P2F3N47Q",
         )
         assert_matches_type(Optional[Config], config, path=["response"])
@@ -144,8 +139,8 @@ class TestAsyncConfig:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             enabled=True,
             endpoint="/metrics",
-            hide_original_ip=True,
             measurement_id="GTM-P2F3N47Q",
+            hide_original_ip=True,
             set_up_tag=True,
         )
         assert_matches_type(Optional[Config], config, path=["response"])
@@ -156,7 +151,6 @@ class TestAsyncConfig:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             enabled=True,
             endpoint="/metrics",
-            hide_original_ip=True,
             measurement_id="GTM-P2F3N47Q",
         )
 
@@ -171,7 +165,6 @@ class TestAsyncConfig:
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
             enabled=True,
             endpoint="/metrics",
-            hide_original_ip=True,
             measurement_id="GTM-P2F3N47Q",
         ) as response:
             assert not response.is_closed
@@ -189,7 +182,6 @@ class TestAsyncConfig:
                 zone_id="",
                 enabled=True,
                 endpoint="/metrics",
-                hide_original_ip=True,
                 measurement_id="GTM-P2F3N47Q",
             )
 

@@ -76,6 +76,7 @@ class TestConfig:
             debug_key="debugKey",
             settings={
                 "auto_inject_script": True,
+                "bot_score_threshold": 0,
                 "context_enricher": {
                     "escaped_worker_name": "escapedWorkerName",
                     "worker_tag": "workerTag",
@@ -462,6 +463,7 @@ class TestAsyncConfig:
             debug_key="debugKey",
             settings={
                 "auto_inject_script": True,
+                "bot_score_threshold": 0,
                 "context_enricher": {
                     "escaped_worker_name": "escapedWorkerName",
                     "worker_tag": "workerTag",

@@ -29,6 +29,7 @@ class TestBotClass:
     def test_method_get_with_all_params(self, client: Cloudflare) -> None:
         bot_class = client.radar.http.ases.bot_class.get(
             bot_class="LIKELY_AUTOMATED",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             browser_family=["CHROME"],
             continent=["string"],
@@ -90,6 +91,7 @@ class TestAsyncBotClass:
     async def test_method_get_with_all_params(self, async_client: AsyncCloudflare) -> None:
         bot_class = await async_client.radar.http.ases.bot_class.get(
             bot_class="LIKELY_AUTOMATED",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             browser_family=["CHROME"],
             continent=["string"],

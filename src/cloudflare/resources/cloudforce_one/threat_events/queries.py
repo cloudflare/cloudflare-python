@@ -73,7 +73,8 @@ class QueriesResource(SyncAPIResource):
 
           query_json: JSON string containing the query parameters
 
-          alert_enabled: Deprecated and ignored: saved-query alerting and rules were removed.
+          alert_enabled: Send an hourly notification when new events match this saved view. Receive it by
+              adding the view to a Threat Events saved query notification policy.
 
           alert_rollup_enabled: Deprecated and ignored: saved-query alerting and rules were removed.
 
@@ -214,7 +215,8 @@ class QueriesResource(SyncAPIResource):
 
           query_id: Event query ID
 
-          alert_enabled: Deprecated and ignored: saved-query alerting and rules were removed.
+          alert_enabled: Send an hourly notification when new events match this saved view. Receive it by
+              adding the view to a Threat Events saved query notification policy.
 
           alert_rollup_enabled: Deprecated and ignored: saved-query alerting and rules were removed.
 
@@ -351,7 +353,8 @@ class AsyncQueriesResource(AsyncAPIResource):
 
           query_json: JSON string containing the query parameters
 
-          alert_enabled: Deprecated and ignored: saved-query alerting and rules were removed.
+          alert_enabled: Send an hourly notification when new events match this saved view. Receive it by
+              adding the view to a Threat Events saved query notification policy.
 
           alert_rollup_enabled: Deprecated and ignored: saved-query alerting and rules were removed.
 
@@ -492,7 +495,8 @@ class AsyncQueriesResource(AsyncAPIResource):
 
           query_id: Event query ID
 
-          alert_enabled: Deprecated and ignored: saved-query alerting and rules were removed.
+          alert_enabled: Send an hourly notification when new events match this saved view. Receive it by
+              adding the view to a Threat Events saved query notification policy.
 
           alert_rollup_enabled: Deprecated and ignored: saved-query alerting and rules were removed.
 

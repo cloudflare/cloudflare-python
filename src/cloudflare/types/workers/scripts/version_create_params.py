@@ -55,6 +55,7 @@ __all__ = [
     "MetadataBindingWorkersBindingKindWasmModule",
     "MetadataBindingWorkersBindingKindVPCService",
     "MetadataBindingWorkersBindingKindVPCNetwork",
+    "MetadataBindingWorkersBindingKindWorkerLoader",
     "MetadataCacheOptions",
     "MetadataExports",
     "MetadataExportsWorkersWorkerExport",
@@ -732,6 +733,14 @@ class MetadataBindingWorkersBindingKindVPCNetwork(TypedDict, total=False):
     """UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id."""
 
 
+class MetadataBindingWorkersBindingKindWorkerLoader(TypedDict, total=False):
+    name: Required[str]
+    """A JavaScript variable name for the binding."""
+
+    type: Required[Literal["worker_loader"]]
+    """The kind of resource that the binding provides."""
+
+
 MetadataBinding: TypeAlias = Union[
     MetadataBindingWorkersBindingKindAI,
     MetadataBindingWorkersBindingKindAISearch,
@@ -771,6 +780,7 @@ MetadataBinding: TypeAlias = Union[
     MetadataBindingWorkersBindingKindWasmModule,
     MetadataBindingWorkersBindingKindVPCService,
     MetadataBindingWorkersBindingKindVPCNetwork,
+    MetadataBindingWorkersBindingKindWorkerLoader,
 ]
 
 

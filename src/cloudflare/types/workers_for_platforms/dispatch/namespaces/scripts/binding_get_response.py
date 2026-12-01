@@ -52,6 +52,7 @@ __all__ = [
     "WorkersBindingKindWasmModule",
     "WorkersBindingKindVPCService",
     "WorkersBindingKindVPCNetwork",
+    "WorkersBindingKindWorkerLoader",
 ]
 
 
@@ -636,6 +637,14 @@ class WorkersBindingKindVPCNetwork(BaseModel):
     """UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id."""
 
 
+class WorkersBindingKindWorkerLoader(BaseModel):
+    name: str
+    """A JavaScript variable name for the binding."""
+
+    type: Literal["worker_loader"]
+    """The kind of resource that the binding provides."""
+
+
 BindingGetResponse: TypeAlias = Annotated[
     Union[
         WorkersBindingKindAI,
@@ -676,6 +685,7 @@ BindingGetResponse: TypeAlias = Annotated[
         WorkersBindingKindWasmModule,
         WorkersBindingKindVPCService,
         WorkersBindingKindVPCNetwork,
+        WorkersBindingKindWorkerLoader,
     ],
     PropertyInfo(discriminator="type"),
 ]

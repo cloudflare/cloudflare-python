@@ -245,6 +245,9 @@ class Permissions(TypedDict, total=False):
 
     can_edit_display_name: bool
 
+    can_edit_meeting_title: bool
+    """Allows renaming the meeting for the current session"""
+
     can_livestream: bool
 
     can_record: bool

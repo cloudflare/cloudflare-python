@@ -19,7 +19,10 @@ class RuleCreateParams(TypedDict, total=False):
     """List actions patterns."""
 
     matchers: Required[Iterable[MatcherParam]]
-    """Matching patterns to forward to your actions."""
+    """Matching patterns to forward to your actions.
+
+    Creating or updating a rule requires exactly one matcher.
+    """
 
     enabled: Literal[True, False]
     """Routing rule status."""

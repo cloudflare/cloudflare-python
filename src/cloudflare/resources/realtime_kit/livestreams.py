@@ -25,7 +25,9 @@ from ...types.realtime_kit import (
     livestream_start_livestreaming_a_meeting_params,
     livestream_get_livestream_analytics_daywise_params,
     livestream_get_livestream_analytics_complete_params,
+    livestream_get_livestream_sessions_for_session_params,
     livestream_get_livestream_session_for_livestream_id_params,
+    livestream_get_livestream_session_details_for_meeting_params,
 )
 from ...types.realtime_kit.livestream_get_org_analytics_response import LivestreamGetOrgAnalyticsResponse
 from ...types.realtime_kit.livestream_get_all_livestreams_response import LivestreamGetAllLivestreamsResponse
@@ -44,11 +46,17 @@ from ...types.realtime_kit.livestream_get_livestream_analytics_daywise_response 
 from ...types.realtime_kit.livestream_get_livestream_analytics_complete_response import (
     LivestreamGetLivestreamAnalyticsCompleteResponse,
 )
+from ...types.realtime_kit.livestream_get_livestream_sessions_for_session_response import (
+    LivestreamGetLivestreamSessionsForSessionResponse,
+)
 from ...types.realtime_kit.livestream_get_active_livestreams_for_livestream_id_response import (
     LivestreamGetActiveLivestreamsForLivestreamIDResponse,
 )
 from ...types.realtime_kit.livestream_get_livestream_session_for_livestream_id_response import (
     LivestreamGetLivestreamSessionForLivestreamIDResponse,
+)
+from ...types.realtime_kit.livestream_get_livestream_session_details_for_meeting_response import (
+    LivestreamGetLivestreamSessionDetailsForMeetingResponse,
 )
 from ...types.realtime_kit.livestream_get_livestream_session_details_for_session_id_response import (
     LivestreamGetLivestreamSessionDetailsForSessionIDResponse,
@@ -341,6 +349,72 @@ class LivestreamsResource(SyncAPIResource):
             cast_to=LivestreamGetLivestreamAnalyticsDaywiseResponse,
         )
 
+    def get_livestream_session_details_for_meeting(
+        self,
+        meeting_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        page_no: int | Omit = omit,
+        per_page: int | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> LivestreamGetLivestreamSessionDetailsForMeetingResponse:
+        """Returns livestream session details for the given meeting ID.
+
+        Retreive the
+        meeting ID using the `Create a meeting` API.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          page_no: The page number from which you want your page search results to be displayed.
+
+          per_page: Number of results per page.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not meeting_id:
+            raise ValueError(f"Expected a non-empty value for `meeting_id` but received {meeting_id!r}")
+        return self._get(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/livestream",
+                account_id=account_id,
+                app_id=app_id,
+                meeting_id=meeting_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page_no": page_no,
+                        "per_page": per_page,
+                    },
+                    livestream_get_livestream_session_details_for_meeting_params.LivestreamGetLivestreamSessionDetailsForMeetingParams,
+                ),
+            ),
+            cast_to=LivestreamGetLivestreamSessionDetailsForMeetingResponse,
+        )
+
     def get_livestream_session_details_for_session_id(
         self,
         livestream_session_id: str,
@@ -457,6 +531,72 @@ class LivestreamsResource(SyncAPIResource):
                 ),
             ),
             cast_to=LivestreamGetLivestreamSessionForLivestreamIDResponse,
+        )
+
+    def get_livestream_sessions_for_session(
+        self,
+        session_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        page_no: float | Omit = omit,
+        per_page: float | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> LivestreamGetLivestreamSessionsForSessionResponse:
+        """Returns livestream session details for the given session ID.
+
+        Retreive the
+        session ID using the `Fetch all sessions of an App` API.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          page_no: The page number from which you want your page search results to be displayed.
+
+          per_page: Number of results per page.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not session_id:
+            raise ValueError(f"Expected a non-empty value for `session_id` but received {session_id!r}")
+        return self._get(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/livestream-sessions",
+                account_id=account_id,
+                app_id=app_id,
+                session_id=session_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page_no": page_no,
+                        "per_page": per_page,
+                    },
+                    livestream_get_livestream_sessions_for_session_params.LivestreamGetLivestreamSessionsForSessionParams,
+                ),
+            ),
+            cast_to=LivestreamGetLivestreamSessionsForSessionResponse,
         )
 
     def get_meeting_active_livestreams(
@@ -960,6 +1100,72 @@ class AsyncLivestreamsResource(AsyncAPIResource):
             cast_to=LivestreamGetLivestreamAnalyticsDaywiseResponse,
         )
 
+    async def get_livestream_session_details_for_meeting(
+        self,
+        meeting_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        page_no: int | Omit = omit,
+        per_page: int | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> LivestreamGetLivestreamSessionDetailsForMeetingResponse:
+        """Returns livestream session details for the given meeting ID.
+
+        Retreive the
+        meeting ID using the `Create a meeting` API.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          page_no: The page number from which you want your page search results to be displayed.
+
+          per_page: Number of results per page.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not meeting_id:
+            raise ValueError(f"Expected a non-empty value for `meeting_id` but received {meeting_id!r}")
+        return await self._get(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/livestream",
+                account_id=account_id,
+                app_id=app_id,
+                meeting_id=meeting_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "page_no": page_no,
+                        "per_page": per_page,
+                    },
+                    livestream_get_livestream_session_details_for_meeting_params.LivestreamGetLivestreamSessionDetailsForMeetingParams,
+                ),
+            ),
+            cast_to=LivestreamGetLivestreamSessionDetailsForMeetingResponse,
+        )
+
     async def get_livestream_session_details_for_session_id(
         self,
         livestream_session_id: str,
@@ -1076,6 +1282,72 @@ class AsyncLivestreamsResource(AsyncAPIResource):
                 ),
             ),
             cast_to=LivestreamGetLivestreamSessionForLivestreamIDResponse,
+        )
+
+    async def get_livestream_sessions_for_session(
+        self,
+        session_id: str,
+        *,
+        account_id: str,
+        app_id: str,
+        page_no: float | Omit = omit,
+        per_page: float | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> LivestreamGetLivestreamSessionsForSessionResponse:
+        """Returns livestream session details for the given session ID.
+
+        Retreive the
+        session ID using the `Fetch all sessions of an App` API.
+
+        Args:
+          account_id: The account identifier tag.
+
+          app_id: The app identifier tag.
+
+          page_no: The page number from which you want your page search results to be displayed.
+
+          per_page: Number of results per page.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not app_id:
+            raise ValueError(f"Expected a non-empty value for `app_id` but received {app_id!r}")
+        if not session_id:
+            raise ValueError(f"Expected a non-empty value for `session_id` but received {session_id!r}")
+        return await self._get(
+            path_template(
+                "/accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/livestream-sessions",
+                account_id=account_id,
+                app_id=app_id,
+                session_id=session_id,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "page_no": page_no,
+                        "per_page": per_page,
+                    },
+                    livestream_get_livestream_sessions_for_session_params.LivestreamGetLivestreamSessionsForSessionParams,
+                ),
+            ),
+            cast_to=LivestreamGetLivestreamSessionsForSessionResponse,
         )
 
     async def get_meeting_active_livestreams(
@@ -1311,11 +1583,17 @@ class LivestreamsResourceWithRawResponse:
         self.get_livestream_analytics_daywise = to_raw_response_wrapper(
             livestreams.get_livestream_analytics_daywise,
         )
+        self.get_livestream_session_details_for_meeting = to_raw_response_wrapper(
+            livestreams.get_livestream_session_details_for_meeting,
+        )
         self.get_livestream_session_details_for_session_id = to_raw_response_wrapper(
             livestreams.get_livestream_session_details_for_session_id,
         )
         self.get_livestream_session_for_livestream_id = to_raw_response_wrapper(
             livestreams.get_livestream_session_for_livestream_id,
+        )
+        self.get_livestream_sessions_for_session = to_raw_response_wrapper(
+            livestreams.get_livestream_sessions_for_session,
         )
         self.get_meeting_active_livestreams = to_raw_response_wrapper(
             livestreams.get_meeting_active_livestreams,
@@ -1347,11 +1625,17 @@ class AsyncLivestreamsResourceWithRawResponse:
         self.get_livestream_analytics_daywise = async_to_raw_response_wrapper(
             livestreams.get_livestream_analytics_daywise,
         )
+        self.get_livestream_session_details_for_meeting = async_to_raw_response_wrapper(
+            livestreams.get_livestream_session_details_for_meeting,
+        )
         self.get_livestream_session_details_for_session_id = async_to_raw_response_wrapper(
             livestreams.get_livestream_session_details_for_session_id,
         )
         self.get_livestream_session_for_livestream_id = async_to_raw_response_wrapper(
             livestreams.get_livestream_session_for_livestream_id,
+        )
+        self.get_livestream_sessions_for_session = async_to_raw_response_wrapper(
+            livestreams.get_livestream_sessions_for_session,
         )
         self.get_meeting_active_livestreams = async_to_raw_response_wrapper(
             livestreams.get_meeting_active_livestreams,
@@ -1383,11 +1667,17 @@ class LivestreamsResourceWithStreamingResponse:
         self.get_livestream_analytics_daywise = to_streamed_response_wrapper(
             livestreams.get_livestream_analytics_daywise,
         )
+        self.get_livestream_session_details_for_meeting = to_streamed_response_wrapper(
+            livestreams.get_livestream_session_details_for_meeting,
+        )
         self.get_livestream_session_details_for_session_id = to_streamed_response_wrapper(
             livestreams.get_livestream_session_details_for_session_id,
         )
         self.get_livestream_session_for_livestream_id = to_streamed_response_wrapper(
             livestreams.get_livestream_session_for_livestream_id,
+        )
+        self.get_livestream_sessions_for_session = to_streamed_response_wrapper(
+            livestreams.get_livestream_sessions_for_session,
         )
         self.get_meeting_active_livestreams = to_streamed_response_wrapper(
             livestreams.get_meeting_active_livestreams,
@@ -1419,11 +1709,17 @@ class AsyncLivestreamsResourceWithStreamingResponse:
         self.get_livestream_analytics_daywise = async_to_streamed_response_wrapper(
             livestreams.get_livestream_analytics_daywise,
         )
+        self.get_livestream_session_details_for_meeting = async_to_streamed_response_wrapper(
+            livestreams.get_livestream_session_details_for_meeting,
+        )
         self.get_livestream_session_details_for_session_id = async_to_streamed_response_wrapper(
             livestreams.get_livestream_session_details_for_session_id,
         )
         self.get_livestream_session_for_livestream_id = async_to_streamed_response_wrapper(
             livestreams.get_livestream_session_for_livestream_id,
+        )
+        self.get_livestream_sessions_for_session = async_to_streamed_response_wrapper(
+            livestreams.get_livestream_sessions_for_session,
         )
         self.get_meeting_active_livestreams = async_to_streamed_response_wrapper(
             livestreams.get_meeting_active_livestreams,

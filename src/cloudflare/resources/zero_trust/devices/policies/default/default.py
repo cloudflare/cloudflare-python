@@ -107,12 +107,13 @@ class DefaultResource(SyncAPIResource):
         disable_auto_fallback: bool | Omit = omit,
         dns_search_suffixes: Iterable[default_edit_params.DNSSearchSuffix] | Omit = omit,
         enable_device_credential_authentication: bool | Omit = omit,
+        enable_netbt: bool | Omit = omit,
         exclude: Iterable[SplitTunnelExcludeParam] | Omit = omit,
         exclude_office_ips: bool | Omit = omit,
         global_acceleration: Optional[default_edit_params.GlobalAcceleration] | Omit = omit,
         include: Iterable[SplitTunnelIncludeParam] | Omit = omit,
-        lan_allow_minutes: float | Omit = omit,
-        lan_allow_subnet_size: float | Omit = omit,
+        lan_allow_minutes: Optional[float] | Omit = omit,
+        lan_allow_subnet_size: Optional[float] | Omit = omit,
         register_interface_ip_with_dns: bool | Omit = omit,
         sccm_vpn_boundary_support: bool | Omit = omit,
         service_mode_v2: default_edit_params.ServiceModeV2 | Omit = omit,
@@ -154,6 +155,9 @@ class DefaultResource(SyncAPIResource):
               device credentials (Microsoft Entra) instead of prompting for browser-based
               reauthentication.
 
+          enable_netbt: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+              interface. (Windows only). NetBT is disabled by default for security reasons.
+
           exclude: List of routes excluded in the WARP client's tunnel. Both 'exclude' and
               'include' cannot be set in the same request.
 
@@ -169,11 +173,9 @@ class DefaultResource(SyncAPIResource):
 
           lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of
               0 will allow LAN access until the next WARP reconnection, such as a reboot or a
-              laptop waking from sleep. Note that this field is omitted from the response if
-              null or unset.
+              laptop waking from sleep. Set to null to unset.
 
-          lan_allow_subnet_size: The size of the subnet for the local access network. Note that this field is
-              omitted from the response if null or unset.
+          lan_allow_subnet_size: The size of the subnet for the local access network. Set to null to unset.
 
           register_interface_ip_with_dns: Determines if the operating system will register WARP's local interface IP with
               your on-premises DNS server.
@@ -214,6 +216,7 @@ class DefaultResource(SyncAPIResource):
                     "disable_auto_fallback": disable_auto_fallback,
                     "dns_search_suffixes": dns_search_suffixes,
                     "enable_device_credential_authentication": enable_device_credential_authentication,
+                    "enable_netbt": enable_netbt,
                     "exclude": exclude,
                     "exclude_office_ips": exclude_office_ips,
                     "global_acceleration": global_acceleration,
@@ -327,12 +330,13 @@ class AsyncDefaultResource(AsyncAPIResource):
         disable_auto_fallback: bool | Omit = omit,
         dns_search_suffixes: Iterable[default_edit_params.DNSSearchSuffix] | Omit = omit,
         enable_device_credential_authentication: bool | Omit = omit,
+        enable_netbt: bool | Omit = omit,
         exclude: Iterable[SplitTunnelExcludeParam] | Omit = omit,
         exclude_office_ips: bool | Omit = omit,
         global_acceleration: Optional[default_edit_params.GlobalAcceleration] | Omit = omit,
         include: Iterable[SplitTunnelIncludeParam] | Omit = omit,
-        lan_allow_minutes: float | Omit = omit,
-        lan_allow_subnet_size: float | Omit = omit,
+        lan_allow_minutes: Optional[float] | Omit = omit,
+        lan_allow_subnet_size: Optional[float] | Omit = omit,
         register_interface_ip_with_dns: bool | Omit = omit,
         sccm_vpn_boundary_support: bool | Omit = omit,
         service_mode_v2: default_edit_params.ServiceModeV2 | Omit = omit,
@@ -374,6 +378,9 @@ class AsyncDefaultResource(AsyncAPIResource):
               device credentials (Microsoft Entra) instead of prompting for browser-based
               reauthentication.
 
+          enable_netbt: Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+              interface. (Windows only). NetBT is disabled by default for security reasons.
+
           exclude: List of routes excluded in the WARP client's tunnel. Both 'exclude' and
               'include' cannot be set in the same request.
 
@@ -389,11 +396,9 @@ class AsyncDefaultResource(AsyncAPIResource):
 
           lan_allow_minutes: The amount of time in minutes a user is allowed access to their LAN. A value of
               0 will allow LAN access until the next WARP reconnection, such as a reboot or a
-              laptop waking from sleep. Note that this field is omitted from the response if
-              null or unset.
+              laptop waking from sleep. Set to null to unset.
 
-          lan_allow_subnet_size: The size of the subnet for the local access network. Note that this field is
-              omitted from the response if null or unset.
+          lan_allow_subnet_size: The size of the subnet for the local access network. Set to null to unset.
 
           register_interface_ip_with_dns: Determines if the operating system will register WARP's local interface IP with
               your on-premises DNS server.
@@ -434,6 +439,7 @@ class AsyncDefaultResource(AsyncAPIResource):
                     "disable_auto_fallback": disable_auto_fallback,
                     "dns_search_suffixes": dns_search_suffixes,
                     "enable_device_credential_authentication": enable_device_credential_authentication,
+                    "enable_netbt": enable_netbt,
                     "exclude": exclude,
                     "exclude_office_ips": exclude_office_ips,
                     "global_acceleration": global_acceleration,

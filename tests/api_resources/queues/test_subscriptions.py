@@ -155,6 +155,7 @@ class TestSubscriptions:
             order="created_at",
             page=1,
             per_page=1,
+            queue_id="queue_id",
         )
         assert_matches_type(SyncV4PagePaginationArray[SubscriptionListResponse], subscription, path=["response"])
 
@@ -422,6 +423,7 @@ class TestAsyncSubscriptions:
             order="created_at",
             page=1,
             per_page=1,
+            queue_id="queue_id",
         )
         assert_matches_type(AsyncV4PagePaginationArray[SubscriptionListResponse], subscription, path=["response"])
 

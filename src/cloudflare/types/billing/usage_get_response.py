@@ -52,7 +52,10 @@ class UsageGetResponseItem(BaseModel):
     x_billable_metric_id: str = FieldInfo(alias="x_BillableMetricId")
     """The unique identifier for the billable metric in the Cloudflare catalog.
 
-    Cloudflare extension; replaces FOCUS SkuId.
+    For cost billed under a since-archived billable metric this is the metric's
+    catalog public id (a UUID) rather than its usage metric name, so it stays
+    separate from the live metric that replaced it. Cloudflare extension; replaces
+    FOCUS SkuId.
     """
 
     billed_cost: Optional[float] = FieldInfo(alias="BilledCost", default=None)

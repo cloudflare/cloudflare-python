@@ -90,7 +90,8 @@ class RulesResource(SyncAPIResource):
 
           actions: List actions patterns.
 
-          matchers: Matching patterns to forward to your actions.
+          matchers: Matching patterns to forward to your actions. Creating or updating a rule
+              requires exactly one matcher.
 
           enabled: Routing rule status.
 
@@ -170,7 +171,8 @@ class RulesResource(SyncAPIResource):
 
           actions: List actions patterns.
 
-          matchers: Matching patterns to forward to your actions.
+          matchers: Matching patterns to forward to your actions. Creating or updating a rule
+              requires exactly one matcher.
 
           enabled: Routing rule status.
 
@@ -449,7 +451,8 @@ class AsyncRulesResource(AsyncAPIResource):
 
           actions: List actions patterns.
 
-          matchers: Matching patterns to forward to your actions.
+          matchers: Matching patterns to forward to your actions. Creating or updating a rule
+              requires exactly one matcher.
 
           enabled: Routing rule status.
 
@@ -529,7 +532,8 @@ class AsyncRulesResource(AsyncAPIResource):
 
           actions: List actions patterns.
 
-          matchers: Matching patterns to forward to your actions.
+          matchers: Matching patterns to forward to your actions. Creating or updating a rule
+              requires exactly one matcher.
 
           enabled: Routing rule status.
 

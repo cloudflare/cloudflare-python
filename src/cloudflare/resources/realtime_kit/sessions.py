@@ -496,7 +496,8 @@ class SessionsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionGetSessionTranscriptsResponse:
         """
-        Returns a URL to download the transcript for the session ID in CSV format.
+        Returns a URL to download the transcript for the session ID in the requested
+        format.
 
         Args:
           account_id: The account identifier tag.
@@ -1074,7 +1075,8 @@ class AsyncSessionsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionGetSessionTranscriptsResponse:
         """
-        Returns a URL to download the transcript for the session ID in CSV format.
+        Returns a URL to download the transcript for the session ID in the requested
+        format.
 
         Args:
           account_id: The account identifier tag.

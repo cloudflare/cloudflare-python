@@ -33,13 +33,20 @@ class CNIUpdateParams(TypedDict, total=False):
     p2p_ip: Required[str]
     """Cloudflare end of the point-to-point link"""
 
-    bgp: BGP
+    bgp: Optional[BGP]
+    """BGP Control settings.
 
-    bgp_mode: Literal["dynamic_route_exchange", "advertise_only"]
-    """The BGP mode for a CNI. One of the following:
+    For non-GCP CNIs, null disables BGP Control. GCP CNIs require BGP configuration,
+    so explicit null is rejected; omission preserves stored settings or repairs
+    missing settings with the Google defaults.
+    """
 
-    - `dynamic_route_exchange`
-    - `advertise_only`
+    bgp_mode: Optional[Literal["dynamic_route_exchange", "advertise_only"]]
+    """Controls the customer-facing route exchange behavior.
+
+    Omitting this field during an update preserves the current mode. When enabling
+    BGP on a BGP-disabled CNI, an omitted or null mode defaults to AdvertiseOnly.
+    Otherwise, null clears the explicitly selected mode.
     """
 
 
@@ -52,6 +59,11 @@ class Magic(TypedDict, total=False):
 
 
 class BGP(TypedDict, total=False):
+    """BGP Control settings.
+
+    For non-GCP CNIs, null disables BGP Control. GCP CNIs require BGP configuration, so explicit null is rejected; omission preserves stored settings or repairs missing settings with the Google defaults.
+    """
+
     customer_asn: Required[int]
     """ASN used on the customer end of the BGP session"""
 

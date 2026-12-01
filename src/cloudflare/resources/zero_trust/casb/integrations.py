@@ -88,9 +88,8 @@ class IntegrationsResource(SyncAPIResource):
     ) -> IntegrationCreateResponse:
         """Creates a new integration for the specified application.
 
-        Integration creation
-        with OAuth is not supported by API at the moment. For other auth methods, use
-        `GET /v2/applications/{application_id}/credential-guide` to see the required
+        For other auth methods,
+        use `GET /v2/applications/{application_id}/credential-guide` to see the required
         credential structure and example payloads for each vendor.
 
         Args:
@@ -166,6 +165,7 @@ class IntegrationsResource(SyncAPIResource):
         id: str,
         *,
         account_id: str,
+        config: integration_update_params.Config | Omit = omit,
         credentials: Dict[str, object] | Omit = omit,
         dlp_profiles: SequenceNotStr[str] | Omit = omit,
         name: str | Omit = omit,
@@ -179,10 +179,12 @@ class IntegrationsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IntegrationUpdateResponse:
         """
-        Updates an integration's name, permissions, DLP profiles, use cases, or
-        credentials.
+        Updates an integration's name, permissions, DLP profiles, use cases,
+        credentials, or GitLab resources.
 
         Args:
+          config: Vendor-specific integration configuration.
+
           credentials: Partial credential fields to merge with existing.
 
           dlp_profiles: List of DLP profile IDs to associate with the integration.
@@ -210,6 +212,7 @@ class IntegrationsResource(SyncAPIResource):
             path_template("/accounts/{account_id}/one/integrations/{id}", account_id=account_id, id=id),
             body=maybe_transform(
                 {
+                    "config": config,
                     "credentials": credentials,
                     "dlp_profiles": dlp_profiles,
                     "name": name,
@@ -522,9 +525,8 @@ class AsyncIntegrationsResource(AsyncAPIResource):
     ) -> IntegrationCreateResponse:
         """Creates a new integration for the specified application.
 
-        Integration creation
-        with OAuth is not supported by API at the moment. For other auth methods, use
-        `GET /v2/applications/{application_id}/credential-guide` to see the required
+        For other auth methods,
+        use `GET /v2/applications/{application_id}/credential-guide` to see the required
         credential structure and example payloads for each vendor.
 
         Args:
@@ -600,6 +602,7 @@ class AsyncIntegrationsResource(AsyncAPIResource):
         id: str,
         *,
         account_id: str,
+        config: integration_update_params.Config | Omit = omit,
         credentials: Dict[str, object] | Omit = omit,
         dlp_profiles: SequenceNotStr[str] | Omit = omit,
         name: str | Omit = omit,
@@ -613,10 +616,12 @@ class AsyncIntegrationsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> IntegrationUpdateResponse:
         """
-        Updates an integration's name, permissions, DLP profiles, use cases, or
-        credentials.
+        Updates an integration's name, permissions, DLP profiles, use cases,
+        credentials, or GitLab resources.
 
         Args:
+          config: Vendor-specific integration configuration.
+
           credentials: Partial credential fields to merge with existing.
 
           dlp_profiles: List of DLP profile IDs to associate with the integration.
@@ -644,6 +649,7 @@ class AsyncIntegrationsResource(AsyncAPIResource):
             path_template("/accounts/{account_id}/one/integrations/{id}", account_id=account_id, id=id),
             body=await async_maybe_transform(
                 {
+                    "config": config,
                     "credentials": credentials,
                     "dlp_profiles": dlp_profiles,
                     "name": name,

@@ -2,22 +2,39 @@
 
 from __future__ import annotations
 
+from .issue_add_params import IssueAddParams as IssueAddParams
+from .issue_list_params import IssueListParams as IssueListParams
 from .query_list_params import QueryListParams as QueryListParams
+from .issue_add_response import IssueAddResponse as IssueAddResponse
+from .issue_get_response import IssueGetResponse as IssueGetResponse
+from .issue_group_params import IssueGroupParams as IssueGroupParams
+from .issue_list_response import IssueListResponse as IssueListResponse
+from .issue_notify_params import IssueNotifyParams as IssueNotifyParams
+from .issue_update_params import IssueUpdateParams as IssueUpdateParams
 from .query_create_params import QueryCreateParams as QueryCreateParams
 from .query_list_response import QueryListResponse as QueryListResponse
+from .issue_group_response import IssueGroupResponse as IssueGroupResponse
+from .issue_summary_params import IssueSummaryParams as IssueSummaryParams
+from .issue_notify_response import IssueNotifyResponse as IssueNotifyResponse
+from .issue_remove_response import IssueRemoveResponse as IssueRemoveResponse
+from .issue_update_response import IssueUpdateResponse as IssueUpdateResponse
 from .query_create_response import QueryCreateResponse as QueryCreateResponse
 from .telemetry_keys_params import TelemetryKeysParams as TelemetryKeysParams
+from .issue_summary_response import IssueSummaryResponse as IssueSummaryResponse
+from .issue_ungroup_response import IssueUngroupResponse as IssueUngroupResponse
 from .telemetry_query_params import TelemetryQueryParams as TelemetryQueryParams
 from .destination_list_params import DestinationListParams as DestinationListParams
 from .shared_query_get_params import SharedQueryGetParams as SharedQueryGetParams
 from .telemetry_keys_response import TelemetryKeysResponse as TelemetryKeysResponse
 from .telemetry_values_params import TelemetryValuesParams as TelemetryValuesParams
+from .issue_occurrences_params import IssueOccurrencesParams as IssueOccurrencesParams
 from .telemetry_query_response import TelemetryQueryResponse as TelemetryQueryResponse
 from .destination_create_params import DestinationCreateParams as DestinationCreateParams
 from .destination_list_response import DestinationListResponse as DestinationListResponse
 from .destination_update_params import DestinationUpdateParams as DestinationUpdateParams
 from .shared_query_get_response import SharedQueryGetResponse as SharedQueryGetResponse
 from .telemetry_values_response import TelemetryValuesResponse as TelemetryValuesResponse
+from .issue_occurrences_response import IssueOccurrencesResponse as IssueOccurrencesResponse
 from .shared_query_create_params import SharedQueryCreateParams as SharedQueryCreateParams
 from .telemetry_live_tail_params import TelemetryLiveTailParams as TelemetryLiveTailParams
 from .destination_create_response import DestinationCreateResponse as DestinationCreateResponse

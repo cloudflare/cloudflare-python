@@ -10,7 +10,12 @@ __all__ = ["TLS1_3"]
 
 
 class TLS1_3(BaseModel):
-    """Enables Crypto TLS 1.3 feature for a zone."""
+    """Enables Crypto TLS 1.3 feature for a zone.
+    This setting also controls 0-RTT.
+
+    `zrt` enables TLS 1.3 and 0-RTT, `on` enables TLS 1.3 and disables 0-RTT, and `off` disables both.
+    Reads return `zrt` when TLS 1.3 and 0-RTT are both enabled, so setting `on` while 0-RTT is enabled turns 0-RTT off.
+    """
 
     id: Literal["tls_1_3"]
     """ID of the zone setting."""

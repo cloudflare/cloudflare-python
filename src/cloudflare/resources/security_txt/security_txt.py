@@ -28,6 +28,12 @@ __all__ = ["SecurityTXTResource", "AsyncSecurityTXTResource"]
 
 
 class SecurityTXTResource(SyncAPIResource):
+    """
+    Security.txt configuration for a zone, including vulnerability reporting
+    contacts, disclosure policies, and other information published at
+    `/.well-known/security.txt` when enabled.
+    """
+
     @cached_property
     def with_raw_response(self) -> SecurityTXTResourceWithRawResponse:
         """
@@ -51,12 +57,12 @@ class SecurityTXTResource(SyncAPIResource):
         self,
         *,
         zone_id: str,
+        contact: SequenceNotStr[str],
+        expires: Union[str, datetime],
         acknowledgments: SequenceNotStr[str] | Omit = omit,
         canonical: SequenceNotStr[str] | Omit = omit,
-        contact: SequenceNotStr[str] | Omit = omit,
         enabled: bool | Omit = omit,
         encryption: SequenceNotStr[str] | Omit = omit,
-        expires: Union[str, datetime] | Omit = omit,
         hiring: SequenceNotStr[str] | Omit = omit,
         policy: SequenceNotStr[str] | Omit = omit,
         preferred_languages: str | Omit = omit,
@@ -74,6 +80,31 @@ class SecurityTXTResource(SyncAPIResource):
         Args:
           zone_id: Identifier.
 
+          contact: Methods that researchers should use for reporting vulnerabilities. Can be a URI
+              for an email address, phone number, or URL.
+
+          expires: RFC3339-formatted date and time string indicating the time that, after which,
+              the contents of the security.txt file should be considered stale. It is
+              recommended that this value is less than a year into the future.
+
+          acknowledgments: Link(s) to a page where security researchers are recognised for their reports.
+
+          canonical: Canonical URI where the security.txt file is located.
+
+          enabled: Whether or not to serve the security.txt file in this zone. If false,
+              security.txt requests will pass through to the origin server.
+
+          encryption: URI(s) pointing to a location where an encryption key that researchers should
+              use for encrypted communications can be retrieved. The key itself must not
+              appear in this field.
+
+          hiring: Link(s) to any security-related job positions.
+
+          policy: Link(s) to where a vulnerability disclosure policy is located.
+
+          preferred_languages: Comma-separated list of natural languages that are preferred when submitting
+              security reports. Language codes should be as defined in RFC5646.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -88,12 +119,12 @@ class SecurityTXTResource(SyncAPIResource):
             path_template("/zones/{zone_id}/security-center/securitytxt", zone_id=zone_id),
             body=maybe_transform(
                 {
+                    "contact": contact,
+                    "expires": expires,
                     "acknowledgments": acknowledgments,
                     "canonical": canonical,
-                    "contact": contact,
                     "enabled": enabled,
                     "encryption": encryption,
-                    "expires": expires,
                     "hiring": hiring,
                     "policy": policy,
                     "preferred_languages": preferred_languages,
@@ -185,6 +216,12 @@ class SecurityTXTResource(SyncAPIResource):
 
 
 class AsyncSecurityTXTResource(AsyncAPIResource):
+    """
+    Security.txt configuration for a zone, including vulnerability reporting
+    contacts, disclosure policies, and other information published at
+    `/.well-known/security.txt` when enabled.
+    """
+
     @cached_property
     def with_raw_response(self) -> AsyncSecurityTXTResourceWithRawResponse:
         """
@@ -208,12 +245,12 @@ class AsyncSecurityTXTResource(AsyncAPIResource):
         self,
         *,
         zone_id: str,
+        contact: SequenceNotStr[str],
+        expires: Union[str, datetime],
         acknowledgments: SequenceNotStr[str] | Omit = omit,
         canonical: SequenceNotStr[str] | Omit = omit,
-        contact: SequenceNotStr[str] | Omit = omit,
         enabled: bool | Omit = omit,
         encryption: SequenceNotStr[str] | Omit = omit,
-        expires: Union[str, datetime] | Omit = omit,
         hiring: SequenceNotStr[str] | Omit = omit,
         policy: SequenceNotStr[str] | Omit = omit,
         preferred_languages: str | Omit = omit,
@@ -231,6 +268,31 @@ class AsyncSecurityTXTResource(AsyncAPIResource):
         Args:
           zone_id: Identifier.
 
+          contact: Methods that researchers should use for reporting vulnerabilities. Can be a URI
+              for an email address, phone number, or URL.
+
+          expires: RFC3339-formatted date and time string indicating the time that, after which,
+              the contents of the security.txt file should be considered stale. It is
+              recommended that this value is less than a year into the future.
+
+          acknowledgments: Link(s) to a page where security researchers are recognised for their reports.
+
+          canonical: Canonical URI where the security.txt file is located.
+
+          enabled: Whether or not to serve the security.txt file in this zone. If false,
+              security.txt requests will pass through to the origin server.
+
+          encryption: URI(s) pointing to a location where an encryption key that researchers should
+              use for encrypted communications can be retrieved. The key itself must not
+              appear in this field.
+
+          hiring: Link(s) to any security-related job positions.
+
+          policy: Link(s) to where a vulnerability disclosure policy is located.
+
+          preferred_languages: Comma-separated list of natural languages that are preferred when submitting
+              security reports. Language codes should be as defined in RFC5646.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -245,12 +307,12 @@ class AsyncSecurityTXTResource(AsyncAPIResource):
             path_template("/zones/{zone_id}/security-center/securitytxt", zone_id=zone_id),
             body=await async_maybe_transform(
                 {
+                    "contact": contact,
+                    "expires": expires,
                     "acknowledgments": acknowledgments,
                     "canonical": canonical,
-                    "contact": contact,
                     "enabled": enabled,
                     "encryption": encryption,
-                    "expires": expires,
                     "hiring": hiring,
                     "policy": policy,
                     "preferred_languages": preferred_languages,

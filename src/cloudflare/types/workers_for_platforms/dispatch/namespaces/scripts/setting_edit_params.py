@@ -56,6 +56,7 @@ __all__ = [
     "SettingsBindingWorkersBindingKindWasmModule",
     "SettingsBindingWorkersBindingKindVPCService",
     "SettingsBindingWorkersBindingKindVPCNetwork",
+    "SettingsBindingWorkersBindingKindWorkerLoader",
     "SettingsCacheOptions",
     "SettingsExports",
     "SettingsExportsWorkersWorkerExport",
@@ -69,6 +70,7 @@ __all__ = [
     "SettingsMigrations",
     "SettingsMigrationsWorkersMultipleStepMigrations",
     "SettingsObservability",
+    "SettingsObservabilityAgents",
     "SettingsObservabilityIssues",
     "SettingsObservabilityLogs",
     "SettingsObservabilityTraces",
@@ -699,6 +701,14 @@ class SettingsBindingWorkersBindingKindVPCNetwork(TypedDict, total=False):
     """UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id."""
 
 
+class SettingsBindingWorkersBindingKindWorkerLoader(TypedDict, total=False):
+    name: Required[str]
+    """A JavaScript variable name for the binding."""
+
+    type: Required[Literal["worker_loader"]]
+    """The kind of resource that the binding provides."""
+
+
 SettingsBinding: TypeAlias = Union[
     SettingsBindingWorkersBindingKindAI,
     SettingsBindingWorkersBindingKindAISearch,
@@ -738,6 +748,7 @@ SettingsBinding: TypeAlias = Union[
     SettingsBindingWorkersBindingKindWasmModule,
     SettingsBindingWorkersBindingKindVPCService,
     SettingsBindingWorkersBindingKindVPCNetwork,
+    SettingsBindingWorkersBindingKindWorkerLoader,
 ]
 
 
@@ -969,6 +980,22 @@ class SettingsMigrationsWorkersMultipleStepMigrations(TypedDict, total=False):
 SettingsMigrations: TypeAlias = Union[SingleStepMigrationParam, SettingsMigrationsWorkersMultipleStepMigrations]
 
 
+class SettingsObservabilityAgents(TypedDict, total=False):
+    """Agents observability settings for the Worker."""
+
+    enabled: bool
+    """Whether Agents observability is enabled for the Worker."""
+
+    head_sampling_rate: Optional[float]
+    """The sampling rate for Agents observability.
+
+    From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
+    """
+
+    persist: bool
+    """Whether Agents observability data is persisted for the Worker."""
+
+
 class SettingsObservabilityIssues(TypedDict, total=False):
     """Real-time Issues settings for the Worker."""
 
@@ -1029,6 +1056,9 @@ class SettingsObservability(TypedDict, total=False):
 
     enabled: Required[bool]
     """Whether observability is enabled for the Worker."""
+
+    agents: Optional[SettingsObservabilityAgents]
+    """Agents observability settings for the Worker."""
 
     head_sampling_rate: Optional[float]
     """The sampling rate for incoming requests.

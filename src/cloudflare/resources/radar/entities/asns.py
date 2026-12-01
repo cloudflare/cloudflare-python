@@ -251,6 +251,7 @@ class ASNsResource(SyncAPIResource):
         asn: int,
         *,
         format: Literal["JSON", "CSV"] | Omit = omit,
+        include_confidence_level: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -270,6 +271,9 @@ class ASNsResource(SyncAPIResource):
 
           format: Format in which results will be returned.
 
+          include_confidence_level: Include the traffic data confidence level in the response. Set to `false` to
+              skip it and get a faster response.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -285,7 +289,13 @@ class ASNsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform({"format": format}, asn_get_params.ASNGetParams),
+                query=maybe_transform(
+                    {
+                        "format": format,
+                        "include_confidence_level": include_confidence_level,
+                    },
+                    asn_get_params.ASNGetParams,
+                ),
                 post_parser=ResultWrapper[ASNGetResponse]._unwrapper,
             ),
             cast_to=cast(Type[ASNGetResponse], ResultWrapper[ASNGetResponse]),
@@ -604,6 +614,7 @@ class AsyncASNsResource(AsyncAPIResource):
         asn: int,
         *,
         format: Literal["JSON", "CSV"] | Omit = omit,
+        include_confidence_level: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -623,6 +634,9 @@ class AsyncASNsResource(AsyncAPIResource):
 
           format: Format in which results will be returned.
 
+          include_confidence_level: Include the traffic data confidence level in the response. Set to `false` to
+              skip it and get a faster response.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -638,7 +652,13 @@ class AsyncASNsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=await async_maybe_transform({"format": format}, asn_get_params.ASNGetParams),
+                query=await async_maybe_transform(
+                    {
+                        "format": format,
+                        "include_confidence_level": include_confidence_level,
+                    },
+                    asn_get_params.ASNGetParams,
+                ),
                 post_parser=ResultWrapper[ASNGetResponse]._unwrapper,
             ),
             cast_to=cast(Type[ASNGetResponse], ResultWrapper[ASNGetResponse]),

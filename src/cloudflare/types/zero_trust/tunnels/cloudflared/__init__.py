@@ -9,4 +9,5 @@ from .management_create_params import ManagementCreateParams as ManagementCreate
 from .configuration_get_response import ConfigurationGetResponse as ConfigurationGetResponse
 from .management_create_response import ManagementCreateResponse as ManagementCreateResponse
 from .configuration_update_params import ConfigurationUpdateParams as ConfigurationUpdateParams
+from .configuration_delete_response import ConfigurationDeleteResponse as ConfigurationDeleteResponse
 from .configuration_update_response import ConfigurationUpdateResponse as ConfigurationUpdateResponse

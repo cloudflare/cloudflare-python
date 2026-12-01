@@ -35,3 +35,9 @@ class OriginCACertificateCreateParams(TypedDict, total=False):
 
     requested_validity: RequestValidity
     """The number of days for which the certificate should be valid."""
+
+    zone_id: str
+    """Identifier of the zone whose keyless servers the certificate is for.
+
+    Required when `request_type` is `keyless-certificate`; ignored otherwise.
+    """

@@ -176,8 +176,9 @@ class NetFlowsResource(SyncAPIResource):
 
     def summary_v2(
         self,
-        dimension: Literal["ADM1", "AS", "LOCATION", "PRODUCT"],
+        dimension: Literal["ADM1", "AS", "AS_CATEGORY", "LOCATION", "PRODUCT"],
         *,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
         date_end: SequenceNotStr[Union[str, datetime]] | Omit = omit,
@@ -202,6 +203,14 @@ class NetFlowsResource(SyncAPIResource):
 
         Args:
           dimension: Specifies the NetFlows attribute by which to group the results.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -275,6 +284,7 @@ class NetFlowsResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "as_category": as_category,
                         "asn": asn,
                         "continent": continent,
                         "date_end": date_end,
@@ -298,6 +308,7 @@ class NetFlowsResource(SyncAPIResource):
         self,
         *,
         agg_interval: Literal["15m", "1h", "1d", "1w"] | Omit = omit,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
         date_end: SequenceNotStr[Union[str, datetime]] | Omit = omit,
@@ -326,6 +337,14 @@ class NetFlowsResource(SyncAPIResource):
               When omitted, the interval is auto-selected from the requested date range; finer
               intervals are only available for shorter ranges. If the requested interval is
               too granular for the date range, the request is rejected.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -398,6 +417,7 @@ class NetFlowsResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "agg_interval": agg_interval,
+                        "as_category": as_category,
                         "asn": asn,
                         "continent": continent,
                         "date_end": date_end,
@@ -419,9 +439,10 @@ class NetFlowsResource(SyncAPIResource):
 
     def timeseries_groups(
         self,
-        dimension: Literal["ADM1", "AS", "LOCATION", "PRODUCT"],
+        dimension: Literal["ADM1", "AS", "AS_CATEGORY", "LOCATION", "PRODUCT"],
         *,
         agg_interval: Literal["15m", "1h", "1d", "1w"] | Omit = omit,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
         date_end: SequenceNotStr[Union[str, datetime]] | Omit = omit,
@@ -454,6 +475,14 @@ class NetFlowsResource(SyncAPIResource):
               When omitted, the interval is auto-selected from the requested date range; finer
               intervals are only available for shorter ranges. If the requested interval is
               too granular for the date range, the request is rejected.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -533,6 +562,7 @@ class NetFlowsResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "agg_interval": agg_interval,
+                        "as_category": as_category,
                         "asn": asn,
                         "continent": continent,
                         "date_end": date_end,
@@ -687,8 +717,9 @@ class AsyncNetFlowsResource(AsyncAPIResource):
 
     async def summary_v2(
         self,
-        dimension: Literal["ADM1", "AS", "LOCATION", "PRODUCT"],
+        dimension: Literal["ADM1", "AS", "AS_CATEGORY", "LOCATION", "PRODUCT"],
         *,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
         date_end: SequenceNotStr[Union[str, datetime]] | Omit = omit,
@@ -713,6 +744,14 @@ class AsyncNetFlowsResource(AsyncAPIResource):
 
         Args:
           dimension: Specifies the NetFlows attribute by which to group the results.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -786,6 +825,7 @@ class AsyncNetFlowsResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "as_category": as_category,
                         "asn": asn,
                         "continent": continent,
                         "date_end": date_end,
@@ -809,6 +849,7 @@ class AsyncNetFlowsResource(AsyncAPIResource):
         self,
         *,
         agg_interval: Literal["15m", "1h", "1d", "1w"] | Omit = omit,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
         date_end: SequenceNotStr[Union[str, datetime]] | Omit = omit,
@@ -837,6 +878,14 @@ class AsyncNetFlowsResource(AsyncAPIResource):
               When omitted, the interval is auto-selected from the requested date range; finer
               intervals are only available for shorter ranges. If the requested interval is
               too granular for the date range, the request is rejected.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -909,6 +958,7 @@ class AsyncNetFlowsResource(AsyncAPIResource):
                 query=await async_maybe_transform(
                     {
                         "agg_interval": agg_interval,
+                        "as_category": as_category,
                         "asn": asn,
                         "continent": continent,
                         "date_end": date_end,
@@ -930,9 +980,10 @@ class AsyncNetFlowsResource(AsyncAPIResource):
 
     async def timeseries_groups(
         self,
-        dimension: Literal["ADM1", "AS", "LOCATION", "PRODUCT"],
+        dimension: Literal["ADM1", "AS", "AS_CATEGORY", "LOCATION", "PRODUCT"],
         *,
         agg_interval: Literal["15m", "1h", "1d", "1w"] | Omit = omit,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         asn: SequenceNotStr[str] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
         date_end: SequenceNotStr[Union[str, datetime]] | Omit = omit,
@@ -965,6 +1016,14 @@ class AsyncNetFlowsResource(AsyncAPIResource):
               When omitted, the interval is auto-selected from the requested date range; finer
               intervals are only available for shorter ranges. If the requested interval is
               too granular for the date range, the request is rejected.
+
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
 
           asn: Filters results by Autonomous System. Specify one or more Autonomous System
               Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from
@@ -1044,6 +1103,7 @@ class AsyncNetFlowsResource(AsyncAPIResource):
                 query=await async_maybe_transform(
                     {
                         "agg_interval": agg_interval,
+                        "as_category": as_category,
                         "asn": asn,
                         "continent": continent,
                         "date_end": date_end,

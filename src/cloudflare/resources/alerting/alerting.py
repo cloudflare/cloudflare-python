@@ -10,14 +10,6 @@ from .history import (
     HistoryResourceWithStreamingResponse,
     AsyncHistoryResourceWithStreamingResponse,
 )
-from .policies import (
-    PoliciesResource,
-    AsyncPoliciesResource,
-    PoliciesResourceWithRawResponse,
-    AsyncPoliciesResourceWithRawResponse,
-    PoliciesResourceWithStreamingResponse,
-    AsyncPoliciesResourceWithStreamingResponse,
-)
 from .silences import (
     SilencesResource,
     AsyncSilencesResource,
@@ -35,6 +27,14 @@ from .available_alerts import (
     AsyncAvailableAlertsResourceWithRawResponse,
     AvailableAlertsResourceWithStreamingResponse,
     AsyncAvailableAlertsResourceWithStreamingResponse,
+)
+from .policies.policies import (
+    PoliciesResource,
+    AsyncPoliciesResource,
+    PoliciesResourceWithRawResponse,
+    AsyncPoliciesResourceWithRawResponse,
+    PoliciesResourceWithStreamingResponse,
+    AsyncPoliciesResourceWithStreamingResponse,
 )
 from .destinations.destinations import (
     DestinationsResource,

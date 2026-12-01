@@ -29,8 +29,8 @@ class SuppressionListParams(TypedDict, total=False):
     scope_type: Literal["account", "sending_domain"]
     """
     Filter by scope: `account` returns only account-wide suppressions,
-    `sending_domain` only sending-domain suppressions. Omit to list both,
-    sending-domain suppressions first.
+    `sending_domain` only sending-domain suppressions. Omit to list both; the order
+    between the two scopes is not fixed.
     """
 
     scope_value: str

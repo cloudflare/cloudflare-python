@@ -26,6 +26,7 @@ class TestAses:
     @parametrize
     def test_method_origin_with_all_params(self, client: Cloudflare) -> None:
         ase = client.radar.attacks.layer7.top.ases.origin(
+            as_category=["ACCESS_ISP"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
             date_range=["7d"],
@@ -75,6 +76,7 @@ class TestAsyncAses:
     @parametrize
     async def test_method_origin_with_all_params(self, async_client: AsyncCloudflare) -> None:
         ase = await async_client.radar.attacks.layer7.top.ases.origin(
+            as_category=["ACCESS_ISP"],
             continent=["string"],
             date_end=[parse_datetime("2019-12-27T18:11:19.117Z")],
             date_range=["7d"],

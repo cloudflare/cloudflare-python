@@ -36,7 +36,7 @@ class TestRemediationTypes:
             cursor="cursor",
             integration_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             page=0,
-            per_page=0,
+            per_page=1,
         )
         assert_matches_type(SyncV4PagePaginationArray[RemediationTypeListResponse], remediation_type, path=["response"])
 
@@ -106,7 +106,7 @@ class TestAsyncRemediationTypes:
             cursor="cursor",
             integration_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
             page=0,
-            per_page=0,
+            per_page=1,
         )
         assert_matches_type(
             AsyncV4PagePaginationArray[RemediationTypeListResponse], remediation_type, path=["response"]

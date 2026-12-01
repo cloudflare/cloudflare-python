@@ -17,6 +17,13 @@ class RecordListParams(TypedDict, total=False):
 
     content: Content
 
+    cursor: str
+    """
+    Opaque token for cursor pagination, obtained from `result_info.cursor` of the
+    previous response. An empty value starts cursor pagination. Mutually exclusive
+    with `page` and `prev_cursor`.
+    """
+
     direction: SortDirection
     """Direction to order DNS records in."""
 
@@ -37,14 +44,21 @@ class RecordListParams(TypedDict, total=False):
 
     name: Name
 
-    order: Literal["type", "name", "content", "ttl", "proxied"]
+    order: Literal["type", "name", "content", "ttl", "proxied", "created_on", "modified_on"]
     """Field to order DNS records by."""
 
     page: float
-    """Page number of paginated results."""
+    """Page number for offset pagination."""
 
     per_page: float
     """Number of DNS records per page."""
+
+    prev_cursor: str
+    """
+    Opaque token for requesting the previous page in cursor pagination, obtained
+    from `result_info.prev_cursor` of the previous response. Mutually exclusive with
+    `page` and `cursor`.
+    """
 
     proxied: bool
     """
@@ -87,7 +101,7 @@ class RecordListParams(TypedDict, total=False):
     If set to `all`, acts like a logical AND between tag filters. If set to `any`,
     acts like a logical OR instead. Note that the regular `match` parameter is still
     used to combine the resulting condition with other filters that aren't related
-    to tags.
+    to tags. The legacy `tag-match` parameter is an alias for this parameter.
     """
 
     type: Literal[

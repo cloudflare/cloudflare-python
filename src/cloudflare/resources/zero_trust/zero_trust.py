@@ -34,6 +34,14 @@ from .dlp.dlp import (
     DLPResourceWithStreamingResponse,
     AsyncDLPResourceWithStreamingResponse,
 )
+from .regions import (
+    RegionsResource,
+    AsyncRegionsResource,
+    RegionsResourceWithRawResponse,
+    AsyncRegionsResourceWithRawResponse,
+    RegionsResourceWithStreamingResponse,
+    AsyncRegionsResourceWithStreamingResponse,
+)
 from ..._compat import cached_property
 from .casb.casb import (
     CasbResource,
@@ -166,6 +174,10 @@ class ZeroTrustResource(SyncAPIResource):
         return TunnelsResource(self._client)
 
     @cached_property
+    def regions(self) -> RegionsResource:
+        return RegionsResource(self._client)
+
+    @cached_property
     def connectivity_settings(self) -> ConnectivitySettingsResource:
         return ConnectivitySettingsResource(self._client)
 
@@ -245,6 +257,10 @@ class AsyncZeroTrustResource(AsyncAPIResource):
     @cached_property
     def tunnels(self) -> AsyncTunnelsResource:
         return AsyncTunnelsResource(self._client)
+
+    @cached_property
+    def regions(self) -> AsyncRegionsResource:
+        return AsyncRegionsResource(self._client)
 
     @cached_property
     def connectivity_settings(self) -> AsyncConnectivitySettingsResource:
@@ -331,6 +347,10 @@ class ZeroTrustResourceWithRawResponse:
         return TunnelsResourceWithRawResponse(self._zero_trust.tunnels)
 
     @cached_property
+    def regions(self) -> RegionsResourceWithRawResponse:
+        return RegionsResourceWithRawResponse(self._zero_trust.regions)
+
+    @cached_property
     def connectivity_settings(self) -> ConnectivitySettingsResourceWithRawResponse:
         return ConnectivitySettingsResourceWithRawResponse(self._zero_trust.connectivity_settings)
 
@@ -394,6 +414,10 @@ class AsyncZeroTrustResourceWithRawResponse:
     @cached_property
     def tunnels(self) -> AsyncTunnelsResourceWithRawResponse:
         return AsyncTunnelsResourceWithRawResponse(self._zero_trust.tunnels)
+
+    @cached_property
+    def regions(self) -> AsyncRegionsResourceWithRawResponse:
+        return AsyncRegionsResourceWithRawResponse(self._zero_trust.regions)
 
     @cached_property
     def connectivity_settings(self) -> AsyncConnectivitySettingsResourceWithRawResponse:
@@ -461,6 +485,10 @@ class ZeroTrustResourceWithStreamingResponse:
         return TunnelsResourceWithStreamingResponse(self._zero_trust.tunnels)
 
     @cached_property
+    def regions(self) -> RegionsResourceWithStreamingResponse:
+        return RegionsResourceWithStreamingResponse(self._zero_trust.regions)
+
+    @cached_property
     def connectivity_settings(self) -> ConnectivitySettingsResourceWithStreamingResponse:
         return ConnectivitySettingsResourceWithStreamingResponse(self._zero_trust.connectivity_settings)
 
@@ -524,6 +552,10 @@ class AsyncZeroTrustResourceWithStreamingResponse:
     @cached_property
     def tunnels(self) -> AsyncTunnelsResourceWithStreamingResponse:
         return AsyncTunnelsResourceWithStreamingResponse(self._zero_trust.tunnels)
+
+    @cached_property
+    def regions(self) -> AsyncRegionsResourceWithStreamingResponse:
+        return AsyncRegionsResourceWithStreamingResponse(self._zero_trust.regions)
 
     @cached_property
     def connectivity_settings(self) -> AsyncConnectivitySettingsResourceWithStreamingResponse:

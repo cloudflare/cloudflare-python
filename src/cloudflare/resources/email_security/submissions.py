@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Union, Optional
+from typing import Type, Union, Iterable, Optional, cast
 from datetime import datetime
-from typing_extensions import Literal
+from typing_extensions import Literal, overload
 
 import httpx
 
 from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from ..._utils import path_template, maybe_transform
+from ..._utils import path_template, required_args, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import (
@@ -18,10 +18,12 @@ from ..._response import (
     async_to_raw_response_wrapper,
     async_to_streamed_response_wrapper,
 )
+from ..._wrappers import ResultWrapper
 from ...pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
 from ..._base_client import AsyncPaginator, make_request_options
-from ...types.email_security import submission_list_params
+from ...types.email_security import submission_list_params, submission_create_params
 from ...types.email_security.submission_list_response import SubmissionListResponse
+from ...types.email_security.submission_create_response import SubmissionCreateResponse
 
 __all__ = ["SubmissionsResource", "AsyncSubmissionsResource"]
 
@@ -45,6 +47,102 @@ class SubmissionsResource(SyncAPIResource):
         For more information, see https://www.github.com/cloudflare/cloudflare-python#with_streaming_response
         """
         return SubmissionsResourceWithStreamingResponse(self)
+
+    @overload
+    def create(
+        self,
+        *,
+        account_id: str,
+        messages: Iterable[submission_create_params.Variant0Message],
+        type: Literal["reclassification"],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SubmissionCreateResponse:
+        """
+        Submits messages for reclassification or to report missed detections.
+
+        Args:
+          account_id: Identifier.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    def create(
+        self,
+        *,
+        account_id: str,
+        messages: Iterable[submission_create_params.Variant1Message],
+        type: Literal["missed_detection"],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SubmissionCreateResponse:
+        """
+        Submits messages for reclassification or to report missed detections.
+
+        Args:
+          account_id: Identifier.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @required_args(["account_id", "messages", "type"])
+    def create(
+        self,
+        *,
+        account_id: str,
+        messages: Iterable[submission_create_params.Variant0Message]
+        | Iterable[submission_create_params.Variant1Message],
+        type: Literal["reclassification"] | Literal["missed_detection"],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SubmissionCreateResponse:
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        return self._post(
+            path_template("/accounts/{account_id}/email-security/submissions", account_id=account_id),
+            body=maybe_transform(
+                {
+                    "messages": messages,
+                    "type": type,
+                },
+                submission_create_params.SubmissionCreateParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[SubmissionCreateResponse]._unwrapper,
+            ),
+            cast_to=cast(Type[SubmissionCreateResponse], ResultWrapper[SubmissionCreateResponse]),
+        )
 
     def list(
         self,
@@ -181,6 +279,102 @@ class AsyncSubmissionsResource(AsyncAPIResource):
         """
         return AsyncSubmissionsResourceWithStreamingResponse(self)
 
+    @overload
+    async def create(
+        self,
+        *,
+        account_id: str,
+        messages: Iterable[submission_create_params.Variant0Message],
+        type: Literal["reclassification"],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SubmissionCreateResponse:
+        """
+        Submits messages for reclassification or to report missed detections.
+
+        Args:
+          account_id: Identifier.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @overload
+    async def create(
+        self,
+        *,
+        account_id: str,
+        messages: Iterable[submission_create_params.Variant1Message],
+        type: Literal["missed_detection"],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SubmissionCreateResponse:
+        """
+        Submits messages for reclassification or to report missed detections.
+
+        Args:
+          account_id: Identifier.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @required_args(["account_id", "messages", "type"])
+    async def create(
+        self,
+        *,
+        account_id: str,
+        messages: Iterable[submission_create_params.Variant0Message]
+        | Iterable[submission_create_params.Variant1Message],
+        type: Literal["reclassification"] | Literal["missed_detection"],
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SubmissionCreateResponse:
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        return await self._post(
+            path_template("/accounts/{account_id}/email-security/submissions", account_id=account_id),
+            body=await async_maybe_transform(
+                {
+                    "messages": messages,
+                    "type": type,
+                },
+                submission_create_params.SubmissionCreateParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[SubmissionCreateResponse]._unwrapper,
+            ),
+            cast_to=cast(Type[SubmissionCreateResponse], ResultWrapper[SubmissionCreateResponse]),
+        )
+
     def list(
         self,
         *,
@@ -300,6 +494,9 @@ class SubmissionsResourceWithRawResponse:
     def __init__(self, submissions: SubmissionsResource) -> None:
         self._submissions = submissions
 
+        self.create = to_raw_response_wrapper(
+            submissions.create,
+        )
         self.list = to_raw_response_wrapper(
             submissions.list,
         )
@@ -309,6 +506,9 @@ class AsyncSubmissionsResourceWithRawResponse:
     def __init__(self, submissions: AsyncSubmissionsResource) -> None:
         self._submissions = submissions
 
+        self.create = async_to_raw_response_wrapper(
+            submissions.create,
+        )
         self.list = async_to_raw_response_wrapper(
             submissions.list,
         )
@@ -318,6 +518,9 @@ class SubmissionsResourceWithStreamingResponse:
     def __init__(self, submissions: SubmissionsResource) -> None:
         self._submissions = submissions
 
+        self.create = to_streamed_response_wrapper(
+            submissions.create,
+        )
         self.list = to_streamed_response_wrapper(
             submissions.list,
         )
@@ -327,6 +530,9 @@ class AsyncSubmissionsResourceWithStreamingResponse:
     def __init__(self, submissions: AsyncSubmissionsResource) -> None:
         self._submissions = submissions
 
+        self.create = async_to_streamed_response_wrapper(
+            submissions.create,
+        )
         self.list = async_to_streamed_response_wrapper(
             submissions.list,
         )

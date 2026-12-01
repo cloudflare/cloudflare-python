@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict, List, Union, Iterable
+from typing import Dict, List, Union, Iterable, Optional
 from typing_extensions import Literal, Required, Annotated, TypeAlias, TypedDict
 
 from ..._types import SequenceNotStr
@@ -15,7 +15,12 @@ __all__ = [
     "Variant0AddStyleTag",
     "Variant0Authenticate",
     "Variant0Cookie",
+    "Variant0CustomAI",
+    "Variant0Element",
     "Variant0GotoOptions",
+    "Variant0PDFOptions",
+    "Variant0PDFOptionsMargin",
+    "Variant0ResponseFormat",
     "Variant0ScreenshotOptions",
     "Variant0ScreenshotOptionsClip",
     "Variant0Viewport",
@@ -25,7 +30,12 @@ __all__ = [
     "Variant1AddStyleTag",
     "Variant1Authenticate",
     "Variant1Cookie",
+    "Variant1CustomAI",
+    "Variant1Element",
     "Variant1GotoOptions",
+    "Variant1PDFOptions",
+    "Variant1PDFOptionsMargin",
+    "Variant1ResponseFormat",
     "Variant1ScreenshotOptions",
     "Variant1ScreenshotOptionsClip",
     "Variant1Viewport",
@@ -106,14 +116,32 @@ class Variant0(TypedDict, total=False):
     cookies: Iterable[Variant0Cookie]
     """Check [options](https://pptr.dev/api/puppeteer.page.setcookie)."""
 
+    custom_ai: Iterable[Variant0CustomAI]
+    """Optional list of custom AI models to use for the request.
+
+    The models will be tried in the order provided, and in case a model returns an
+    error, the next one will be used as fallback.
+    """
+
+    elements: Iterable[Variant0Element]
+
     emulate_media_type: Annotated[str, PropertyInfo(alias="emulateMediaType")]
 
-    formats: List[Literal["content", "screenshot", "markdown", "accessibilityTree"]]
+    exclude_external_links: Annotated[bool, PropertyInfo(alias="excludeExternalLinks")]
+
+    formats: List[Literal["content", "screenshot", "markdown", "accessibilityTree", "pdf", "links", "scrape", "json"]]
 
     goto_options: Annotated[Variant0GotoOptions, PropertyInfo(alias="gotoOptions")]
     """Check [options](https://pptr.dev/api/puppeteer.gotooptions)."""
 
     html: str
+
+    interesting_only: Annotated[bool, PropertyInfo(alias="interestingOnly")]
+
+    pdf_options: Annotated[Variant0PDFOptions, PropertyInfo(alias="pdfOptions")]
+    """Check [options](https://pptr.dev/api/puppeteer.pdfoptions)."""
+
+    prompt: str
 
     reject_request_pattern: Annotated[SequenceNotStr[str], PropertyInfo(alias="rejectRequestPattern")]
     """Block undesired requests that match the provided regex patterns, eg.
@@ -151,7 +179,15 @@ class Variant0(TypedDict, total=False):
     'image' or 'script'.
     """
 
+    response_format: Variant0ResponseFormat
+
+    root: str
+
     screenshot_options: Annotated[Variant0ScreenshotOptions, PropertyInfo(alias="screenshotOptions")]
+
+    scroll_page: Annotated[bool, PropertyInfo(alias="scrollPage")]
+
+    selector: str
 
     set_extra_http_headers: Annotated[Dict[str, str], PropertyInfo(alias="setExtraHTTPHeaders")]
 
@@ -161,6 +197,8 @@ class Variant0(TypedDict, total=False):
 
     viewport: Variant0Viewport
     """Check [options](https://pptr.dev/api/puppeteer.page.setviewport)."""
+
+    visible_links_only: Annotated[bool, PropertyInfo(alias="visibleLinksOnly")]
 
     wait_for_selector: Annotated[Variant0WaitForSelector, PropertyInfo(alias="waitForSelector")]
     """Wait for the selector to appear in page.
@@ -227,6 +265,25 @@ class Variant0Cookie(TypedDict, total=False):
     url: str
 
 
+class Variant0CustomAI(TypedDict, total=False):
+    model: Required[str]
+    """AI model to use for the request.
+
+    Must be formed as `<provider>/<model_name>`, e.g.
+    `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+    """
+
+    authorization: str
+    """Authorization token for the AI model: `Bearer <token>`.
+
+    Not needed for workers-ai models.
+    """
+
+
+class Variant0Element(TypedDict, total=False):
+    selector: Required[str]
+
+
 class Variant0GotoOptions(TypedDict, total=False):
     """Check [options](https://pptr.dev/api/puppeteer.gotooptions)."""
 
@@ -243,6 +300,80 @@ class Variant0GotoOptions(TypedDict, total=False):
         ],
         PropertyInfo(alias="waitUntil"),
     ]
+
+
+class Variant0PDFOptionsMargin(TypedDict, total=False):
+    """Set the PDF margins. Useful when setting header and footer."""
+
+    bottom: Union[str, float]
+
+    left: Union[str, float]
+
+    right: Union[str, float]
+
+    top: Union[str, float]
+
+
+class Variant0PDFOptions(TypedDict, total=False):
+    """Check [options](https://pptr.dev/api/puppeteer.pdfoptions)."""
+
+    display_header_footer: Annotated[bool, PropertyInfo(alias="displayHeaderFooter")]
+    """Whether to show the header and footer."""
+
+    footer_template: Annotated[str, PropertyInfo(alias="footerTemplate")]
+    """HTML template for the print footer."""
+
+    format: Literal["letter", "legal", "tabloid", "ledger", "a0", "a1", "a2", "a3", "a4", "a5", "a6"]
+    """Paper format. Takes priority over width and height if set."""
+
+    header_template: Annotated[str, PropertyInfo(alias="headerTemplate")]
+    """HTML template for the print header."""
+
+    height: Union[str, float]
+    """Sets the height of paper. Can be a number or string with unit."""
+
+    landscape: bool
+    """Whether to print in landscape orientation."""
+
+    margin: Variant0PDFOptionsMargin
+    """Set the PDF margins. Useful when setting header and footer."""
+
+    omit_background: Annotated[bool, PropertyInfo(alias="omitBackground")]
+    """Hides default white background and allows generating pdfs with transparency."""
+
+    outline: bool
+    """Generate document outline."""
+
+    page_ranges: Annotated[str, PropertyInfo(alias="pageRanges")]
+    """Paper ranges to print, e.g. '1-5, 8, 11-13'."""
+
+    prefer_css_page_size: Annotated[bool, PropertyInfo(alias="preferCSSPageSize")]
+    """Give CSS @page size priority over other size declarations."""
+
+    print_background: Annotated[bool, PropertyInfo(alias="printBackground")]
+    """Set to true to print background graphics."""
+
+    scale: float
+    """Scales the rendering of the web page. Amount must be between 0.1 and 2."""
+
+    tagged: bool
+    """Generate tagged (accessible) PDF."""
+
+    timeout: float
+    """Timeout in milliseconds."""
+
+    width: Union[str, float]
+    """Sets the width of paper. Can be a number or string with unit."""
+
+
+class Variant0ResponseFormat(TypedDict, total=False):
+    type: Required[str]
+
+    json_schema: Optional[Dict[str, object]]
+    """Schema for the response format.
+
+    More information here: https://developers.cloudflare.com/workers-ai/json-mode/
+    """
 
 
 class Variant0ScreenshotOptionsClip(TypedDict, total=False):
@@ -379,12 +510,30 @@ class Variant1(TypedDict, total=False):
     cookies: Iterable[Variant1Cookie]
     """Check [options](https://pptr.dev/api/puppeteer.page.setcookie)."""
 
+    custom_ai: Iterable[Variant1CustomAI]
+    """Optional list of custom AI models to use for the request.
+
+    The models will be tried in the order provided, and in case a model returns an
+    error, the next one will be used as fallback.
+    """
+
+    elements: Iterable[Variant1Element]
+
     emulate_media_type: Annotated[str, PropertyInfo(alias="emulateMediaType")]
 
-    formats: List[Literal["content", "screenshot", "markdown", "accessibilityTree"]]
+    exclude_external_links: Annotated[bool, PropertyInfo(alias="excludeExternalLinks")]
+
+    formats: List[Literal["content", "screenshot", "markdown", "accessibilityTree", "pdf", "links", "scrape", "json"]]
 
     goto_options: Annotated[Variant1GotoOptions, PropertyInfo(alias="gotoOptions")]
     """Check [options](https://pptr.dev/api/puppeteer.gotooptions)."""
+
+    interesting_only: Annotated[bool, PropertyInfo(alias="interestingOnly")]
+
+    pdf_options: Annotated[Variant1PDFOptions, PropertyInfo(alias="pdfOptions")]
+    """Check [options](https://pptr.dev/api/puppeteer.pdfoptions)."""
+
+    prompt: str
 
     reject_request_pattern: Annotated[SequenceNotStr[str], PropertyInfo(alias="rejectRequestPattern")]
     """Block undesired requests that match the provided regex patterns, eg.
@@ -422,7 +571,15 @@ class Variant1(TypedDict, total=False):
     'image' or 'script'.
     """
 
+    response_format: Variant1ResponseFormat
+
+    root: str
+
     screenshot_options: Annotated[Variant1ScreenshotOptions, PropertyInfo(alias="screenshotOptions")]
+
+    scroll_page: Annotated[bool, PropertyInfo(alias="scrollPage")]
+
+    selector: str
 
     set_extra_http_headers: Annotated[Dict[str, str], PropertyInfo(alias="setExtraHTTPHeaders")]
 
@@ -434,6 +591,8 @@ class Variant1(TypedDict, total=False):
 
     viewport: Variant1Viewport
     """Check [options](https://pptr.dev/api/puppeteer.page.setviewport)."""
+
+    visible_links_only: Annotated[bool, PropertyInfo(alias="visibleLinksOnly")]
 
     wait_for_selector: Annotated[Variant1WaitForSelector, PropertyInfo(alias="waitForSelector")]
     """Wait for the selector to appear in page.
@@ -500,6 +659,25 @@ class Variant1Cookie(TypedDict, total=False):
     url: str
 
 
+class Variant1CustomAI(TypedDict, total=False):
+    model: Required[str]
+    """AI model to use for the request.
+
+    Must be formed as `<provider>/<model_name>`, e.g.
+    `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+    """
+
+    authorization: str
+    """Authorization token for the AI model: `Bearer <token>`.
+
+    Not needed for workers-ai models.
+    """
+
+
+class Variant1Element(TypedDict, total=False):
+    selector: Required[str]
+
+
 class Variant1GotoOptions(TypedDict, total=False):
     """Check [options](https://pptr.dev/api/puppeteer.gotooptions)."""
 
@@ -516,6 +694,80 @@ class Variant1GotoOptions(TypedDict, total=False):
         ],
         PropertyInfo(alias="waitUntil"),
     ]
+
+
+class Variant1PDFOptionsMargin(TypedDict, total=False):
+    """Set the PDF margins. Useful when setting header and footer."""
+
+    bottom: Union[str, float]
+
+    left: Union[str, float]
+
+    right: Union[str, float]
+
+    top: Union[str, float]
+
+
+class Variant1PDFOptions(TypedDict, total=False):
+    """Check [options](https://pptr.dev/api/puppeteer.pdfoptions)."""
+
+    display_header_footer: Annotated[bool, PropertyInfo(alias="displayHeaderFooter")]
+    """Whether to show the header and footer."""
+
+    footer_template: Annotated[str, PropertyInfo(alias="footerTemplate")]
+    """HTML template for the print footer."""
+
+    format: Literal["letter", "legal", "tabloid", "ledger", "a0", "a1", "a2", "a3", "a4", "a5", "a6"]
+    """Paper format. Takes priority over width and height if set."""
+
+    header_template: Annotated[str, PropertyInfo(alias="headerTemplate")]
+    """HTML template for the print header."""
+
+    height: Union[str, float]
+    """Sets the height of paper. Can be a number or string with unit."""
+
+    landscape: bool
+    """Whether to print in landscape orientation."""
+
+    margin: Variant1PDFOptionsMargin
+    """Set the PDF margins. Useful when setting header and footer."""
+
+    omit_background: Annotated[bool, PropertyInfo(alias="omitBackground")]
+    """Hides default white background and allows generating pdfs with transparency."""
+
+    outline: bool
+    """Generate document outline."""
+
+    page_ranges: Annotated[str, PropertyInfo(alias="pageRanges")]
+    """Paper ranges to print, e.g. '1-5, 8, 11-13'."""
+
+    prefer_css_page_size: Annotated[bool, PropertyInfo(alias="preferCSSPageSize")]
+    """Give CSS @page size priority over other size declarations."""
+
+    print_background: Annotated[bool, PropertyInfo(alias="printBackground")]
+    """Set to true to print background graphics."""
+
+    scale: float
+    """Scales the rendering of the web page. Amount must be between 0.1 and 2."""
+
+    tagged: bool
+    """Generate tagged (accessible) PDF."""
+
+    timeout: float
+    """Timeout in milliseconds."""
+
+    width: Union[str, float]
+    """Sets the width of paper. Can be a number or string with unit."""
+
+
+class Variant1ResponseFormat(TypedDict, total=False):
+    type: Required[str]
+
+    json_schema: Optional[Dict[str, object]]
+    """Schema for the response format.
+
+    More information here: https://developers.cloudflare.com/workers-ai/json-mode/
+    """
 
 
 class Variant1ScreenshotOptionsClip(TypedDict, total=False):

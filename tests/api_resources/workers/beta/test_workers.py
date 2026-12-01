@@ -38,6 +38,11 @@ class TestWorkers:
             name="my-worker",
             logpush=True,
             observability={
+                "agents": {
+                    "enabled": True,
+                    "head_sampling_rate": 1,
+                    "persist": True,
+                },
                 "enabled": True,
                 "head_sampling_rate": 1,
                 "issues": {"enabled": True},
@@ -69,6 +74,11 @@ class TestWorkers:
                 },
                 "logpush": True,
                 "observability": {
+                    "agents": {
+                        "enabled": True,
+                        "head_sampling_rate": 1,
+                        "persist": True,
+                    },
                     "enabled": True,
                     "head_sampling_rate": 1,
                     "issues": {"enabled": True},
@@ -156,6 +166,11 @@ class TestWorkers:
             name="my-worker",
             logpush=True,
             observability={
+                "agents": {
+                    "enabled": True,
+                    "head_sampling_rate": 1,
+                    "persist": True,
+                },
                 "enabled": True,
                 "head_sampling_rate": 1,
                 "issues": {"enabled": True},
@@ -187,6 +202,11 @@ class TestWorkers:
                 },
                 "logpush": True,
                 "observability": {
+                    "agents": {
+                        "enabled": True,
+                        "head_sampling_rate": 1,
+                        "persist": True,
+                    },
                     "enabled": True,
                     "head_sampling_rate": 1,
                     "issues": {"enabled": True},
@@ -393,6 +413,11 @@ class TestWorkers:
             logpush=True,
             name="my-worker",
             observability={
+                "agents": {
+                    "enabled": True,
+                    "head_sampling_rate": 1,
+                    "persist": True,
+                },
                 "enabled": True,
                 "head_sampling_rate": 1,
                 "issues": {"enabled": True},
@@ -430,6 +455,11 @@ class TestWorkers:
                 },
                 "logpush": True,
                 "observability": {
+                    "agents": {
+                        "enabled": True,
+                        "head_sampling_rate": 1,
+                        "persist": True,
+                    },
                     "enabled": True,
                     "head_sampling_rate": 1,
                     "issues": {"enabled": True},
@@ -590,6 +620,11 @@ class TestAsyncWorkers:
             name="my-worker",
             logpush=True,
             observability={
+                "agents": {
+                    "enabled": True,
+                    "head_sampling_rate": 1,
+                    "persist": True,
+                },
                 "enabled": True,
                 "head_sampling_rate": 1,
                 "issues": {"enabled": True},
@@ -621,6 +656,11 @@ class TestAsyncWorkers:
                 },
                 "logpush": True,
                 "observability": {
+                    "agents": {
+                        "enabled": True,
+                        "head_sampling_rate": 1,
+                        "persist": True,
+                    },
                     "enabled": True,
                     "head_sampling_rate": 1,
                     "issues": {"enabled": True},
@@ -708,6 +748,11 @@ class TestAsyncWorkers:
             name="my-worker",
             logpush=True,
             observability={
+                "agents": {
+                    "enabled": True,
+                    "head_sampling_rate": 1,
+                    "persist": True,
+                },
                 "enabled": True,
                 "head_sampling_rate": 1,
                 "issues": {"enabled": True},
@@ -739,6 +784,11 @@ class TestAsyncWorkers:
                 },
                 "logpush": True,
                 "observability": {
+                    "agents": {
+                        "enabled": True,
+                        "head_sampling_rate": 1,
+                        "persist": True,
+                    },
                     "enabled": True,
                     "head_sampling_rate": 1,
                     "issues": {"enabled": True},
@@ -945,6 +995,11 @@ class TestAsyncWorkers:
             logpush=True,
             name="my-worker",
             observability={
+                "agents": {
+                    "enabled": True,
+                    "head_sampling_rate": 1,
+                    "persist": True,
+                },
                 "enabled": True,
                 "head_sampling_rate": 1,
                 "issues": {"enabled": True},
@@ -982,6 +1037,11 @@ class TestAsyncWorkers:
                 },
                 "logpush": True,
                 "observability": {
+                    "agents": {
+                        "enabled": True,
+                        "head_sampling_rate": 1,
+                        "persist": True,
+                    },
                     "enabled": True,
                     "head_sampling_rate": 1,
                     "issues": {"enabled": True},

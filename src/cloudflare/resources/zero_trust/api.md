@@ -202,11 +202,16 @@ Methods:
 Types:
 
 ```python
-from cloudflare.types.zero_trust.devices import DeviceListResponse, DeviceGetResponse
+from cloudflare.types.zero_trust.devices import (
+    DeviceUpdateResponse,
+    DeviceListResponse,
+    DeviceGetResponse,
+)
 ```
 
 Methods:
 
+- <code title="patch /accounts/{account_id}/devices/physical-devices/{device_id}">client.zero*trust.devices.devices.<a href="./src/cloudflare/resources/zero_trust/devices/devices*.py">update</a>(device_id, \*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/devices/device_update_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/devices/device_update_response.py">DeviceUpdateResponse</a></code>
 - <code title="get /accounts/{account_id}/devices/physical-devices">client.zero*trust.devices.devices.<a href="./src/cloudflare/resources/zero_trust/devices/devices*.py">list</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/devices/device_list_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/devices/device_list_response.py">SyncCursorPagination[DeviceListResponse]</a></code>
 - <code title="delete /accounts/{account_id}/devices/physical-devices/{device_id}">client.zero*trust.devices.devices.<a href="./src/cloudflare/resources/zero_trust/devices/devices*.py">delete</a>(device_id, \*, account_id) -> object</code>
 - <code title="get /accounts/{account_id}/devices/physical-devices/{device_id}">client.zero*trust.devices.devices.<a href="./src/cloudflare/resources/zero_trust/devices/devices*.py">get</a>(device_id, \*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/devices/device_get_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/devices/device_get_response.py">DeviceGetResponse</a></code>
@@ -284,13 +289,17 @@ Methods:
 Types:
 
 ```python
-from cloudflare.types.zero_trust.devices import DeploymentGroup, DeploymentGroupDeleteResponse
+from cloudflare.types.zero_trust.devices import (
+    DeploymentGroup,
+    DeploymentGroupListResponse,
+    DeploymentGroupDeleteResponse,
+)
 ```
 
 Methods:
 
 - <code title="post /accounts/{account_id}/devices/deployment-groups">client.zero_trust.devices.deployment_groups.<a href="./src/cloudflare/resources/zero_trust/devices/deployment_groups.py">create</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/devices/deployment_group_create_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/devices/deployment_group.py">DeploymentGroup</a></code>
-- <code title="get /accounts/{account_id}/devices/deployment-groups">client.zero_trust.devices.deployment_groups.<a href="./src/cloudflare/resources/zero_trust/devices/deployment_groups.py">list</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/devices/deployment_group_list_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/devices/deployment_group.py">SyncV4PagePaginationArray[DeploymentGroup]</a></code>
+- <code title="get /accounts/{account_id}/devices/deployment-groups">client.zero_trust.devices.deployment_groups.<a href="./src/cloudflare/resources/zero_trust/devices/deployment_groups.py">list</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/devices/deployment_group_list_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/devices/deployment_group_list_response.py">DeploymentGroupListResponse</a></code>
 - <code title="delete /accounts/{account_id}/devices/deployment-groups/{group_id}">client.zero_trust.devices.deployment_groups.<a href="./src/cloudflare/resources/zero_trust/devices/deployment_groups.py">delete</a>(group_id, \*, account_id) -> <a href="./src/cloudflare/types/zero_trust/devices/deployment_group_delete_response.py">DeploymentGroupDeleteResponse</a></code>
 - <code title="patch /accounts/{account_id}/devices/deployment-groups/{group_id}">client.zero_trust.devices.deployment_groups.<a href="./src/cloudflare/resources/zero_trust/devices/deployment_groups.py">edit</a>(group_id, \*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/devices/deployment_group_edit_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/devices/deployment_group.py">DeploymentGroup</a></code>
 - <code title="get /accounts/{account_id}/devices/deployment-groups/{group_id}">client.zero_trust.devices.deployment_groups.<a href="./src/cloudflare/resources/zero_trust/devices/deployment_groups.py">get</a>(group_id, \*, account_id) -> <a href="./src/cloudflare/types/zero_trust/devices/deployment_group.py">DeploymentGroup</a></code>
@@ -505,11 +514,16 @@ Methods:
 Types:
 
 ```python
-from cloudflare.types.zero_trust.devices import OverrideCodeListResponse, OverrideCodeGetResponse
+from cloudflare.types.zero_trust.devices import (
+    OverrideCodeCreateResponse,
+    OverrideCodeListResponse,
+    OverrideCodeGetResponse,
+)
 ```
 
 Methods:
 
+- <code title="post /accounts/{account_id}/devices/override_codes">client.zero_trust.devices.override_codes.<a href="./src/cloudflare/resources/zero_trust/devices/override_codes.py">create</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/devices/override_code_create_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/devices/override_code_create_response.py">OverrideCodeCreateResponse</a></code>
 - <code title="get /accounts/{account_id}/devices/{device_id}/override_codes">client.zero_trust.devices.override_codes.<a href="./src/cloudflare/resources/zero_trust/devices/override_codes.py">list</a>(device_id, \*, account_id) -> <a href="./src/cloudflare/types/zero_trust/devices/override_code_list_response.py">Optional[OverrideCodeListResponse]</a></code>
 - <code title="get /accounts/{account_id}/devices/registrations/{registration_id}/override_codes">client.zero_trust.devices.override_codes.<a href="./src/cloudflare/resources/zero_trust/devices/override_codes.py">get</a>(registration_id, \*, account_id) -> <a href="./src/cloudflare/types/zero_trust/devices/override_code_get_response.py">OverrideCodeGetResponse</a></code>
 
@@ -605,6 +619,26 @@ Methods:
 
 - <code title="put /accounts/{account_id}/access/organizations/doh">client.zero_trust.organizations.doh.<a href="./src/cloudflare/resources/zero_trust/organizations/doh.py">update</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/organizations/doh_update_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/organizations/doh_update_response.py">Optional[DOHUpdateResponse]</a></code>
 - <code title="get /accounts/{account_id}/access/organizations/doh">client.zero_trust.organizations.doh.<a href="./src/cloudflare/resources/zero_trust/organizations/doh.py">get</a>(\*, account_id) -> <a href="./src/cloudflare/types/zero_trust/organizations/doh_get_response.py">Optional[DOHGetResponse]</a></code>
+
+### TrustSettings
+
+Types:
+
+```python
+from cloudflare.types.zero_trust.organizations import (
+    TrustSettingUpdateResponse,
+    TrustSettingDeleteResponse,
+    TrustSettingGetResponse,
+    TrustSettingReplaceResponse,
+)
+```
+
+Methods:
+
+- <code title="patch /accounts/{account_id}/access/organizations/trust_settings">client.zero_trust.organizations.trust_settings.<a href="./src/cloudflare/resources/zero_trust/organizations/trust_settings.py">update</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/organizations/trust_setting_update_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/organizations/trust_setting_update_response.py">Optional[TrustSettingUpdateResponse]</a></code>
+- <code title="delete /accounts/{account_id}/access/organizations/trust_settings">client.zero_trust.organizations.trust_settings.<a href="./src/cloudflare/resources/zero_trust/organizations/trust_settings.py">delete</a>(\*, account_id) -> <a href="./src/cloudflare/types/zero_trust/organizations/trust_setting_delete_response.py">Optional[TrustSettingDeleteResponse]</a></code>
+- <code title="get /accounts/{account_id}/access/organizations/trust_settings">client.zero_trust.organizations.trust_settings.<a href="./src/cloudflare/resources/zero_trust/organizations/trust_settings.py">get</a>(\*, account_id) -> <a href="./src/cloudflare/types/zero_trust/organizations/trust_setting_get_response.py">Optional[TrustSettingGetResponse]</a></code>
+- <code title="put /accounts/{account_id}/access/organizations/trust_settings">client.zero_trust.organizations.trust_settings.<a href="./src/cloudflare/resources/zero_trust/organizations/trust_settings.py">replace</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/organizations/trust_setting_replace_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/organizations/trust_setting_replace_response.py">Optional[TrustSettingReplaceResponse]</a></code>
 
 ## Seats
 
@@ -1271,7 +1305,7 @@ from cloudflare.types.zero_trust.casb import ApplicationListResponse, Applicatio
 Methods:
 
 - <code title="get /accounts/{account_id}/one/applications">client.zero_trust.casb.applications.<a href="./src/cloudflare/resources/zero_trust/casb/applications/applications.py">list</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/casb/application_list_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/casb/application_list_response.py">SyncSinglePage[ApplicationListResponse]</a></code>
-- <code title="get /accounts/{account_id}/one/applications/{application_id}">client.zero_trust.casb.applications.<a href="./src/cloudflare/resources/zero_trust/casb/applications/applications.py">get</a>(application_id, \*, account_id) -> <a href="./src/cloudflare/types/zero_trust/casb/application_get_response.py">ApplicationGetResponse</a></code>
+- <code title="get /accounts/{account_id}/one/applications/{application_id}">client.zero_trust.casb.applications.<a href="./src/cloudflare/resources/zero_trust/casb/applications/applications.py">get</a>(application_id, \*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/casb/application_get_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/casb/application_get_response.py">ApplicationGetResponse</a></code>
 
 #### AuthMethods
 
@@ -1764,6 +1798,7 @@ Types:
 ```python
 from cloudflare.types.zero_trust.tunnels.cloudflared import (
     ConfigurationUpdateResponse,
+    ConfigurationDeleteResponse,
     ConfigurationGetResponse,
 )
 ```
@@ -1771,6 +1806,7 @@ from cloudflare.types.zero_trust.tunnels.cloudflared import (
 Methods:
 
 - <code title="put /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations">client.zero_trust.tunnels.cloudflared.configurations.<a href="./src/cloudflare/resources/zero_trust/tunnels/cloudflared/configurations.py">update</a>(tunnel_id, \*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/tunnels/cloudflared/configuration_update_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/tunnels/cloudflared/configuration_update_response.py">Optional[ConfigurationUpdateResponse]</a></code>
+- <code title="delete /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations">client.zero_trust.tunnels.cloudflared.configurations.<a href="./src/cloudflare/resources/zero_trust/tunnels/cloudflared/configurations.py">delete</a>(tunnel_id, \*, account_id) -> <a href="./src/cloudflare/types/zero_trust/tunnels/cloudflared/configuration_delete_response.py">Optional[ConfigurationDeleteResponse]</a></code>
 - <code title="get /accounts/{account_id}/cfd_tunnel/{tunnel_id}/configurations">client.zero_trust.tunnels.cloudflared.configurations.<a href="./src/cloudflare/resources/zero_trust/tunnels/cloudflared/configurations.py">get</a>(tunnel_id, \*, account_id) -> <a href="./src/cloudflare/types/zero_trust/tunnels/cloudflared/configuration_get_response.py">Optional[ConfigurationGetResponse]</a></code>
 
 #### Connections
@@ -1895,6 +1931,21 @@ Methods:
 
 - <code title="put /accounts/{account_id}/warp_connector/{tunnel_id}/configurations">client.zero_trust.tunnels.warp_connector.configurations.<a href="./src/cloudflare/resources/zero_trust/tunnels/warp_connector/configurations.py">update</a>(tunnel_id, \*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/tunnels/warp_connector/configuration_update_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/tunnels/warp_connector/configuration_update_response.py">Optional[ConfigurationUpdateResponse]</a></code>
 - <code title="get /accounts/{account_id}/warp_connector/{tunnel_id}/configurations">client.zero_trust.tunnels.warp_connector.configurations.<a href="./src/cloudflare/resources/zero_trust/tunnels/warp_connector/configurations.py">get</a>(tunnel_id, \*, account_id) -> <a href="./src/cloudflare/types/zero_trust/tunnels/warp_connector/configuration_get_response.py">Optional[ConfigurationGetResponse]</a></code>
+
+## Regions
+
+Types:
+
+```python
+from cloudflare.types.zero_trust import AccountRegion, ActiveAccountRegion
+```
+
+Methods:
+
+- <code title="put /accounts/{account_id}/zerotrust/region">client.zero_trust.regions.<a href="./src/cloudflare/resources/zero_trust/regions.py">update</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/region_update_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/active_account_region.py">ActiveAccountRegion</a></code>
+- <code title="get /accounts/{account_id}/zerotrust/regions">client.zero_trust.regions.<a href="./src/cloudflare/resources/zero_trust/regions.py">list</a>(\*, account_id) -> <a href="./src/cloudflare/types/zero_trust/account_region.py">SyncSinglePage[AccountRegion]</a></code>
+- <code title="delete /accounts/{account_id}/zerotrust/region">client.zero_trust.regions.<a href="./src/cloudflare/resources/zero_trust/regions.py">delete</a>(\*, account_id) -> <a href="./src/cloudflare/types/zero_trust/active_account_region.py">ActiveAccountRegion</a></code>
+- <code title="get /accounts/{account_id}/zerotrust/region">client.zero_trust.regions.<a href="./src/cloudflare/resources/zero_trust/regions.py">get</a>(\*, account_id) -> <a href="./src/cloudflare/types/zero_trust/active_account_region.py">ActiveAccountRegion</a></code>
 
 ## ConnectivitySettings
 
@@ -2647,7 +2698,7 @@ from cloudflare.types.zero_trust.networks import VirtualNetwork
 Methods:
 
 - <code title="post /accounts/{account_id}/teamnet/virtual_networks">client.zero_trust.networks.virtual_networks.<a href="./src/cloudflare/resources/zero_trust/networks/virtual_networks.py">create</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/networks/virtual_network_create_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/networks/virtual_network.py">VirtualNetwork</a></code>
-- <code title="get /accounts/{account_id}/teamnet/virtual_networks">client.zero_trust.networks.virtual_networks.<a href="./src/cloudflare/resources/zero_trust/networks/virtual_networks.py">list</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/networks/virtual_network_list_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/networks/virtual_network.py">SyncSinglePage[VirtualNetwork]</a></code>
+- <code title="get /accounts/{account_id}/teamnet/virtual_networks">client.zero_trust.networks.virtual_networks.<a href="./src/cloudflare/resources/zero_trust/networks/virtual_networks.py">list</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/networks/virtual_network_list_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/networks/virtual_network.py">SyncV4PagePaginationArray[VirtualNetwork]</a></code>
 - <code title="delete /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}">client.zero_trust.networks.virtual_networks.<a href="./src/cloudflare/resources/zero_trust/networks/virtual_networks.py">delete</a>(virtual_network_id, \*, account_id) -> <a href="./src/cloudflare/types/zero_trust/networks/virtual_network.py">VirtualNetwork</a></code>
 - <code title="patch /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}">client.zero_trust.networks.virtual_networks.<a href="./src/cloudflare/resources/zero_trust/networks/virtual_networks.py">edit</a>(virtual_network_id, \*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/networks/virtual_network_edit_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/networks/virtual_network.py">VirtualNetwork</a></code>
 - <code title="get /accounts/{account_id}/teamnet/virtual_networks/{virtual_network_id}">client.zero_trust.networks.virtual_networks.<a href="./src/cloudflare/resources/zero_trust/networks/virtual_networks.py">get</a>(virtual_network_id, \*, account_id) -> <a href="./src/cloudflare/types/zero_trust/networks/virtual_network.py">VirtualNetwork</a></code>
@@ -2712,7 +2763,7 @@ from cloudflare.types.zero_trust import RiskScoringGetResponse
 
 Methods:
 
-- <code title="get /accounts/{account_id}/zt_risk_scoring/{user_id}">client.zero_trust.risk_scoring.<a href="./src/cloudflare/resources/zero_trust/risk_scoring/risk_scoring.py">get</a>(user_id, \*, account_id) -> <a href="./src/cloudflare/types/zero_trust/risk_scoring_get_response.py">Optional[RiskScoringGetResponse]</a></code>
+- <code title="get /accounts/{account_id}/zt_risk_scoring/{user_id}">client.zero_trust.risk_scoring.<a href="./src/cloudflare/resources/zero_trust/risk_scoring/risk_scoring.py">get</a>(user_id, \*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/risk_scoring_get_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/risk_scoring_get_response.py">Optional[RiskScoringGetResponse]</a></code>
 - <code title="post /accounts/{account_id}/zt_risk_scoring/{user_id}/reset">client.zero_trust.risk_scoring.<a href="./src/cloudflare/resources/zero_trust/risk_scoring/risk_scoring.py">reset</a>(user_id, \*, account_id) -> object</code>
 
 ### Behaviours
@@ -2738,7 +2789,7 @@ from cloudflare.types.zero_trust.risk_scoring import SummaryGetResponse
 
 Methods:
 
-- <code title="get /accounts/{account_id}/zt_risk_scoring/summary">client.zero_trust.risk_scoring.summary.<a href="./src/cloudflare/resources/zero_trust/risk_scoring/summary.py">get</a>(\*, account_id) -> <a href="./src/cloudflare/types/zero_trust/risk_scoring/summary_get_response.py">Optional[SummaryGetResponse]</a></code>
+- <code title="get /accounts/{account_id}/zt_risk_scoring/summary">client.zero_trust.risk_scoring.summary.<a href="./src/cloudflare/resources/zero_trust/risk_scoring/summary.py">get</a>(\*, account_id, \*\*<a href="src/cloudflare/types/zero_trust/risk_scoring/summary_get_params.py">params</a>) -> <a href="./src/cloudflare/types/zero_trust/risk_scoring/summary_get_response.py">Optional[SummaryGetResponse]</a></code>
 
 ### Integrations
 

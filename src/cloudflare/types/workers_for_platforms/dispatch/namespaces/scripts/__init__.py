@@ -10,6 +10,7 @@ from .setting_edit_params import SettingEditParams as SettingEditParams
 from .tag_delete_response import TagDeleteResponse as TagDeleteResponse
 from .tag_update_response import TagUpdateResponse as TagUpdateResponse
 from .binding_get_response import BindingGetResponse as BindingGetResponse
+from .content_get_response import ContentGetResponse as ContentGetResponse
 from .secret_delete_params import SecretDeleteParams as SecretDeleteParams
 from .secret_list_response import SecretListResponse as SecretListResponse
 from .secret_update_params import SecretUpdateParams as SecretUpdateParams

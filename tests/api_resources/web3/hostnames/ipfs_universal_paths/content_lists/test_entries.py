@@ -184,7 +184,7 @@ class TestEntries:
             identifier="023e105f4ecef8ad9ca31a8372d0c353",
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
         )
-        assert_matches_type(Optional[EntryListResponse], entry, path=["response"])
+        assert_matches_type(EntryListResponse, entry, path=["response"])
 
     @parametrize
     def test_raw_response_list(self, client: Cloudflare) -> None:
@@ -196,7 +196,7 @@ class TestEntries:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         entry = response.parse()
-        assert_matches_type(Optional[EntryListResponse], entry, path=["response"])
+        assert_matches_type(EntryListResponse, entry, path=["response"])
 
     @parametrize
     def test_streaming_response_list(self, client: Cloudflare) -> None:
@@ -208,7 +208,7 @@ class TestEntries:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             entry = response.parse()
-            assert_matches_type(Optional[EntryListResponse], entry, path=["response"])
+            assert_matches_type(EntryListResponse, entry, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -525,7 +525,7 @@ class TestAsyncEntries:
             identifier="023e105f4ecef8ad9ca31a8372d0c353",
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
         )
-        assert_matches_type(Optional[EntryListResponse], entry, path=["response"])
+        assert_matches_type(EntryListResponse, entry, path=["response"])
 
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncCloudflare) -> None:
@@ -537,7 +537,7 @@ class TestAsyncEntries:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         entry = await response.parse()
-        assert_matches_type(Optional[EntryListResponse], entry, path=["response"])
+        assert_matches_type(EntryListResponse, entry, path=["response"])
 
     @parametrize
     async def test_streaming_response_list(self, async_client: AsyncCloudflare) -> None:
@@ -549,7 +549,7 @@ class TestAsyncEntries:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             entry = await response.parse()
-            assert_matches_type(Optional[EntryListResponse], entry, path=["response"])
+            assert_matches_type(EntryListResponse, entry, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

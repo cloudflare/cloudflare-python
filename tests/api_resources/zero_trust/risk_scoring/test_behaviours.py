@@ -23,26 +23,16 @@ class TestBehaviours:
     @parametrize
     def test_method_update(self, client: Cloudflare) -> None:
         behaviour = client.zero_trust.risk_scoring.behaviours.update(
-            account_id="account_id",
-            behaviors={
-                "foo": {
-                    "enabled": True,
-                    "risk_level": "info",
-                }
-            },
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+            behaviors={"foo": {"enabled": True}},
         )
         assert_matches_type(Optional[BehaviourUpdateResponse], behaviour, path=["response"])
 
     @parametrize
     def test_raw_response_update(self, client: Cloudflare) -> None:
         response = client.zero_trust.risk_scoring.behaviours.with_raw_response.update(
-            account_id="account_id",
-            behaviors={
-                "foo": {
-                    "enabled": True,
-                    "risk_level": "info",
-                }
-            },
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+            behaviors={"foo": {"enabled": True}},
         )
 
         assert response.is_closed is True
@@ -53,13 +43,8 @@ class TestBehaviours:
     @parametrize
     def test_streaming_response_update(self, client: Cloudflare) -> None:
         with client.zero_trust.risk_scoring.behaviours.with_streaming_response.update(
-            account_id="account_id",
-            behaviors={
-                "foo": {
-                    "enabled": True,
-                    "risk_level": "info",
-                }
-            },
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+            behaviors={"foo": {"enabled": True}},
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -74,25 +59,20 @@ class TestBehaviours:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             client.zero_trust.risk_scoring.behaviours.with_raw_response.update(
                 account_id="",
-                behaviors={
-                    "foo": {
-                        "enabled": True,
-                        "risk_level": "info",
-                    }
-                },
+                behaviors={"foo": {"enabled": True}},
             )
 
     @parametrize
     def test_method_get(self, client: Cloudflare) -> None:
         behaviour = client.zero_trust.risk_scoring.behaviours.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
         assert_matches_type(Optional[BehaviourGetResponse], behaviour, path=["response"])
 
     @parametrize
     def test_raw_response_get(self, client: Cloudflare) -> None:
         response = client.zero_trust.risk_scoring.behaviours.with_raw_response.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
 
         assert response.is_closed is True
@@ -103,7 +83,7 @@ class TestBehaviours:
     @parametrize
     def test_streaming_response_get(self, client: Cloudflare) -> None:
         with client.zero_trust.risk_scoring.behaviours.with_streaming_response.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -129,26 +109,16 @@ class TestAsyncBehaviours:
     @parametrize
     async def test_method_update(self, async_client: AsyncCloudflare) -> None:
         behaviour = await async_client.zero_trust.risk_scoring.behaviours.update(
-            account_id="account_id",
-            behaviors={
-                "foo": {
-                    "enabled": True,
-                    "risk_level": "info",
-                }
-            },
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+            behaviors={"foo": {"enabled": True}},
         )
         assert_matches_type(Optional[BehaviourUpdateResponse], behaviour, path=["response"])
 
     @parametrize
     async def test_raw_response_update(self, async_client: AsyncCloudflare) -> None:
         response = await async_client.zero_trust.risk_scoring.behaviours.with_raw_response.update(
-            account_id="account_id",
-            behaviors={
-                "foo": {
-                    "enabled": True,
-                    "risk_level": "info",
-                }
-            },
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+            behaviors={"foo": {"enabled": True}},
         )
 
         assert response.is_closed is True
@@ -159,13 +129,8 @@ class TestAsyncBehaviours:
     @parametrize
     async def test_streaming_response_update(self, async_client: AsyncCloudflare) -> None:
         async with async_client.zero_trust.risk_scoring.behaviours.with_streaming_response.update(
-            account_id="account_id",
-            behaviors={
-                "foo": {
-                    "enabled": True,
-                    "risk_level": "info",
-                }
-            },
+            account_id="0ee7ea44703746e777422a5a11d797b9",
+            behaviors={"foo": {"enabled": True}},
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -180,25 +145,20 @@ class TestAsyncBehaviours:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `account_id` but received ''"):
             await async_client.zero_trust.risk_scoring.behaviours.with_raw_response.update(
                 account_id="",
-                behaviors={
-                    "foo": {
-                        "enabled": True,
-                        "risk_level": "info",
-                    }
-                },
+                behaviors={"foo": {"enabled": True}},
             )
 
     @parametrize
     async def test_method_get(self, async_client: AsyncCloudflare) -> None:
         behaviour = await async_client.zero_trust.risk_scoring.behaviours.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
         assert_matches_type(Optional[BehaviourGetResponse], behaviour, path=["response"])
 
     @parametrize
     async def test_raw_response_get(self, async_client: AsyncCloudflare) -> None:
         response = await async_client.zero_trust.risk_scoring.behaviours.with_raw_response.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         )
 
         assert response.is_closed is True
@@ -209,7 +169,7 @@ class TestAsyncBehaviours:
     @parametrize
     async def test_streaming_response_get(self, async_client: AsyncCloudflare) -> None:
         async with async_client.zero_trust.risk_scoring.behaviours.with_streaming_response.get(
-            account_id="account_id",
+            account_id="0ee7ea44703746e777422a5a11d797b9",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"

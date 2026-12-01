@@ -58,17 +58,23 @@ class QueriesResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> QueryGetResponse:
-        """
-        Get all saved brand protection queries for an account
+        """Lists the account's saved domain queries, most recently updated first.
+
+        Set `id`
+        to return a single query object instead of an array. Set `page` or `per_page` to
+        paginate the list; the response then includes `result_info`. Without them, every
+        query is returned.
 
         Args:
-          page: Optional page number for paginated list requests. Defaults to 1 when only
-              per_page is supplied. Omit page and per_page to preserve the legacy full-list
-              response.
+          id: ID of a domain query. When set, `result` is that single query object instead of
+              an array, and `page` and `per_page` are ignored.
 
-          per_page: Optional number of queries per page for paginated list requests. Defaults to 100
-              when only page is supplied. Maximum 100. Omit page and per_page to preserve the
-              legacy full-list response.
+          page: Page number for paginated list requests. Defaults to 1 when only per_page is
+              supplied. Omit page and per_page to return every query.
+
+          per_page: Number of queries per page for paginated list requests. Defaults to 100 when
+              only page is supplied. Maximum 100. Omit page and per_page to return every
+              query.
 
           extra_headers: Send extra headers
 
@@ -142,17 +148,23 @@ class AsyncQueriesResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> QueryGetResponse:
-        """
-        Get all saved brand protection queries for an account
+        """Lists the account's saved domain queries, most recently updated first.
+
+        Set `id`
+        to return a single query object instead of an array. Set `page` or `per_page` to
+        paginate the list; the response then includes `result_info`. Without them, every
+        query is returned.
 
         Args:
-          page: Optional page number for paginated list requests. Defaults to 1 when only
-              per_page is supplied. Omit page and per_page to preserve the legacy full-list
-              response.
+          id: ID of a domain query. When set, `result` is that single query object instead of
+              an array, and `page` and `per_page` are ignored.
 
-          per_page: Optional number of queries per page for paginated list requests. Defaults to 100
-              when only page is supplied. Maximum 100. Omit page and per_page to preserve the
-              legacy full-list response.
+          page: Page number for paginated list requests. Defaults to 1 when only per_page is
+              supplied. Omit page and per_page to return every query.
+
+          per_page: Number of queries per page for paginated list requests. Defaults to 100 when
+              only page is supplied. Maximum 100. Omit page and per_page to return every
+              query.
 
           extra_headers: Send extra headers
 

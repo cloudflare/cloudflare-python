@@ -77,10 +77,14 @@ class SkillsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SkillCreateResponse:
-        """Creates a Custom Skill for the account.
+        """Creates an active Custom Skill for the account.
 
-        Free Threat Signals accounts cannot
-        create Custom Skills.
+        Free Threat Signals accounts
+        cannot create Custom Skills. When the account is at its active Custom Skill
+        limit (`cfone.threat.threat_signals_skills`), returns 403 with
+        `errors[0].reason` `threat_signals_skill_limit`, and
+        `errors[0].custom_skill_limit` and `errors[0].custom_skill_count` give the limit
+        and current count. Managed Default Skills do not count.
 
         Args:
           name: Custom Skill name (1–100 characters).
@@ -243,7 +247,12 @@ class SkillsResource(SyncAPIResource):
         """Updates a Custom Skill.
 
         Managed Default Skills cannot be updated. Free Threat
-        Signals accounts cannot update Custom Skills.
+        Signals accounts cannot update Custom Skills. Activating an inactive skill
+        (`is_active` true) returns 403 with `errors[0].reason`
+        `threat_signals_skill_limit` when the account is at its active Custom Skill
+        limit, or `threat_signals_feed_skill_limit` (with `errors[0].feed_id`,
+        `errors[0].feed_custom_skill_limit`, and `errors[0].feed_custom_skill_count`)
+        when a feed it is assigned to is at its per-feed limit.
 
         Args:
           skill_id: Custom Skill UUID or a Managed Default Skill ID
@@ -384,10 +393,14 @@ class AsyncSkillsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SkillCreateResponse:
-        """Creates a Custom Skill for the account.
+        """Creates an active Custom Skill for the account.
 
-        Free Threat Signals accounts cannot
-        create Custom Skills.
+        Free Threat Signals accounts
+        cannot create Custom Skills. When the account is at its active Custom Skill
+        limit (`cfone.threat.threat_signals_skills`), returns 403 with
+        `errors[0].reason` `threat_signals_skill_limit`, and
+        `errors[0].custom_skill_limit` and `errors[0].custom_skill_count` give the limit
+        and current count. Managed Default Skills do not count.
 
         Args:
           name: Custom Skill name (1–100 characters).
@@ -550,7 +563,12 @@ class AsyncSkillsResource(AsyncAPIResource):
         """Updates a Custom Skill.
 
         Managed Default Skills cannot be updated. Free Threat
-        Signals accounts cannot update Custom Skills.
+        Signals accounts cannot update Custom Skills. Activating an inactive skill
+        (`is_active` true) returns 403 with `errors[0].reason`
+        `threat_signals_skill_limit` when the account is at its active Custom Skill
+        limit, or `threat_signals_feed_skill_limit` (with `errors[0].feed_id`,
+        `errors[0].feed_custom_skill_limit`, and `errors[0].feed_custom_skill_count`)
+        when a feed it is assigned to is at its per-feed limit.
 
         Args:
           skill_id: Custom Skill UUID or a Managed Default Skill ID

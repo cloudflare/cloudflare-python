@@ -22,7 +22,9 @@ from ...types.ai_gateway import (
     dynamic_routing_list_params,
     dynamic_routing_create_params,
     dynamic_routing_update_params,
+    dynamic_routing_list_versions_params,
     dynamic_routing_create_version_params,
+    dynamic_routing_list_deployments_params,
     dynamic_routing_create_deployment_params,
 )
 from ...types.ai_gateway.dynamic_routing_get_response import DynamicRoutingGetResponse
@@ -481,6 +483,8 @@ class DynamicRoutingResource(SyncAPIResource):
         *,
         account_id: str,
         gateway_id: str,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -492,6 +496,10 @@ class DynamicRoutingResource(SyncAPIResource):
         Lists the deployment history of a dynamic route.
 
         Args:
+          page: Page number
+
+          per_page: Number of deployments per page
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -514,7 +522,17 @@ class DynamicRoutingResource(SyncAPIResource):
                 id=id,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    dynamic_routing_list_deployments_params.DynamicRoutingListDeploymentsParams,
+                ),
             ),
             cast_to=DynamicRoutingListDeploymentsResponse,
         )
@@ -525,6 +543,8 @@ class DynamicRoutingResource(SyncAPIResource):
         *,
         account_id: str,
         gateway_id: str,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -536,6 +556,10 @@ class DynamicRoutingResource(SyncAPIResource):
         Lists the saved versions of a dynamic route.
 
         Args:
+          page: Page number
+
+          per_page: Number of versions per page
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -558,7 +582,17 @@ class DynamicRoutingResource(SyncAPIResource):
                 id=id,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    dynamic_routing_list_versions_params.DynamicRoutingListVersionsParams,
+                ),
             ),
             cast_to=DynamicRoutingListVersionsResponse,
         )
@@ -1006,6 +1040,8 @@ class AsyncDynamicRoutingResource(AsyncAPIResource):
         *,
         account_id: str,
         gateway_id: str,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1017,6 +1053,10 @@ class AsyncDynamicRoutingResource(AsyncAPIResource):
         Lists the deployment history of a dynamic route.
 
         Args:
+          page: Page number
+
+          per_page: Number of deployments per page
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1039,7 +1079,17 @@ class AsyncDynamicRoutingResource(AsyncAPIResource):
                 id=id,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    dynamic_routing_list_deployments_params.DynamicRoutingListDeploymentsParams,
+                ),
             ),
             cast_to=DynamicRoutingListDeploymentsResponse,
         )
@@ -1050,6 +1100,8 @@ class AsyncDynamicRoutingResource(AsyncAPIResource):
         *,
         account_id: str,
         gateway_id: str,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -1061,6 +1113,10 @@ class AsyncDynamicRoutingResource(AsyncAPIResource):
         Lists the saved versions of a dynamic route.
 
         Args:
+          page: Page number
+
+          per_page: Number of versions per page
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1083,7 +1139,17 @@ class AsyncDynamicRoutingResource(AsyncAPIResource):
                 id=id,
             ),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    dynamic_routing_list_versions_params.DynamicRoutingListVersionsParams,
+                ),
             ),
             cast_to=DynamicRoutingListVersionsResponse,
         )

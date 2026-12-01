@@ -12,4 +12,4 @@ class ZoneHold(BaseModel):
 
     hold_after: Optional[str] = None
 
-    include_subdomains: Optional[str] = None
+    include_subdomains: Optional[bool] = None

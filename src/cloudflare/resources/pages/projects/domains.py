@@ -6,7 +6,7 @@ from typing import Type, Optional, cast
 
 import httpx
 
-from ...._types import Body, Query, Headers, NotGiven, not_given
+from ...._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from ...._utils import path_template, maybe_transform, async_maybe_transform
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
@@ -17,9 +17,9 @@ from ...._response import (
     async_to_streamed_response_wrapper,
 )
 from ...._wrappers import ResultWrapper
-from ....pagination import SyncSinglePage, AsyncSinglePage
+from ....pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
 from ...._base_client import AsyncPaginator, make_request_options
-from ....types.pages.projects import domain_create_params
+from ....types.pages.projects import domain_list_params, domain_create_params
 from ....types.pages.projects.domain_get_response import DomainGetResponse
 from ....types.pages.projects.domain_edit_response import DomainEditResponse
 from ....types.pages.projects.domain_list_response import DomainListResponse
@@ -106,13 +106,15 @@ class DomainsResource(SyncAPIResource):
         project_name: str,
         *,
         account_id: str,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncSinglePage[DomainListResponse]:
+    ) -> SyncV4PagePaginationArray[DomainListResponse]:
         """
         List the custom domains associated with a Cloudflare Pages project.
 
@@ -121,6 +123,10 @@ class DomainsResource(SyncAPIResource):
 
           project_name: Name of the Pages project. Must begin with a lowercase letter or digit and
               contain only lowercase letters, digits, and hyphens.
+
+          page: Page number of custom domains, starting at 1.
+
+          per_page: Number of custom domains per page.
 
           extra_headers: Send extra headers
 
@@ -140,9 +146,19 @@ class DomainsResource(SyncAPIResource):
                 account_id=account_id,
                 project_name=project_name,
             ),
-            page=SyncSinglePage[DomainListResponse],
+            page=SyncV4PagePaginationArray[DomainListResponse],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    domain_list_params.DomainListParams,
+                ),
             ),
             model=DomainListResponse,
         )
@@ -392,13 +408,15 @@ class AsyncDomainsResource(AsyncAPIResource):
         project_name: str,
         *,
         account_id: str,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[DomainListResponse, AsyncSinglePage[DomainListResponse]]:
+    ) -> AsyncPaginator[DomainListResponse, AsyncV4PagePaginationArray[DomainListResponse]]:
         """
         List the custom domains associated with a Cloudflare Pages project.
 
@@ -407,6 +425,10 @@ class AsyncDomainsResource(AsyncAPIResource):
 
           project_name: Name of the Pages project. Must begin with a lowercase letter or digit and
               contain only lowercase letters, digits, and hyphens.
+
+          page: Page number of custom domains, starting at 1.
+
+          per_page: Number of custom domains per page.
 
           extra_headers: Send extra headers
 
@@ -426,9 +448,19 @@ class AsyncDomainsResource(AsyncAPIResource):
                 account_id=account_id,
                 project_name=project_name,
             ),
-            page=AsyncSinglePage[DomainListResponse],
+            page=AsyncV4PagePaginationArray[DomainListResponse],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    domain_list_params.DomainListParams,
+                ),
             ),
             model=DomainListResponse,
         )

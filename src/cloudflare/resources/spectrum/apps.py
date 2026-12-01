@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Type, Optional, cast
+from typing import Any, Type, Union, Optional, cast
 from typing_extensions import Literal, overload
 
 import httpx
@@ -63,6 +63,7 @@ class AppsResource(SyncAPIResource):
         protocol: str,
         traffic_type: Literal["direct", "http", "https", "worker"],
         argo_smart_routing: bool | Omit = omit,
+        edge_alpn_protocols: SequenceNotStr[str] | Omit = omit,
         edge_ips: EdgeIPsParam | Omit = omit,
         ip_firewall: bool | Omit = omit,
         origin_direct: SequenceNotStr[str] | Omit = omit,
@@ -101,6 +102,14 @@ class AppsResource(SyncAPIResource):
           argo_smart_routing: Enables Argo Smart Routing for this application. Notes: Only available for TCP
               or UDP applications with traffic_type set to "direct".
 
+          edge_alpn_protocols: ALPN protocol IDs the edge offers on client TLS connections, in preference
+              order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct
+              TLS. When set, clients that offer none of these protocols, or no ALPN at all,
+              are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or
+              "strict", and is not available with traffic_type "ftp". IDs are case-sensitive
+              and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes,
+              counting each ID plus one length byte.
+
           edge_ips: The anycast edge IP configuration for the hostname of this application.
 
           ip_firewall: Enables IP Access Rules for this application. Notes: Only available for TCP
@@ -117,10 +126,11 @@ class AppsResource(SyncAPIResource):
               `"1000-2000"`. Notes: If specifying a port range, the number of ports in the
               range must match the number of ports specified in the "protocol" field.
 
-          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Only
-              supported for TCP applications with traffic_type "worker"; mutually exclusive
-              with origin_direct, origin_dns, origin_port, proxy_protocol, and
-              argo_smart_routing. tls may only be "off" or "flexible".
+          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin.
+              Requires traffic_type "worker"; mutually exclusive with origin_direct,
+              origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP
+              applications, tls may be "off" or "flexible"; UDP applications require tls
+              "off".
 
           proxy_protocol: Enables Proxy Protocol to the origin. Refer to
               [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/)
@@ -150,6 +160,8 @@ class AppsResource(SyncAPIResource):
         dns: DNSParam,
         protocol: str,
         origin_direct: SequenceNotStr[str] | Omit = omit,
+        origin_worker_id: str | Omit = omit,
+        traffic_type: Union[Literal["direct", "worker"], str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -172,6 +184,20 @@ class AppsResource(SyncAPIResource):
           origin_direct: List of origin IP addresses. Array may contain multiple IP addresses for load
               balancing.
 
+          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin.
+              Requires traffic_type "worker"; mutually exclusive with origin_direct,
+              origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP
+              applications, tls may be "off" or "flexible"; UDP applications require tls
+              "off".
+
+          traffic_type: Determines how traffic is sent to the origin. If absent or empty, defaults to
+              "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id,
+              TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct
+              are mutually exclusive. A PAYG zone may have at most one Worker application per
+              transport (one TCP and one UDP); creating another for the same transport, or
+              converting another application to Worker while that quota is full, is rejected
+              with error code 11034 and HTTP status 400.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -189,8 +215,11 @@ class AppsResource(SyncAPIResource):
         zone_id: str,
         dns: DNSParam,
         protocol: str,
-        traffic_type: Literal["direct", "http", "https", "worker"] | Omit = omit,
+        traffic_type: Literal["direct", "http", "https", "worker"]
+        | Union[Literal["direct", "worker"], str]
+        | Omit = omit,
         argo_smart_routing: bool | Omit = omit,
+        edge_alpn_protocols: SequenceNotStr[str] | Omit = omit,
         edge_ips: EdgeIPsParam | Omit = omit,
         ip_firewall: bool | Omit = omit,
         origin_direct: SequenceNotStr[str] | Omit = omit,
@@ -219,6 +248,7 @@ class AppsResource(SyncAPIResource):
                         "protocol": protocol,
                         "traffic_type": traffic_type,
                         "argo_smart_routing": argo_smart_routing,
+                        "edge_alpn_protocols": edge_alpn_protocols,
                         "edge_ips": edge_ips,
                         "ip_firewall": ip_firewall,
                         "origin_direct": origin_direct,
@@ -254,6 +284,7 @@ class AppsResource(SyncAPIResource):
         protocol: str,
         traffic_type: Literal["direct", "http", "https", "worker"],
         argo_smart_routing: bool | Omit = omit,
+        edge_alpn_protocols: SequenceNotStr[str] | Omit = omit,
         edge_ips: EdgeIPsParam | Omit = omit,
         ip_firewall: bool | Omit = omit,
         origin_direct: SequenceNotStr[str] | Omit = omit,
@@ -294,6 +325,14 @@ class AppsResource(SyncAPIResource):
           argo_smart_routing: Enables Argo Smart Routing for this application. Notes: Only available for TCP
               or UDP applications with traffic_type set to "direct".
 
+          edge_alpn_protocols: ALPN protocol IDs the edge offers on client TLS connections, in preference
+              order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct
+              TLS. When set, clients that offer none of these protocols, or no ALPN at all,
+              are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or
+              "strict", and is not available with traffic_type "ftp". IDs are case-sensitive
+              and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes,
+              counting each ID plus one length byte.
+
           edge_ips: The anycast edge IP configuration for the hostname of this application.
 
           ip_firewall: Enables IP Access Rules for this application. Notes: Only available for TCP
@@ -310,10 +349,11 @@ class AppsResource(SyncAPIResource):
               `"1000-2000"`. Notes: If specifying a port range, the number of ports in the
               range must match the number of ports specified in the "protocol" field.
 
-          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Only
-              supported for TCP applications with traffic_type "worker"; mutually exclusive
-              with origin_direct, origin_dns, origin_port, proxy_protocol, and
-              argo_smart_routing. tls may only be "off" or "flexible".
+          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin.
+              Requires traffic_type "worker"; mutually exclusive with origin_direct,
+              origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP
+              applications, tls may be "off" or "flexible"; UDP applications require tls
+              "off".
 
           proxy_protocol: Enables Proxy Protocol to the origin. Refer to
               [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/)
@@ -344,6 +384,8 @@ class AppsResource(SyncAPIResource):
         dns: DNSParam,
         protocol: str,
         origin_direct: SequenceNotStr[str] | Omit = omit,
+        origin_worker_id: str | Omit = omit,
+        traffic_type: Union[Literal["direct", "worker"], str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -368,6 +410,20 @@ class AppsResource(SyncAPIResource):
           origin_direct: List of origin IP addresses. Array may contain multiple IP addresses for load
               balancing.
 
+          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin.
+              Requires traffic_type "worker"; mutually exclusive with origin_direct,
+              origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP
+              applications, tls may be "off" or "flexible"; UDP applications require tls
+              "off".
+
+          traffic_type: Determines how traffic is sent to the origin. If absent or empty, defaults to
+              "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id,
+              TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct
+              are mutually exclusive. A PAYG zone may have at most one Worker application per
+              transport (one TCP and one UDP); creating another for the same transport, or
+              converting another application to Worker while that quota is full, is rejected
+              with error code 11034 and HTTP status 400.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -386,8 +442,11 @@ class AppsResource(SyncAPIResource):
         zone_id: str,
         dns: DNSParam,
         protocol: str,
-        traffic_type: Literal["direct", "http", "https", "worker"] | Omit = omit,
+        traffic_type: Literal["direct", "http", "https", "worker"]
+        | Union[Literal["direct", "worker"], str]
+        | Omit = omit,
         argo_smart_routing: bool | Omit = omit,
+        edge_alpn_protocols: SequenceNotStr[str] | Omit = omit,
         edge_ips: EdgeIPsParam | Omit = omit,
         ip_firewall: bool | Omit = omit,
         origin_direct: SequenceNotStr[str] | Omit = omit,
@@ -418,6 +477,7 @@ class AppsResource(SyncAPIResource):
                         "protocol": protocol,
                         "traffic_type": traffic_type,
                         "argo_smart_routing": argo_smart_routing,
+                        "edge_alpn_protocols": edge_alpn_protocols,
                         "edge_ips": edge_ips,
                         "ip_firewall": ip_firewall,
                         "origin_direct": origin_direct,
@@ -628,6 +688,7 @@ class AsyncAppsResource(AsyncAPIResource):
         protocol: str,
         traffic_type: Literal["direct", "http", "https", "worker"],
         argo_smart_routing: bool | Omit = omit,
+        edge_alpn_protocols: SequenceNotStr[str] | Omit = omit,
         edge_ips: EdgeIPsParam | Omit = omit,
         ip_firewall: bool | Omit = omit,
         origin_direct: SequenceNotStr[str] | Omit = omit,
@@ -666,6 +727,14 @@ class AsyncAppsResource(AsyncAPIResource):
           argo_smart_routing: Enables Argo Smart Routing for this application. Notes: Only available for TCP
               or UDP applications with traffic_type set to "direct".
 
+          edge_alpn_protocols: ALPN protocol IDs the edge offers on client TLS connections, in preference
+              order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct
+              TLS. When set, clients that offer none of these protocols, or no ALPN at all,
+              are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or
+              "strict", and is not available with traffic_type "ftp". IDs are case-sensitive
+              and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes,
+              counting each ID plus one length byte.
+
           edge_ips: The anycast edge IP configuration for the hostname of this application.
 
           ip_firewall: Enables IP Access Rules for this application. Notes: Only available for TCP
@@ -682,10 +751,11 @@ class AsyncAppsResource(AsyncAPIResource):
               `"1000-2000"`. Notes: If specifying a port range, the number of ports in the
               range must match the number of ports specified in the "protocol" field.
 
-          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Only
-              supported for TCP applications with traffic_type "worker"; mutually exclusive
-              with origin_direct, origin_dns, origin_port, proxy_protocol, and
-              argo_smart_routing. tls may only be "off" or "flexible".
+          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin.
+              Requires traffic_type "worker"; mutually exclusive with origin_direct,
+              origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP
+              applications, tls may be "off" or "flexible"; UDP applications require tls
+              "off".
 
           proxy_protocol: Enables Proxy Protocol to the origin. Refer to
               [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/)
@@ -715,6 +785,8 @@ class AsyncAppsResource(AsyncAPIResource):
         dns: DNSParam,
         protocol: str,
         origin_direct: SequenceNotStr[str] | Omit = omit,
+        origin_worker_id: str | Omit = omit,
+        traffic_type: Union[Literal["direct", "worker"], str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -737,6 +809,20 @@ class AsyncAppsResource(AsyncAPIResource):
           origin_direct: List of origin IP addresses. Array may contain multiple IP addresses for load
               balancing.
 
+          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin.
+              Requires traffic_type "worker"; mutually exclusive with origin_direct,
+              origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP
+              applications, tls may be "off" or "flexible"; UDP applications require tls
+              "off".
+
+          traffic_type: Determines how traffic is sent to the origin. If absent or empty, defaults to
+              "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id,
+              TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct
+              are mutually exclusive. A PAYG zone may have at most one Worker application per
+              transport (one TCP and one UDP); creating another for the same transport, or
+              converting another application to Worker while that quota is full, is rejected
+              with error code 11034 and HTTP status 400.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -754,8 +840,11 @@ class AsyncAppsResource(AsyncAPIResource):
         zone_id: str,
         dns: DNSParam,
         protocol: str,
-        traffic_type: Literal["direct", "http", "https", "worker"] | Omit = omit,
+        traffic_type: Literal["direct", "http", "https", "worker"]
+        | Union[Literal["direct", "worker"], str]
+        | Omit = omit,
         argo_smart_routing: bool | Omit = omit,
+        edge_alpn_protocols: SequenceNotStr[str] | Omit = omit,
         edge_ips: EdgeIPsParam | Omit = omit,
         ip_firewall: bool | Omit = omit,
         origin_direct: SequenceNotStr[str] | Omit = omit,
@@ -784,6 +873,7 @@ class AsyncAppsResource(AsyncAPIResource):
                         "protocol": protocol,
                         "traffic_type": traffic_type,
                         "argo_smart_routing": argo_smart_routing,
+                        "edge_alpn_protocols": edge_alpn_protocols,
                         "edge_ips": edge_ips,
                         "ip_firewall": ip_firewall,
                         "origin_direct": origin_direct,
@@ -819,6 +909,7 @@ class AsyncAppsResource(AsyncAPIResource):
         protocol: str,
         traffic_type: Literal["direct", "http", "https", "worker"],
         argo_smart_routing: bool | Omit = omit,
+        edge_alpn_protocols: SequenceNotStr[str] | Omit = omit,
         edge_ips: EdgeIPsParam | Omit = omit,
         ip_firewall: bool | Omit = omit,
         origin_direct: SequenceNotStr[str] | Omit = omit,
@@ -859,6 +950,14 @@ class AsyncAppsResource(AsyncAPIResource):
           argo_smart_routing: Enables Argo Smart Routing for this application. Notes: Only available for TCP
               or UDP applications with traffic_type set to "direct".
 
+          edge_alpn_protocols: ALPN protocol IDs the edge offers on client TLS connections, in preference
+              order, for example `["h2"]` for gRPC or `["postgresql"]` for PostgreSQL direct
+              TLS. When set, clients that offer none of these protocols, or no ALPN at all,
+              are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or
+              "strict", and is not available with traffic_type "ftp". IDs are case-sensitive
+              and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes,
+              counting each ID plus one length byte.
+
           edge_ips: The anycast edge IP configuration for the hostname of this application.
 
           ip_firewall: Enables IP Access Rules for this application. Notes: Only available for TCP
@@ -875,10 +974,11 @@ class AsyncAppsResource(AsyncAPIResource):
               `"1000-2000"`. Notes: If specifying a port range, the number of ports in the
               range must match the number of ports specified in the "protocol" field.
 
-          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin. Only
-              supported for TCP applications with traffic_type "worker"; mutually exclusive
-              with origin_direct, origin_dns, origin_port, proxy_protocol, and
-              argo_smart_routing. tls may only be "off" or "flexible".
+          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin.
+              Requires traffic_type "worker"; mutually exclusive with origin_direct,
+              origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP
+              applications, tls may be "off" or "flexible"; UDP applications require tls
+              "off".
 
           proxy_protocol: Enables Proxy Protocol to the origin. Refer to
               [Enable Proxy protocol](https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/)
@@ -909,6 +1009,8 @@ class AsyncAppsResource(AsyncAPIResource):
         dns: DNSParam,
         protocol: str,
         origin_direct: SequenceNotStr[str] | Omit = omit,
+        origin_worker_id: str | Omit = omit,
+        traffic_type: Union[Literal["direct", "worker"], str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -933,6 +1035,20 @@ class AsyncAppsResource(AsyncAPIResource):
           origin_direct: List of origin IP addresses. Array may contain multiple IP addresses for load
               balancing.
 
+          origin_worker_id: Optional Worker script tag (worker ID) to use as the application's origin.
+              Requires traffic_type "worker"; mutually exclusive with origin_direct,
+              origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP
+              applications, tls may be "off" or "flexible"; UDP applications require tls
+              "off".
+
+          traffic_type: Determines how traffic is sent to the origin. If absent or empty, defaults to
+              "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id,
+              TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct
+              are mutually exclusive. A PAYG zone may have at most one Worker application per
+              transport (one TCP and one UDP); creating another for the same transport, or
+              converting another application to Worker while that quota is full, is rejected
+              with error code 11034 and HTTP status 400.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -951,8 +1067,11 @@ class AsyncAppsResource(AsyncAPIResource):
         zone_id: str,
         dns: DNSParam,
         protocol: str,
-        traffic_type: Literal["direct", "http", "https", "worker"] | Omit = omit,
+        traffic_type: Literal["direct", "http", "https", "worker"]
+        | Union[Literal["direct", "worker"], str]
+        | Omit = omit,
         argo_smart_routing: bool | Omit = omit,
+        edge_alpn_protocols: SequenceNotStr[str] | Omit = omit,
         edge_ips: EdgeIPsParam | Omit = omit,
         ip_firewall: bool | Omit = omit,
         origin_direct: SequenceNotStr[str] | Omit = omit,
@@ -983,6 +1102,7 @@ class AsyncAppsResource(AsyncAPIResource):
                         "protocol": protocol,
                         "traffic_type": traffic_type,
                         "argo_smart_routing": argo_smart_routing,
+                        "edge_alpn_protocols": edge_alpn_protocols,
                         "edge_ips": edge_ips,
                         "ip_firewall": ip_firewall,
                         "origin_direct": origin_direct,

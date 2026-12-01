@@ -26,6 +26,16 @@ class MaintenanceConfigCompaction(BaseModel):
     next_eligible_at: Optional[datetime] = None
     """Earliest time when the scheduler can claim this operation. Null when disabled."""
 
+    next_eligible_reason: Optional[
+        Literal["disabled", "held_after_user_error", "running", "no_credential", "scheduled"]
+    ] = None
+    """Why the operation is not eligible to run before next_eligible_at.
+
+    Returned by the per-table GET only, and absent from the update response.
+    `held_after_user_error` means a customer-caused failure holds the lease until it
+    expires.
+    """
+
 
 class MaintenanceConfigSnapshotExpiration(BaseModel):
     max_snapshot_age: str
@@ -39,6 +49,16 @@ class MaintenanceConfigSnapshotExpiration(BaseModel):
 
     next_eligible_at: Optional[datetime] = None
     """Earliest time when the scheduler can claim this operation. Null when disabled."""
+
+    next_eligible_reason: Optional[
+        Literal["disabled", "held_after_user_error", "running", "no_credential", "scheduled"]
+    ] = None
+    """Why the operation is not eligible to run before next_eligible_at.
+
+    Returned by the per-table GET only, and absent from the update response.
+    `held_after_user_error` means a customer-caused failure holds the lease until it
+    expires.
+    """
 
 
 class MaintenanceConfig(BaseModel):

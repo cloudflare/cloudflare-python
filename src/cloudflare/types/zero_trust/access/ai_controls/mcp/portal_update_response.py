@@ -78,28 +78,48 @@ class ServerUpdatedPrompt(BaseModel):
     name: str
 
     enabled: Optional[bool] = None
+    """
+    Effective availability of the capability: the portal-level value when set,
+    otherwise the server-level value.
+    """
 
     portal_alias: Optional[str] = None
 
     portal_description: Optional[str] = None
 
+    portal_enabled: Optional[bool] = None
+    """Availability set on this portal. Absent when the portal does not set it."""
+
     server_alias: Optional[str] = None
 
     server_description: Optional[str] = None
+
+    server_enabled: Optional[bool] = None
+    """Availability set on the MCP server. Absent when the server does not set it."""
 
 
 class ServerUpdatedTool(BaseModel):
     name: str
 
     enabled: Optional[bool] = None
+    """
+    Effective availability of the capability: the portal-level value when set,
+    otherwise the server-level value.
+    """
 
     portal_alias: Optional[str] = None
 
     portal_description: Optional[str] = None
 
+    portal_enabled: Optional[bool] = None
+    """Availability set on this portal. Absent when the portal does not set it."""
+
     server_alias: Optional[str] = None
 
     server_description: Optional[str] = None
+
+    server_enabled: Optional[bool] = None
+    """Availability set on the MCP server. Absent when the server does not set it."""
 
 
 class Server(BaseModel):

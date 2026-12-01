@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import Union
 from typing_extensions import Literal, TypedDict
 
 from ..._types import SequenceNotStr
@@ -12,17 +13,20 @@ __all__ = ["RatePlan"]
 class RatePlan(TypedDict, total=False):
     """The rate plan applied to the subscription."""
 
-    id: Literal[
-        "free",
-        "lite",
-        "pro",
-        "pro_plus",
-        "business",
-        "enterprise",
-        "partners_free",
-        "partners_pro",
-        "partners_business",
-        "partners_enterprise",
+    id: Union[
+        Literal[
+            "free",
+            "lite",
+            "pro",
+            "pro_plus",
+            "business",
+            "enterprise",
+            "partners_free",
+            "partners_pro",
+            "partners_business",
+            "partners_enterprise",
+        ],
+        str,
     ]
     """The ID of the rate plan."""
 

@@ -30,6 +30,7 @@ class StreamCreateParams(TypedDict, total=False):
     """
 
     worker_binding: WorkerBinding
+    """Configures whether Workers bindings can produce records to the stream."""
 
 
 class HTTPCORS(TypedDict, total=False):
@@ -62,5 +63,7 @@ class HTTP(TypedDict, total=False):
 
 
 class WorkerBinding(TypedDict, total=False):
+    """Configures whether Workers bindings can produce records to the stream."""
+
     enabled: Required[bool]
     """Indicates whether Workers bindings can produce records to the stream."""

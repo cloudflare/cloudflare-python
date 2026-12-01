@@ -18,7 +18,7 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ..._wrappers import ResultWrapper
-from ...pagination import SyncSinglePage, AsyncSinglePage
+from ...pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
 from .associations import (
     AssociationsResource,
     AsyncAssociationsResource,
@@ -85,7 +85,11 @@ class MTLSCertificatesResource(SyncAPIResource):
 
           ca: Indicates whether the certificate is a CA or leaf certificate.
 
-          certificates: The uploaded root CA certificate.
+          certificates: The uploaded root CA certificate. Responses return the certificates as
+              Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each
+              certificate block ends with a newline, base64 lines are wrapped at 64
+              characters, text between blocks is dropped, and a chain may be reordered.
+              Compare certificates by their decoded content rather than as strings.
 
           name: Optional unique name for the certificate. Only used for human readability.
 
@@ -127,6 +131,10 @@ class MTLSCertificatesResource(SyncAPIResource):
         self,
         *,
         account_id: str,
+        limit: int | Omit = omit,
+        offset: int | Omit = omit,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         type: List[Literal["custom", "gateway_managed", "access_managed"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -134,7 +142,7 @@ class MTLSCertificatesResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncSinglePage[MTLSCertificate]:
+    ) -> SyncV4PagePaginationArray[MTLSCertificate]:
         """
         Lists all mTLS certificates uploaded to your account, such as Bring Your Own CA
         (BYO-CA) for mTLS. To list certificates issued by the Cloudflare managed CA, use
@@ -143,6 +151,17 @@ class MTLSCertificatesResource(SyncAPIResource):
 
         Args:
           account_id: Identifier.
+
+          limit: Alias for per_page. Defaults to 50 when neither per_page nor limit is provided.
+              Takes precedence over per_page. Values above 1000 are capped at 1000.
+
+          offset: Number of results to skip. Defaults to 0. Takes precedence over page, including
+              when offset is 0.
+
+          page: Page number, starting at 1. Defaults to 1. Ignored when offset is provided.
+
+          per_page: Number of results per page. Defaults to 50 when neither per_page nor limit is
+              provided. Ignored when limit is provided. Values above 1000 are capped at 1000.
 
           type: Filters results by certificate type. Multiple types can be comma-separated.
 
@@ -158,13 +177,22 @@ class MTLSCertificatesResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         return self._get_api_list(
             path_template("/accounts/{account_id}/mtls_certificates", account_id=account_id),
-            page=SyncSinglePage[MTLSCertificate],
+            page=SyncV4PagePaginationArray[MTLSCertificate],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform({"type": type}, mtls_certificate_list_params.MTLSCertificateListParams),
+                query=maybe_transform(
+                    {
+                        "limit": limit,
+                        "offset": offset,
+                        "page": page,
+                        "per_page": per_page,
+                        "type": type,
+                    },
+                    mtls_certificate_list_params.MTLSCertificateListParams,
+                ),
             ),
             model=MTLSCertificate,
         )
@@ -324,7 +352,11 @@ class AsyncMTLSCertificatesResource(AsyncAPIResource):
 
           ca: Indicates whether the certificate is a CA or leaf certificate.
 
-          certificates: The uploaded root CA certificate.
+          certificates: The uploaded root CA certificate. Responses return the certificates as
+              Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each
+              certificate block ends with a newline, base64 lines are wrapped at 64
+              characters, text between blocks is dropped, and a chain may be reordered.
+              Compare certificates by their decoded content rather than as strings.
 
           name: Optional unique name for the certificate. Only used for human readability.
 
@@ -366,6 +398,10 @@ class AsyncMTLSCertificatesResource(AsyncAPIResource):
         self,
         *,
         account_id: str,
+        limit: int | Omit = omit,
+        offset: int | Omit = omit,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         type: List[Literal["custom", "gateway_managed", "access_managed"]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -373,7 +409,7 @@ class AsyncMTLSCertificatesResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[MTLSCertificate, AsyncSinglePage[MTLSCertificate]]:
+    ) -> AsyncPaginator[MTLSCertificate, AsyncV4PagePaginationArray[MTLSCertificate]]:
         """
         Lists all mTLS certificates uploaded to your account, such as Bring Your Own CA
         (BYO-CA) for mTLS. To list certificates issued by the Cloudflare managed CA, use
@@ -382,6 +418,17 @@ class AsyncMTLSCertificatesResource(AsyncAPIResource):
 
         Args:
           account_id: Identifier.
+
+          limit: Alias for per_page. Defaults to 50 when neither per_page nor limit is provided.
+              Takes precedence over per_page. Values above 1000 are capped at 1000.
+
+          offset: Number of results to skip. Defaults to 0. Takes precedence over page, including
+              when offset is 0.
+
+          page: Page number, starting at 1. Defaults to 1. Ignored when offset is provided.
+
+          per_page: Number of results per page. Defaults to 50 when neither per_page nor limit is
+              provided. Ignored when limit is provided. Values above 1000 are capped at 1000.
 
           type: Filters results by certificate type. Multiple types can be comma-separated.
 
@@ -397,13 +444,22 @@ class AsyncMTLSCertificatesResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         return self._get_api_list(
             path_template("/accounts/{account_id}/mtls_certificates", account_id=account_id),
-            page=AsyncSinglePage[MTLSCertificate],
+            page=AsyncV4PagePaginationArray[MTLSCertificate],
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform({"type": type}, mtls_certificate_list_params.MTLSCertificateListParams),
+                query=maybe_transform(
+                    {
+                        "limit": limit,
+                        "offset": offset,
+                        "page": page,
+                        "per_page": per_page,
+                        "type": type,
+                    },
+                    mtls_certificate_list_params.MTLSCertificateListParams,
+                ),
             ),
             model=MTLSCertificate,
         )

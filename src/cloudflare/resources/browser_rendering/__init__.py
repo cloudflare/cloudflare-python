@@ -40,6 +40,14 @@ from .scrape import (
     ScrapeResourceWithStreamingResponse,
     AsyncScrapeResourceWithStreamingResponse,
 )
+from .script import (
+    ScriptResource,
+    AsyncScriptResource,
+    ScriptResourceWithRawResponse,
+    AsyncScriptResourceWithRawResponse,
+    ScriptResourceWithStreamingResponse,
+    AsyncScriptResourceWithStreamingResponse,
+)
 from .content import (
     ContentResource,
     AsyncContentResource,
@@ -158,6 +166,12 @@ __all__ = [
     "AsyncCrawlResourceWithRawResponse",
     "CrawlResourceWithStreamingResponse",
     "AsyncCrawlResourceWithStreamingResponse",
+    "ScriptResource",
+    "AsyncScriptResource",
+    "ScriptResourceWithRawResponse",
+    "AsyncScriptResourceWithRawResponse",
+    "ScriptResourceWithStreamingResponse",
+    "AsyncScriptResourceWithStreamingResponse",
     "DevtoolsResource",
     "AsyncDevtoolsResource",
     "DevtoolsResourceWithRawResponse",

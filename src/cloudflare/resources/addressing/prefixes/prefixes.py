@@ -116,7 +116,9 @@ class PrefixesResource(SyncAPIResource):
         Args:
           account_id: Identifier of a Cloudflare account.
 
-          asn: Autonomous System Number (ASN) the prefix will be advertised under.
+          asn: Autonomous System Number (ASN) the prefix will be advertised under. Use 13335
+              for Cloudflare's ASN, or your own ASN as an integer without the AS prefix. The
+              IRR route and RPKI ROA must authorize this ASN.
 
           cidr: IP Prefix in Classless Inter-Domain Routing format.
 
@@ -347,8 +349,10 @@ class PrefixesResource(SyncAPIResource):
     ) -> Optional[Prefix]:
         """Triggers a new prefix validation.
 
-        The checks are run asynchronously and include
-        IRR, RPKI, and prefix ownership.
+        The checks run asynchronously and include IRR,
+        RPKI, prefix ownership, and, when applicable, ASN ownership and Autonomous
+        System Provider Authorization (ASPA). Use Prefix Details to monitor the results.
+        Approval does not advertise the prefix or activate traffic.
 
         Args:
           account_id: Identifier of a Cloudflare account.
@@ -442,7 +446,9 @@ class AsyncPrefixesResource(AsyncAPIResource):
         Args:
           account_id: Identifier of a Cloudflare account.
 
-          asn: Autonomous System Number (ASN) the prefix will be advertised under.
+          asn: Autonomous System Number (ASN) the prefix will be advertised under. Use 13335
+              for Cloudflare's ASN, or your own ASN as an integer without the AS prefix. The
+              IRR route and RPKI ROA must authorize this ASN.
 
           cidr: IP Prefix in Classless Inter-Domain Routing format.
 
@@ -673,8 +679,10 @@ class AsyncPrefixesResource(AsyncAPIResource):
     ) -> Optional[Prefix]:
         """Triggers a new prefix validation.
 
-        The checks are run asynchronously and include
-        IRR, RPKI, and prefix ownership.
+        The checks run asynchronously and include IRR,
+        RPKI, prefix ownership, and, when applicable, ASN ownership and Autonomous
+        System Provider Authorization (ASPA). Use Prefix Details to monitor the results.
+        Approval does not advertise the prefix or activate traffic.
 
         Args:
           account_id: Identifier of a Cloudflare account.

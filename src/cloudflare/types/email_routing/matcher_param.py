@@ -14,7 +14,7 @@ class MatcherParam(TypedDict, total=False):
     """Type of matcher."""
 
     field: Literal["to"]
-    """Field for type matcher."""
+    """Field for type matcher. Required for `literal` matchers, and must be `to`."""
 
     value: str
     """Value for matcher."""

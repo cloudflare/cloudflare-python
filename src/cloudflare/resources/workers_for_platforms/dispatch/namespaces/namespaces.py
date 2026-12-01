@@ -27,10 +27,16 @@ from .scripts.scripts import (
     AsyncScriptsResourceWithStreamingResponse,
 )
 from ....._base_client import AsyncPaginator, make_request_options
-from .....types.workers_for_platforms.dispatch import namespace_create_params
+from .....types.workers_for_platforms.dispatch import (
+    namespace_edit_params,
+    namespace_create_params,
+    namespace_update_params,
+)
 from .....types.workers_for_platforms.dispatch.namespace_get_response import NamespaceGetResponse
+from .....types.workers_for_platforms.dispatch.namespace_edit_response import NamespaceEditResponse
 from .....types.workers_for_platforms.dispatch.namespace_list_response import NamespaceListResponse
 from .....types.workers_for_platforms.dispatch.namespace_create_response import NamespaceCreateResponse
+from .....types.workers_for_platforms.dispatch.namespace_update_response import NamespaceUpdateResponse
 
 __all__ = ["NamespacesResource", "AsyncNamespacesResource"]
 
@@ -64,6 +70,7 @@ class NamespacesResource(SyncAPIResource):
         *,
         account_id: str,
         name: str | Omit = omit,
+        trusted_workers: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -79,6 +86,12 @@ class NamespacesResource(SyncAPIResource):
 
           name: The name of the dispatch namespace.
 
+          trusted_workers: Whether the Workers in the namespace are executed in a "trusted" manner. When a
+              Worker is trusted, it has access to the shared caches for the zone in the Cache
+              API, and has access to the `request.cf` object on incoming Requests. When a
+              Worker is untrusted, caches are not shared across the zone, and `request.cf` is
+              undefined. By default, Workers in a namespace are "untrusted".
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -91,7 +104,13 @@ class NamespacesResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         return self._post(
             path_template("/accounts/{account_id}/workers/dispatch/namespaces", account_id=account_id),
-            body=maybe_transform({"name": name}, namespace_create_params.NamespaceCreateParams),
+            body=maybe_transform(
+                {
+                    "name": name,
+                    "trusted_workers": trusted_workers,
+                },
+                namespace_create_params.NamespaceCreateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -100,6 +119,72 @@ class NamespacesResource(SyncAPIResource):
                 post_parser=ResultWrapper[Optional[NamespaceCreateResponse]]._unwrapper,
             ),
             cast_to=cast(Type[Optional[NamespaceCreateResponse]], ResultWrapper[NamespaceCreateResponse]),
+        )
+
+    def update(
+        self,
+        dispatch_namespace: str,
+        *,
+        account_id: str,
+        name: str | Omit = omit,
+        trusted_workers: bool | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Optional[NamespaceUpdateResponse]:
+        """
+        Update a Workers for Platforms dispatch namespace.
+
+        Args:
+          account_id: Identifier.
+
+          dispatch_namespace: Name of the Workers for Platforms dispatch namespace.
+
+          name: The name of the dispatch namespace. Must match the namespace's current name.
+              Dispatch namespaces cannot be renamed.
+
+          trusted_workers: Whether the Workers in the namespace are executed in a "trusted" manner. When a
+              Worker is trusted, it has access to the shared caches for the zone in the Cache
+              API, and has access to the `request.cf` object on incoming Requests. When a
+              Worker is untrusted, caches are not shared across the zone, and `request.cf` is
+              undefined. By default, Workers in a namespace are "untrusted".
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not dispatch_namespace:
+            raise ValueError(f"Expected a non-empty value for `dispatch_namespace` but received {dispatch_namespace!r}")
+        return self._put(
+            path_template(
+                "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}",
+                account_id=account_id,
+                dispatch_namespace=dispatch_namespace,
+            ),
+            body=maybe_transform(
+                {
+                    "name": name,
+                    "trusted_workers": trusted_workers,
+                },
+                namespace_update_params.NamespaceUpdateParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[Optional[NamespaceUpdateResponse]]._unwrapper,
+            ),
+            cast_to=cast(Type[Optional[NamespaceUpdateResponse]], ResultWrapper[NamespaceUpdateResponse]),
         )
 
     def list(
@@ -186,6 +271,74 @@ class NamespacesResource(SyncAPIResource):
             cast_to=cast(Type[object], ResultWrapper[object]),
         )
 
+    def edit(
+        self,
+        dispatch_namespace: str,
+        *,
+        account_id: str,
+        name: str | Omit = omit,
+        trusted_workers: bool | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Optional[NamespaceEditResponse]:
+        """Patch a Workers for Platforms dispatch namespace.
+
+        Omitted fields are left
+        unchanged.
+
+        Args:
+          account_id: Identifier.
+
+          dispatch_namespace: Name of the Workers for Platforms dispatch namespace.
+
+          name: The name of the dispatch namespace. If set, must match the namespace's current
+              name. Dispatch namespaces cannot be renamed.
+
+          trusted_workers: Whether the Workers in the namespace are executed in a "trusted" manner. When a
+              Worker is trusted, it has access to the shared caches for the zone in the Cache
+              API, and has access to the `request.cf` object on incoming Requests. When a
+              Worker is untrusted, caches are not shared across the zone, and `request.cf` is
+              undefined. By default, Workers in a namespace are "untrusted".
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not dispatch_namespace:
+            raise ValueError(f"Expected a non-empty value for `dispatch_namespace` but received {dispatch_namespace!r}")
+        return self._patch(
+            path_template(
+                "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}",
+                account_id=account_id,
+                dispatch_namespace=dispatch_namespace,
+            ),
+            body=maybe_transform(
+                {
+                    "name": name,
+                    "trusted_workers": trusted_workers,
+                },
+                namespace_edit_params.NamespaceEditParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[Optional[NamespaceEditResponse]]._unwrapper,
+            ),
+            cast_to=cast(Type[Optional[NamespaceEditResponse]], ResultWrapper[NamespaceEditResponse]),
+        )
+
     def get(
         self,
         dispatch_namespace: str,
@@ -264,6 +417,7 @@ class AsyncNamespacesResource(AsyncAPIResource):
         *,
         account_id: str,
         name: str | Omit = omit,
+        trusted_workers: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -279,6 +433,12 @@ class AsyncNamespacesResource(AsyncAPIResource):
 
           name: The name of the dispatch namespace.
 
+          trusted_workers: Whether the Workers in the namespace are executed in a "trusted" manner. When a
+              Worker is trusted, it has access to the shared caches for the zone in the Cache
+              API, and has access to the `request.cf` object on incoming Requests. When a
+              Worker is untrusted, caches are not shared across the zone, and `request.cf` is
+              undefined. By default, Workers in a namespace are "untrusted".
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -291,7 +451,13 @@ class AsyncNamespacesResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         return await self._post(
             path_template("/accounts/{account_id}/workers/dispatch/namespaces", account_id=account_id),
-            body=await async_maybe_transform({"name": name}, namespace_create_params.NamespaceCreateParams),
+            body=await async_maybe_transform(
+                {
+                    "name": name,
+                    "trusted_workers": trusted_workers,
+                },
+                namespace_create_params.NamespaceCreateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers,
                 extra_query=extra_query,
@@ -300,6 +466,72 @@ class AsyncNamespacesResource(AsyncAPIResource):
                 post_parser=ResultWrapper[Optional[NamespaceCreateResponse]]._unwrapper,
             ),
             cast_to=cast(Type[Optional[NamespaceCreateResponse]], ResultWrapper[NamespaceCreateResponse]),
+        )
+
+    async def update(
+        self,
+        dispatch_namespace: str,
+        *,
+        account_id: str,
+        name: str | Omit = omit,
+        trusted_workers: bool | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Optional[NamespaceUpdateResponse]:
+        """
+        Update a Workers for Platforms dispatch namespace.
+
+        Args:
+          account_id: Identifier.
+
+          dispatch_namespace: Name of the Workers for Platforms dispatch namespace.
+
+          name: The name of the dispatch namespace. Must match the namespace's current name.
+              Dispatch namespaces cannot be renamed.
+
+          trusted_workers: Whether the Workers in the namespace are executed in a "trusted" manner. When a
+              Worker is trusted, it has access to the shared caches for the zone in the Cache
+              API, and has access to the `request.cf` object on incoming Requests. When a
+              Worker is untrusted, caches are not shared across the zone, and `request.cf` is
+              undefined. By default, Workers in a namespace are "untrusted".
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not dispatch_namespace:
+            raise ValueError(f"Expected a non-empty value for `dispatch_namespace` but received {dispatch_namespace!r}")
+        return await self._put(
+            path_template(
+                "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}",
+                account_id=account_id,
+                dispatch_namespace=dispatch_namespace,
+            ),
+            body=await async_maybe_transform(
+                {
+                    "name": name,
+                    "trusted_workers": trusted_workers,
+                },
+                namespace_update_params.NamespaceUpdateParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[Optional[NamespaceUpdateResponse]]._unwrapper,
+            ),
+            cast_to=cast(Type[Optional[NamespaceUpdateResponse]], ResultWrapper[NamespaceUpdateResponse]),
         )
 
     def list(
@@ -386,6 +618,74 @@ class AsyncNamespacesResource(AsyncAPIResource):
             cast_to=cast(Type[object], ResultWrapper[object]),
         )
 
+    async def edit(
+        self,
+        dispatch_namespace: str,
+        *,
+        account_id: str,
+        name: str | Omit = omit,
+        trusted_workers: bool | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> Optional[NamespaceEditResponse]:
+        """Patch a Workers for Platforms dispatch namespace.
+
+        Omitted fields are left
+        unchanged.
+
+        Args:
+          account_id: Identifier.
+
+          dispatch_namespace: Name of the Workers for Platforms dispatch namespace.
+
+          name: The name of the dispatch namespace. If set, must match the namespace's current
+              name. Dispatch namespaces cannot be renamed.
+
+          trusted_workers: Whether the Workers in the namespace are executed in a "trusted" manner. When a
+              Worker is trusted, it has access to the shared caches for the zone in the Cache
+              API, and has access to the `request.cf` object on incoming Requests. When a
+              Worker is untrusted, caches are not shared across the zone, and `request.cf` is
+              undefined. By default, Workers in a namespace are "untrusted".
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        if not dispatch_namespace:
+            raise ValueError(f"Expected a non-empty value for `dispatch_namespace` but received {dispatch_namespace!r}")
+        return await self._patch(
+            path_template(
+                "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}",
+                account_id=account_id,
+                dispatch_namespace=dispatch_namespace,
+            ),
+            body=await async_maybe_transform(
+                {
+                    "name": name,
+                    "trusted_workers": trusted_workers,
+                },
+                namespace_edit_params.NamespaceEditParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[Optional[NamespaceEditResponse]]._unwrapper,
+            ),
+            cast_to=cast(Type[Optional[NamespaceEditResponse]], ResultWrapper[NamespaceEditResponse]),
+        )
+
     async def get(
         self,
         dispatch_namespace: str,
@@ -442,11 +742,17 @@ class NamespacesResourceWithRawResponse:
         self.create = to_raw_response_wrapper(
             namespaces.create,
         )
+        self.update = to_raw_response_wrapper(
+            namespaces.update,
+        )
         self.list = to_raw_response_wrapper(
             namespaces.list,
         )
         self.delete = to_raw_response_wrapper(
             namespaces.delete,
+        )
+        self.edit = to_raw_response_wrapper(
+            namespaces.edit,
         )
         self.get = to_raw_response_wrapper(
             namespaces.get,
@@ -464,11 +770,17 @@ class AsyncNamespacesResourceWithRawResponse:
         self.create = async_to_raw_response_wrapper(
             namespaces.create,
         )
+        self.update = async_to_raw_response_wrapper(
+            namespaces.update,
+        )
         self.list = async_to_raw_response_wrapper(
             namespaces.list,
         )
         self.delete = async_to_raw_response_wrapper(
             namespaces.delete,
+        )
+        self.edit = async_to_raw_response_wrapper(
+            namespaces.edit,
         )
         self.get = async_to_raw_response_wrapper(
             namespaces.get,
@@ -486,11 +798,17 @@ class NamespacesResourceWithStreamingResponse:
         self.create = to_streamed_response_wrapper(
             namespaces.create,
         )
+        self.update = to_streamed_response_wrapper(
+            namespaces.update,
+        )
         self.list = to_streamed_response_wrapper(
             namespaces.list,
         )
         self.delete = to_streamed_response_wrapper(
             namespaces.delete,
+        )
+        self.edit = to_streamed_response_wrapper(
+            namespaces.edit,
         )
         self.get = to_streamed_response_wrapper(
             namespaces.get,
@@ -508,11 +826,17 @@ class AsyncNamespacesResourceWithStreamingResponse:
         self.create = async_to_streamed_response_wrapper(
             namespaces.create,
         )
+        self.update = async_to_streamed_response_wrapper(
+            namespaces.update,
+        )
         self.list = async_to_streamed_response_wrapper(
             namespaces.list,
         )
         self.delete = async_to_streamed_response_wrapper(
             namespaces.delete,
+        )
+        self.edit = async_to_streamed_response_wrapper(
+            namespaces.edit,
         )
         self.get = async_to_streamed_response_wrapper(
             namespaces.get,

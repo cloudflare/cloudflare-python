@@ -37,6 +37,12 @@ class FeedEditResponse(BaseModel):
 
     subscribed_at: Optional[str] = None
 
+    tagging_enabled: bool
+    """When enabled, new articles from this feed are tagged automatically by AI.
+
+    Changes apply to articles processed afterwards.
+    """
+
     title: Optional[str] = None
 
     updated_at: str

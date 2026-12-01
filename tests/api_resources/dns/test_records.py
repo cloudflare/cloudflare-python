@@ -3605,6 +3605,7 @@ class TestRecords:
                 "exact": "127.0.0.1",
                 "startswith": "127.0.",
             },
+            cursor="cursor",
             direction="asc",
             include_shadow_metadata=True,
             match="any",
@@ -3617,6 +3618,7 @@ class TestRecords:
             order="type",
             page=1,
             per_page=5,
+            prev_cursor="x",
             proxied=True,
             search="www.cloudflare.com",
             shadowed_by_name="sub.example.com",
@@ -5744,6 +5746,50 @@ class TestRecords:
     def test_method_export(self, client: Cloudflare) -> None:
         record = client.dns.records.export(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+        assert_matches_type(str, record, path=["response"])
+
+    @parametrize
+    def test_method_export_with_all_params(self, client: Cloudflare) -> None:
+        record = client.dns.records.export(
+            zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            comment={
+                "absent": "absent",
+                "contains": "ello, worl",
+                "endswith": "o, world",
+                "exact": "Hello, world",
+                "present": "present",
+                "startswith": "Hello, w",
+            },
+            content={
+                "contains": "7.0.0.",
+                "endswith": ".0.1",
+                "exact": "127.0.0.1",
+                "startswith": "127.0.",
+            },
+            include_generated_records=False,
+            include_shadow_metadata=True,
+            match="any",
+            name={
+                "contains": "w.example.",
+                "endswith": ".example.com",
+                "exact": "www.example.com",
+                "startswith": "www.example",
+            },
+            proxied=True,
+            search="www.cloudflare.com",
+            shadowed_by_name="sub.example.com",
+            shadowing_name="www.sub.example.com",
+            tag={
+                "absent": "important",
+                "contains": "greeting:ello, worl",
+                "endswith": "greeting:o, world",
+                "exact": "greeting:Hello, world",
+                "present": "important",
+                "startswith": "greeting:Hello, w",
+            },
+            tag_match="any",
+            type="A",
         )
         assert_matches_type(str, record, path=["response"])
 
@@ -9669,6 +9715,7 @@ class TestAsyncRecords:
                 "exact": "127.0.0.1",
                 "startswith": "127.0.",
             },
+            cursor="cursor",
             direction="asc",
             include_shadow_metadata=True,
             match="any",
@@ -9681,6 +9728,7 @@ class TestAsyncRecords:
             order="type",
             page=1,
             per_page=5,
+            prev_cursor="x",
             proxied=True,
             search="www.cloudflare.com",
             shadowed_by_name="sub.example.com",
@@ -11808,6 +11856,50 @@ class TestAsyncRecords:
     async def test_method_export(self, async_client: AsyncCloudflare) -> None:
         record = await async_client.dns.records.export(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+        assert_matches_type(str, record, path=["response"])
+
+    @parametrize
+    async def test_method_export_with_all_params(self, async_client: AsyncCloudflare) -> None:
+        record = await async_client.dns.records.export(
+            zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            comment={
+                "absent": "absent",
+                "contains": "ello, worl",
+                "endswith": "o, world",
+                "exact": "Hello, world",
+                "present": "present",
+                "startswith": "Hello, w",
+            },
+            content={
+                "contains": "7.0.0.",
+                "endswith": ".0.1",
+                "exact": "127.0.0.1",
+                "startswith": "127.0.",
+            },
+            include_generated_records=False,
+            include_shadow_metadata=True,
+            match="any",
+            name={
+                "contains": "w.example.",
+                "endswith": ".example.com",
+                "exact": "www.example.com",
+                "startswith": "www.example",
+            },
+            proxied=True,
+            search="www.cloudflare.com",
+            shadowed_by_name="sub.example.com",
+            shadowing_name="www.sub.example.com",
+            tag={
+                "absent": "important",
+                "contains": "greeting:ello, worl",
+                "endswith": "greeting:o, world",
+                "exact": "greeting:Hello, world",
+                "present": "important",
+                "startswith": "greeting:Hello, w",
+            },
+            tag_match="any",
+            type="A",
         )
         assert_matches_type(str, record, path=["response"])
 

@@ -36,6 +36,7 @@ class TestCertificates:
     def test_method_create_with_all_params(self, client: Cloudflare) -> None:
         certificate = client.zero_trust.gateway.certificates.create(
             account_id="699d98642c564d2e855e9661899b7252",
+            region="wnam",
             validity_period_days=1826,
         )
         assert_matches_type(Optional[CertificateCreateResponse], certificate, path=["response"])
@@ -318,6 +319,7 @@ class TestAsyncCertificates:
     async def test_method_create_with_all_params(self, async_client: AsyncCloudflare) -> None:
         certificate = await async_client.zero_trust.gateway.certificates.create(
             account_id="699d98642c564d2e855e9661899b7252",
+            region="wnam",
             validity_period_days=1826,
         )
         assert_matches_type(Optional[CertificateCreateResponse], certificate, path=["response"])

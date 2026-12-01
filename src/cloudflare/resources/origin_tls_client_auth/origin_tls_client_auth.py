@@ -7,7 +7,7 @@ from typing import Type, Optional, cast
 
 import httpx
 
-from ..._types import Body, Query, Headers, NotGiven, not_given
+from ..._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from .settings import (
     SettingsResource,
@@ -34,7 +34,7 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ..._wrappers import ResultWrapper
-from ...pagination import SyncSinglePage, AsyncSinglePage
+from ...pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
 from ..._base_client import AsyncPaginator, make_request_options
 from .zone_certificates import (
     ZoneCertificatesResource,
@@ -52,7 +52,7 @@ from .hostname_certificates import (
     HostnameCertificatesResourceWithStreamingResponse,
     AsyncHostnameCertificatesResourceWithStreamingResponse,
 )
-from ...types.origin_tls_client_auth import origin_tls_client_auth_create_params
+from ...types.origin_tls_client_auth import origin_tls_client_auth_list_params, origin_tls_client_auth_create_params
 from ...types.origin_tls_client_auth.origin_tls_client_auth_get_response import OriginTLSClientAuthGetResponse
 from ...types.origin_tls_client_auth.origin_tls_client_auth_list_response import OriginTLSClientAuthListResponse
 from ...types.origin_tls_client_auth.origin_tls_client_auth_create_response import OriginTLSClientAuthCreateResponse
@@ -165,19 +165,34 @@ class OriginTLSClientAuthResource(SyncAPIResource):
         self,
         *,
         zone_id: str,
+        limit: int | Omit = omit,
+        offset: int | Omit = omit,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncSinglePage[OriginTLSClientAuthListResponse]:
+    ) -> SyncV4PagePaginationArray[OriginTLSClientAuthListResponse]:
         """
         Lists all client certificates configured for zone-level authenticated origin
         pulls.
 
         Args:
           zone_id: Identifier.
+
+          limit: Alias for per_page. Defaults to 50 when neither per_page nor limit is provided.
+              Takes precedence over per_page. Values above 1000 are capped at 1000.
+
+          offset: Number of results to skip. Defaults to 0. Takes precedence over page, including
+              when offset is 0.
+
+          page: Page number, starting at 1. Defaults to 1. Ignored when offset is provided.
+
+          per_page: Number of results per page. Defaults to 50 when neither per_page nor limit is
+              provided. Ignored when limit is provided. Values above 1000 are capped at 1000.
 
           extra_headers: Send extra headers
 
@@ -191,9 +206,21 @@ class OriginTLSClientAuthResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `zone_id` but received {zone_id!r}")
         return self._get_api_list(
             path_template("/zones/{zone_id}/origin_tls_client_auth", zone_id=zone_id),
-            page=SyncSinglePage[OriginTLSClientAuthListResponse],
+            page=SyncV4PagePaginationArray[OriginTLSClientAuthListResponse],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "limit": limit,
+                        "offset": offset,
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    origin_tls_client_auth_list_params.OriginTLSClientAuthListParams,
+                ),
             ),
             model=OriginTLSClientAuthListResponse,
         )
@@ -408,19 +435,34 @@ class AsyncOriginTLSClientAuthResource(AsyncAPIResource):
         self,
         *,
         zone_id: str,
+        limit: int | Omit = omit,
+        offset: int | Omit = omit,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[OriginTLSClientAuthListResponse, AsyncSinglePage[OriginTLSClientAuthListResponse]]:
+    ) -> AsyncPaginator[OriginTLSClientAuthListResponse, AsyncV4PagePaginationArray[OriginTLSClientAuthListResponse]]:
         """
         Lists all client certificates configured for zone-level authenticated origin
         pulls.
 
         Args:
           zone_id: Identifier.
+
+          limit: Alias for per_page. Defaults to 50 when neither per_page nor limit is provided.
+              Takes precedence over per_page. Values above 1000 are capped at 1000.
+
+          offset: Number of results to skip. Defaults to 0. Takes precedence over page, including
+              when offset is 0.
+
+          page: Page number, starting at 1. Defaults to 1. Ignored when offset is provided.
+
+          per_page: Number of results per page. Defaults to 50 when neither per_page nor limit is
+              provided. Ignored when limit is provided. Values above 1000 are capped at 1000.
 
           extra_headers: Send extra headers
 
@@ -434,9 +476,21 @@ class AsyncOriginTLSClientAuthResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `zone_id` but received {zone_id!r}")
         return self._get_api_list(
             path_template("/zones/{zone_id}/origin_tls_client_auth", zone_id=zone_id),
-            page=AsyncSinglePage[OriginTLSClientAuthListResponse],
+            page=AsyncV4PagePaginationArray[OriginTLSClientAuthListResponse],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "limit": limit,
+                        "offset": offset,
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    origin_tls_client_auth_list_params.OriginTLSClientAuthListParams,
+                ),
             ),
             model=OriginTLSClientAuthListResponse,
         )

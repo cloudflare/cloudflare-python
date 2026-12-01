@@ -132,7 +132,7 @@ class TestSinks:
             name="x",
             order_by="name",
             page=0,
-            per_page=0,
+            per_page=1,
             pipeline_id="pipeline_id",
         )
         assert_matches_type(SyncV4PagePaginationArray[SinkListResponse], sink, path=["response"])
@@ -380,7 +380,7 @@ class TestAsyncSinks:
             name="x",
             order_by="name",
             page=0,
-            per_page=0,
+            per_page=1,
             pipeline_id="pipeline_id",
         )
         assert_matches_type(AsyncV4PagePaginationArray[SinkListResponse], sink, path=["response"])

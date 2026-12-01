@@ -40,6 +40,7 @@ class TestFeeds:
             display_name="display_name",
             enabled=True,
             poll_interval_s=60,
+            tagging_enabled=True,
             title="title",
             url="https://example.com",
         )
@@ -194,6 +195,7 @@ class TestFeeds:
             display_name="display_name",
             enabled=True,
             poll_interval_s=60,
+            tagging_enabled=True,
             title="title",
         )
         assert_matches_type(FeedEditResponse, feed, path=["response"])
@@ -306,6 +308,7 @@ class TestAsyncFeeds:
             display_name="display_name",
             enabled=True,
             poll_interval_s=60,
+            tagging_enabled=True,
             title="title",
             url="https://example.com",
         )
@@ -460,6 +463,7 @@ class TestAsyncFeeds:
             display_name="display_name",
             enabled=True,
             poll_interval_s=60,
+            tagging_enabled=True,
             title="title",
         )
         assert_matches_type(FeedEditResponse, feed, path=["response"])

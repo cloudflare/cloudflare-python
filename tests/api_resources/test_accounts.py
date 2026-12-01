@@ -69,7 +69,6 @@ class TestAccounts:
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Demo Account",
-            type="standard",
         )
         assert_matches_type(Optional[Account], account, path=["response"])
 
@@ -79,7 +78,6 @@ class TestAccounts:
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Demo Account",
-            type="standard",
             managed_by={},
             settings={
                 "abuse_contact_email": "abuse_contact_email",
@@ -94,7 +92,6 @@ class TestAccounts:
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Demo Account",
-            type="standard",
         )
 
         assert response.is_closed is True
@@ -108,7 +105,6 @@ class TestAccounts:
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Demo Account",
-            type="standard",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -125,7 +121,6 @@ class TestAccounts:
                 account_id="",
                 id="023e105f4ecef8ad9ca31a8372d0c353",
                 name="Demo Account",
-                type="standard",
             )
 
     @parametrize
@@ -293,7 +288,6 @@ class TestAsyncAccounts:
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Demo Account",
-            type="standard",
         )
         assert_matches_type(Optional[Account], account, path=["response"])
 
@@ -303,7 +297,6 @@ class TestAsyncAccounts:
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Demo Account",
-            type="standard",
             managed_by={},
             settings={
                 "abuse_contact_email": "abuse_contact_email",
@@ -318,7 +311,6 @@ class TestAsyncAccounts:
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Demo Account",
-            type="standard",
         )
 
         assert response.is_closed is True
@@ -332,7 +324,6 @@ class TestAsyncAccounts:
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             id="023e105f4ecef8ad9ca31a8372d0c353",
             name="Demo Account",
-            type="standard",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -349,7 +340,6 @@ class TestAsyncAccounts:
                 account_id="",
                 id="023e105f4ecef8ad9ca31a8372d0c353",
                 name="Demo Account",
-                type="standard",
             )
 
     @parametrize

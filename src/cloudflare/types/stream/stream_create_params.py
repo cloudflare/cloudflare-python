@@ -40,5 +40,6 @@ class StreamCreateParams(TypedDict, total=False):
 
     Values are Base-64 encoded. Supported keys: `name`, `requiresignedurls`,
     `allowedorigins`, `thumbnailtimestamppct`, `watermark`, `scheduleddeletion`,
-    `maxdurationseconds`.
+    `maxdurationseconds`, `encodingmode`. `encodingmode` accepts `default` or
+    `previewFirst`.
     """

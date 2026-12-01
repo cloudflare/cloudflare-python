@@ -30,7 +30,7 @@ class TestExports:
         export = client.zero_trust.casb.posture.exports.list(
             account_id="46148281d8a93d002ef242d8b0d5f9f6",
             page=0,
-            per_page=0,
+            per_page=1,
             status="Success",
         )
         assert_matches_type(SyncV4PagePaginationArray[ExportListResponse], export, path=["response"])
@@ -132,7 +132,7 @@ class TestAsyncExports:
         export = await async_client.zero_trust.casb.posture.exports.list(
             account_id="46148281d8a93d002ef242d8b0d5f9f6",
             page=0,
-            per_page=0,
+            per_page=1,
             status="Success",
         )
         assert_matches_type(AsyncV4PagePaginationArray[ExportListResponse], export, path=["response"])

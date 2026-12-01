@@ -135,6 +135,7 @@ if TYPE_CHECKING:
         r2_data_catalog,
         request_tracers,
         security_center,
+        analytics_engine,
         brand_protection,
         content_scanning,
         custom_hostnames,
@@ -261,6 +262,7 @@ if TYPE_CHECKING:
     from .resources.r2_data_catalog.r2_data_catalog import R2DataCatalogResource, AsyncR2DataCatalogResource
     from .resources.request_tracers.request_tracers import RequestTracersResource, AsyncRequestTracersResource
     from .resources.security_center.security_center import SecurityCenterResource, AsyncSecurityCenterResource
+    from .resources.analytics_engine.analytics_engine import AnalyticsEngineResource, AsyncAnalyticsEngineResource
     from .resources.brand_protection.brand_protection import BrandProtectionResource, AsyncBrandProtectionResource
     from .resources.content_scanning.content_scanning import ContentScanningResource, AsyncContentScanningResource
     from .resources.custom_hostnames.custom_hostnames import CustomHostnamesResource, AsyncCustomHostnamesResource
@@ -407,6 +409,7 @@ class Cloudflare(SyncAPIClient):
 
         if base_url is None:
             base_url = os.environ.get("CLOUDFLARE_BASE_URL")
+        self._base_url_overridden = base_url is not None
         if base_url is None:
             base_url = f"https://api.cloudflare.com/client/v4"
 
@@ -515,6 +518,12 @@ class Cloudflare(SyncAPIClient):
         from .resources.analytics_query import AnalyticsQueryResource
 
         return AnalyticsQueryResource(self)
+
+    @cached_property
+    def analytics_engine(self) -> AnalyticsEngineResource:
+        from .resources.analytics_engine import AnalyticsEngineResource
+
+        return AnalyticsEngineResource(self)
 
     @cached_property
     def argo(self) -> ArgoResource:
@@ -1264,6 +1273,11 @@ class Cloudflare(SyncAPIClient):
 
     @cached_property
     def security_txt(self) -> SecurityTXTResource:
+        """
+        Security.txt configuration for a zone, including vulnerability reporting
+        contacts, disclosure policies, and other information published at
+        `/.well-known/security.txt` when enabled.
+        """
         from .resources.security_txt import SecurityTXTResource
 
         return SecurityTXTResource(self)
@@ -1511,7 +1525,7 @@ class Cloudflare(SyncAPIClient):
             params = set_default_query
 
         http_client = http_client or self._client
-        return self.__class__(
+        client = self.__class__(
             api_token=api_token or self.api_token,
             api_key=api_key or self.api_key,
             api_email=api_email or self.api_email,
@@ -1525,6 +1539,8 @@ class Cloudflare(SyncAPIClient):
             default_query=params,
             **_extra_kwargs,
         )
+        client._base_url_overridden = self._base_url_overridden or base_url is not None
+        return client
 
     # Alias for `copy` for nicer inline usage, e.g.
     # client.with_options(timeout=10).foo.create(...)
@@ -1624,6 +1640,7 @@ class AsyncCloudflare(AsyncAPIClient):
 
         if base_url is None:
             base_url = os.environ.get("CLOUDFLARE_BASE_URL")
+        self._base_url_overridden = base_url is not None
         if base_url is None:
             base_url = f"https://api.cloudflare.com/client/v4"
 
@@ -1732,6 +1749,12 @@ class AsyncCloudflare(AsyncAPIClient):
         from .resources.analytics_query import AsyncAnalyticsQueryResource
 
         return AsyncAnalyticsQueryResource(self)
+
+    @cached_property
+    def analytics_engine(self) -> AsyncAnalyticsEngineResource:
+        from .resources.analytics_engine import AsyncAnalyticsEngineResource
+
+        return AsyncAnalyticsEngineResource(self)
 
     @cached_property
     def argo(self) -> AsyncArgoResource:
@@ -2481,6 +2504,11 @@ class AsyncCloudflare(AsyncAPIClient):
 
     @cached_property
     def security_txt(self) -> AsyncSecurityTXTResource:
+        """
+        Security.txt configuration for a zone, including vulnerability reporting
+        contacts, disclosure policies, and other information published at
+        `/.well-known/security.txt` when enabled.
+        """
         from .resources.security_txt import AsyncSecurityTXTResource
 
         return AsyncSecurityTXTResource(self)
@@ -2728,7 +2756,7 @@ class AsyncCloudflare(AsyncAPIClient):
             params = set_default_query
 
         http_client = http_client or self._client
-        return self.__class__(
+        client = self.__class__(
             api_token=api_token or self.api_token,
             api_key=api_key or self.api_key,
             api_email=api_email or self.api_email,
@@ -2742,6 +2770,8 @@ class AsyncCloudflare(AsyncAPIClient):
             default_query=params,
             **_extra_kwargs,
         )
+        client._base_url_overridden = self._base_url_overridden or base_url is not None
+        return client
 
     # Alias for `copy` for nicer inline usage, e.g.
     # client.with_options(timeout=10).foo.create(...)
@@ -2869,6 +2899,12 @@ class CloudflareWithRawResponse:
         from .resources.analytics_query import AnalyticsQueryResourceWithRawResponse
 
         return AnalyticsQueryResourceWithRawResponse(self._client.analytics_query)
+
+    @cached_property
+    def analytics_engine(self) -> analytics_engine.AnalyticsEngineResourceWithRawResponse:
+        from .resources.analytics_engine import AnalyticsEngineResourceWithRawResponse
+
+        return AnalyticsEngineResourceWithRawResponse(self._client.analytics_engine)
 
     @cached_property
     def argo(self) -> argo.ArgoResourceWithRawResponse:
@@ -3622,6 +3658,11 @@ class CloudflareWithRawResponse:
 
     @cached_property
     def security_txt(self) -> security_txt.SecurityTXTResourceWithRawResponse:
+        """
+        Security.txt configuration for a zone, including vulnerability reporting
+        contacts, disclosure policies, and other information published at
+        `/.well-known/security.txt` when enabled.
+        """
         from .resources.security_txt import SecurityTXTResourceWithRawResponse
 
         return SecurityTXTResourceWithRawResponse(self._client.security_txt)
@@ -3835,6 +3876,12 @@ class AsyncCloudflareWithRawResponse:
         from .resources.analytics_query import AsyncAnalyticsQueryResourceWithRawResponse
 
         return AsyncAnalyticsQueryResourceWithRawResponse(self._client.analytics_query)
+
+    @cached_property
+    def analytics_engine(self) -> analytics_engine.AsyncAnalyticsEngineResourceWithRawResponse:
+        from .resources.analytics_engine import AsyncAnalyticsEngineResourceWithRawResponse
+
+        return AsyncAnalyticsEngineResourceWithRawResponse(self._client.analytics_engine)
 
     @cached_property
     def argo(self) -> argo.AsyncArgoResourceWithRawResponse:
@@ -4588,6 +4635,11 @@ class AsyncCloudflareWithRawResponse:
 
     @cached_property
     def security_txt(self) -> security_txt.AsyncSecurityTXTResourceWithRawResponse:
+        """
+        Security.txt configuration for a zone, including vulnerability reporting
+        contacts, disclosure policies, and other information published at
+        `/.well-known/security.txt` when enabled.
+        """
         from .resources.security_txt import AsyncSecurityTXTResourceWithRawResponse
 
         return AsyncSecurityTXTResourceWithRawResponse(self._client.security_txt)
@@ -4801,6 +4853,12 @@ class CloudflareWithStreamedResponse:
         from .resources.analytics_query import AnalyticsQueryResourceWithStreamingResponse
 
         return AnalyticsQueryResourceWithStreamingResponse(self._client.analytics_query)
+
+    @cached_property
+    def analytics_engine(self) -> analytics_engine.AnalyticsEngineResourceWithStreamingResponse:
+        from .resources.analytics_engine import AnalyticsEngineResourceWithStreamingResponse
+
+        return AnalyticsEngineResourceWithStreamingResponse(self._client.analytics_engine)
 
     @cached_property
     def argo(self) -> argo.ArgoResourceWithStreamingResponse:
@@ -5554,6 +5612,11 @@ class CloudflareWithStreamedResponse:
 
     @cached_property
     def security_txt(self) -> security_txt.SecurityTXTResourceWithStreamingResponse:
+        """
+        Security.txt configuration for a zone, including vulnerability reporting
+        contacts, disclosure policies, and other information published at
+        `/.well-known/security.txt` when enabled.
+        """
         from .resources.security_txt import SecurityTXTResourceWithStreamingResponse
 
         return SecurityTXTResourceWithStreamingResponse(self._client.security_txt)
@@ -5767,6 +5830,12 @@ class AsyncCloudflareWithStreamedResponse:
         from .resources.analytics_query import AsyncAnalyticsQueryResourceWithStreamingResponse
 
         return AsyncAnalyticsQueryResourceWithStreamingResponse(self._client.analytics_query)
+
+    @cached_property
+    def analytics_engine(self) -> analytics_engine.AsyncAnalyticsEngineResourceWithStreamingResponse:
+        from .resources.analytics_engine import AsyncAnalyticsEngineResourceWithStreamingResponse
+
+        return AsyncAnalyticsEngineResourceWithStreamingResponse(self._client.analytics_engine)
 
     @cached_property
     def argo(self) -> argo.AsyncArgoResourceWithStreamingResponse:
@@ -6528,6 +6597,11 @@ class AsyncCloudflareWithStreamedResponse:
 
     @cached_property
     def security_txt(self) -> security_txt.AsyncSecurityTXTResourceWithStreamingResponse:
+        """
+        Security.txt configuration for a zone, including vulnerability reporting
+        contacts, disclosure policies, and other information published at
+        `/.well-known/security.txt` when enabled.
+        """
         from .resources.security_txt import AsyncSecurityTXTResourceWithStreamingResponse
 
         return AsyncSecurityTXTResourceWithStreamingResponse(self._client.security_txt)

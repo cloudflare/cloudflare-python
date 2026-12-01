@@ -29,6 +29,15 @@ class RelevancePir(BaseModel):
 
     pir_id: str
 
+    requirement_basis: Literal["current", "saved"]
+    """Beta.
+
+    current: scored against the PIR's current requirement. saved: the PIR's
+    structured definition no longer generates a valid requirement, for example
+    because its topic was retired, so the requirement from its last save was scored
+    instead.
+    """
+
 
 class Relevance(BaseModel):
     """Beta.
@@ -105,6 +114,20 @@ class ArticleGetResponse(BaseModel):
     Requirements. Null when the article has not been scored against them, including
     when the account has no active PIRs, or has not been scored against the
     requested pir_id.
+    """
+
+    relevance_coverage: Optional[Literal["current", "stale", "pending", "unavailable"]] = None
+    """Beta.
+
+    Whether relevance and severity reflect the account's current Priority
+    Intelligence Requirements, organization profile, and the article's current
+    content. current: they do. stale: they were scored before a change; articles
+    fetched in the last 7 days are being rescored, older articles keep these scores.
+    pending: not scored yet, fetched in the last 7 days. unavailable: not scored,
+    and will not be scored automatically, because it was fetched more than 7 days
+    ago or processing failed. Updates to managed topics can take up to a day to mark
+    scores stale. Null when the account has no active PIRs or none of its articles
+    has been scored yet.
     """
 
     severity: Optional[Literal["informational", "low", "medium", "high", "critical"]] = None

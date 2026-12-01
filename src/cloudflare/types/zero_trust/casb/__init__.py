@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .application_get_params import ApplicationGetParams as ApplicationGetParams
 from .application_list_params import ApplicationListParams as ApplicationListParams
 from .integration_list_params import IntegrationListParams as IntegrationListParams
 from .application_get_response import ApplicationGetResponse as ApplicationGetResponse

@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from typing import Type, Optional, cast
+from typing_extensions import Literal
 
 import httpx
 
-from ...._types import Body, Query, Headers, NotGiven, not_given
-from ...._utils import path_template
+from ...._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ...._utils import path_template, maybe_transform, async_maybe_transform
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
 from ...._response import (
@@ -18,6 +19,7 @@ from ...._response import (
 )
 from ...._wrappers import ResultWrapper
 from ...._base_client import make_request_options
+from ....types.zero_trust.risk_scoring import summary_get_params
 from ....types.zero_trust.risk_scoring.summary_get_response import SummaryGetResponse
 
 __all__ = ["SummaryResource", "AsyncSummaryResource"]
@@ -47,6 +49,10 @@ class SummaryResource(SyncAPIResource):
         self,
         *,
         account_id: str,
+        direction: Literal["asc", "desc"] | Omit = omit,
+        order_by: Literal["last_event", "event_count", "max_risk_level"] | Omit = omit,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -55,10 +61,21 @@ class SummaryResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[SummaryGetResponse]:
         """
-        Gets an aggregate summary of risk scores across the account, including
-        distribution and trends.
+        Gets the users in an account that have risk events, with the highest risk level,
+        the event count, and the time of the last event for each user. The server reads
+        risk events from at most 180 days before the current time, and after the last
+        reset of each user. Returns 404 when the request reaches a server outside of the
+        configured region of the account.
 
         Args:
+          direction: Sort direction.
+
+          order_by: Field to sort the users by.
+
+          page: Page number, starting at 1.
+
+          per_page: Number of results per page. The server uses 100 for a larger value.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -76,6 +93,15 @@ class SummaryResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "direction": direction,
+                        "order_by": order_by,
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    summary_get_params.SummaryGetParams,
+                ),
                 post_parser=ResultWrapper[Optional[SummaryGetResponse]]._unwrapper,
             ),
             cast_to=cast(Type[Optional[SummaryGetResponse]], ResultWrapper[SummaryGetResponse]),
@@ -106,6 +132,10 @@ class AsyncSummaryResource(AsyncAPIResource):
         self,
         *,
         account_id: str,
+        direction: Literal["asc", "desc"] | Omit = omit,
+        order_by: Literal["last_event", "event_count", "max_risk_level"] | Omit = omit,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -114,10 +144,21 @@ class AsyncSummaryResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[SummaryGetResponse]:
         """
-        Gets an aggregate summary of risk scores across the account, including
-        distribution and trends.
+        Gets the users in an account that have risk events, with the highest risk level,
+        the event count, and the time of the last event for each user. The server reads
+        risk events from at most 180 days before the current time, and after the last
+        reset of each user. Returns 404 when the request reaches a server outside of the
+        configured region of the account.
 
         Args:
+          direction: Sort direction.
+
+          order_by: Field to sort the users by.
+
+          page: Page number, starting at 1.
+
+          per_page: Number of results per page. The server uses 100 for a larger value.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -135,6 +176,15 @@ class AsyncSummaryResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "direction": direction,
+                        "order_by": order_by,
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    summary_get_params.SummaryGetParams,
+                ),
                 post_parser=ResultWrapper[Optional[SummaryGetResponse]]._unwrapper,
             ),
             cast_to=cast(Type[Optional[SummaryGetResponse]], ResultWrapper[SummaryGetResponse]),

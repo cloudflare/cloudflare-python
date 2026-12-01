@@ -36,6 +36,12 @@ class PipelineGetV1Response(BaseModel):
     name: str
     """Indicates the name of the Pipeline."""
 
+    outdated: bool
+    """
+    Indicates that a stream or sink has a newer version than the one this pipeline
+    uses. Update Pipeline Tables moves the pipeline to the latest versions.
+    """
+
     sql: str
     """Specifies SQL for the Pipeline processing flow."""
 

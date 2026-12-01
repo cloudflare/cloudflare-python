@@ -9,9 +9,9 @@ import pytest
 
 from cloudflare import Cloudflare, AsyncCloudflare
 from tests.utils import assert_matches_type
-from cloudflare.pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
 from cloudflare.types.zero_trust.devices import (
     DeploymentGroup,
+    DeploymentGroupListResponse,
     DeploymentGroupDeleteResponse,
 )
 
@@ -113,7 +113,7 @@ class TestDeploymentGroups:
         deployment_group = client.zero_trust.devices.deployment_groups.list(
             account_id="account_id",
         )
-        assert_matches_type(SyncV4PagePaginationArray[DeploymentGroup], deployment_group, path=["response"])
+        assert_matches_type(DeploymentGroupListResponse, deployment_group, path=["response"])
 
     @pytest.mark.skip(reason="HTTP 401 error from prism")
     @parametrize
@@ -123,7 +123,7 @@ class TestDeploymentGroups:
             page=1,
             per_page=1,
         )
-        assert_matches_type(SyncV4PagePaginationArray[DeploymentGroup], deployment_group, path=["response"])
+        assert_matches_type(DeploymentGroupListResponse, deployment_group, path=["response"])
 
     @pytest.mark.skip(reason="HTTP 401 error from prism")
     @parametrize
@@ -135,7 +135,7 @@ class TestDeploymentGroups:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         deployment_group = response.parse()
-        assert_matches_type(SyncV4PagePaginationArray[DeploymentGroup], deployment_group, path=["response"])
+        assert_matches_type(DeploymentGroupListResponse, deployment_group, path=["response"])
 
     @pytest.mark.skip(reason="HTTP 401 error from prism")
     @parametrize
@@ -147,7 +147,7 @@ class TestDeploymentGroups:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             deployment_group = response.parse()
-            assert_matches_type(SyncV4PagePaginationArray[DeploymentGroup], deployment_group, path=["response"])
+            assert_matches_type(DeploymentGroupListResponse, deployment_group, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -430,7 +430,7 @@ class TestAsyncDeploymentGroups:
         deployment_group = await async_client.zero_trust.devices.deployment_groups.list(
             account_id="account_id",
         )
-        assert_matches_type(AsyncV4PagePaginationArray[DeploymentGroup], deployment_group, path=["response"])
+        assert_matches_type(DeploymentGroupListResponse, deployment_group, path=["response"])
 
     @pytest.mark.skip(reason="HTTP 401 error from prism")
     @parametrize
@@ -440,7 +440,7 @@ class TestAsyncDeploymentGroups:
             page=1,
             per_page=1,
         )
-        assert_matches_type(AsyncV4PagePaginationArray[DeploymentGroup], deployment_group, path=["response"])
+        assert_matches_type(DeploymentGroupListResponse, deployment_group, path=["response"])
 
     @pytest.mark.skip(reason="HTTP 401 error from prism")
     @parametrize
@@ -452,7 +452,7 @@ class TestAsyncDeploymentGroups:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         deployment_group = await response.parse()
-        assert_matches_type(AsyncV4PagePaginationArray[DeploymentGroup], deployment_group, path=["response"])
+        assert_matches_type(DeploymentGroupListResponse, deployment_group, path=["response"])
 
     @pytest.mark.skip(reason="HTTP 401 error from prism")
     @parametrize
@@ -464,7 +464,7 @@ class TestAsyncDeploymentGroups:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             deployment_group = await response.parse()
-            assert_matches_type(AsyncV4PagePaginationArray[DeploymentGroup], deployment_group, path=["response"])
+            assert_matches_type(DeploymentGroupListResponse, deployment_group, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

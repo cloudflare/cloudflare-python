@@ -207,7 +207,7 @@ class PipelinesResource(SyncAPIResource):
         *,
         account_id: str,
         page: str | Omit = omit,
-        per_page: str | Omit = omit,
+        per_page: float | Omit = omit,
         search: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -749,7 +749,7 @@ class AsyncPipelinesResource(AsyncAPIResource):
         *,
         account_id: str,
         page: str | Omit = omit,
-        per_page: str | Omit = omit,
+        per_page: float | Omit = omit,
         search: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.

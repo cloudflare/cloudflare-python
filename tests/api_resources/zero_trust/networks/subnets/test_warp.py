@@ -141,7 +141,6 @@ class TestWARP:
             comment="example comment",
             is_default_network=True,
             name="IPv4 Cloudflare Source IPs",
-            network="100.64.0.0/12",
         )
         assert_matches_type(Subnet, warp, path=["response"])
 
@@ -360,7 +359,6 @@ class TestAsyncWARP:
             comment="example comment",
             is_default_network=True,
             name="IPv4 Cloudflare Source IPs",
-            network="100.64.0.0/12",
         )
         assert_matches_type(Subnet, warp, path=["response"])
 

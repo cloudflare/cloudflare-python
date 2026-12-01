@@ -19,7 +19,7 @@ from ..._response import (
 )
 from ..._wrappers import ResultWrapper
 from ..._base_client import make_request_options
-from ...types.resource_tagging import zone_tag_get_params, zone_tag_update_params
+from ...types.resource_tagging import zone_tag_get_params, zone_tag_delete_params, zone_tag_update_params
 from ...types.resource_tagging.zone_tag_get_response import ZoneTagGetResponse
 from ...types.resource_tagging.zone_tag_update_response import ZoneTagUpdateResponse
 
@@ -207,6 +207,21 @@ class ZoneTagsResource(SyncAPIResource):
         self,
         *,
         zone_id: str,
+        resource_id: str,
+        resource_type: Literal[
+            "access_application_policy",
+            "api_gateway_operation",
+            "custom_certificate",
+            "custom_hostname",
+            "dns_record",
+            "healthcheck",
+            "load_balancer",
+            "managed_client_certificate",
+            "worker_route",
+            "zone",
+            "zone_ruleset",
+        ],
+        access_application_id: str | Omit = omit,
         if_match: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -220,6 +235,13 @@ class ZoneTagsResource(SyncAPIResource):
 
         Args:
           zone_id: Zone ID is required only for zone-level resources
+
+          resource_id: The ID of the resource to remove tags from.
+
+          resource_type: The type of the resource.
+
+          access_application_id: Access application ID identifier. Required for access_application_policy
+              resources.
 
           extra_headers: Send extra headers
 
@@ -236,7 +258,18 @@ class ZoneTagsResource(SyncAPIResource):
         return self._delete(
             path_template("/zones/{zone_id}/tags", zone_id=zone_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "resource_id": resource_id,
+                        "resource_type": resource_type,
+                        "access_application_id": access_application_id,
+                    },
+                    zone_tag_delete_params.ZoneTagDeleteParams,
+                ),
             ),
             cast_to=NoneType,
         )
@@ -497,6 +530,21 @@ class AsyncZoneTagsResource(AsyncAPIResource):
         self,
         *,
         zone_id: str,
+        resource_id: str,
+        resource_type: Literal[
+            "access_application_policy",
+            "api_gateway_operation",
+            "custom_certificate",
+            "custom_hostname",
+            "dns_record",
+            "healthcheck",
+            "load_balancer",
+            "managed_client_certificate",
+            "worker_route",
+            "zone",
+            "zone_ruleset",
+        ],
+        access_application_id: str | Omit = omit,
         if_match: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -510,6 +558,13 @@ class AsyncZoneTagsResource(AsyncAPIResource):
 
         Args:
           zone_id: Zone ID is required only for zone-level resources
+
+          resource_id: The ID of the resource to remove tags from.
+
+          resource_type: The type of the resource.
+
+          access_application_id: Access application ID identifier. Required for access_application_policy
+              resources.
 
           extra_headers: Send extra headers
 
@@ -526,7 +581,18 @@ class AsyncZoneTagsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/zones/{zone_id}/tags", zone_id=zone_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "resource_id": resource_id,
+                        "resource_type": resource_type,
+                        "access_application_id": access_application_id,
+                    },
+                    zone_tag_delete_params.ZoneTagDeleteParams,
+                ),
             ),
             cast_to=NoneType,
         )

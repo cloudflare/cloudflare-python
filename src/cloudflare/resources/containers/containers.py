@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+from typing import Type, cast
+
+import httpx
+
 from .images import (
     ImagesResource,
     AsyncImagesResource,
@@ -10,8 +14,18 @@ from .images import (
     ImagesResourceWithStreamingResponse,
     AsyncImagesResourceWithStreamingResponse,
 )
+from ..._types import Body, Query, Headers, NotGiven, not_given
+from ..._utils import path_template
 from ..._compat import cached_property
 from ..._resource import SyncAPIResource, AsyncAPIResource
+from ..._response import (
+    to_raw_response_wrapper,
+    to_streamed_response_wrapper,
+    async_to_raw_response_wrapper,
+    async_to_streamed_response_wrapper,
+)
+from ..._wrappers import ResultWrapper
+from ..._base_client import make_request_options
 from .registries.registries import (
     RegistriesResource,
     AsyncRegistriesResource,
@@ -28,6 +42,7 @@ from .applications.applications import (
     ApplicationsResourceWithStreamingResponse,
     AsyncApplicationsResourceWithStreamingResponse,
 )
+from ...types.containers.container_usage_response import ContainerUsageResponse
 
 __all__ = ["ContainersResource", "AsyncContainersResource"]
 
@@ -64,6 +79,45 @@ class ContainersResource(SyncAPIResource):
         """
         return ContainersResourceWithStreamingResponse(self)
 
+    def usage(
+        self,
+        *,
+        account_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ContainerUsageResponse:
+        """Get current live resource usage and maximum limits for your account.
+
+        Usage
+        includes active and assigned instances.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        return self._get(
+            path_template("/accounts/{account_id}/containers/usage", account_id=account_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[ContainerUsageResponse]._unwrapper,
+            ),
+            cast_to=cast(Type[ContainerUsageResponse], ResultWrapper[ContainerUsageResponse]),
+        )
+
 
 class AsyncContainersResource(AsyncAPIResource):
     @cached_property
@@ -97,10 +151,53 @@ class AsyncContainersResource(AsyncAPIResource):
         """
         return AsyncContainersResourceWithStreamingResponse(self)
 
+    async def usage(
+        self,
+        *,
+        account_id: str,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ContainerUsageResponse:
+        """Get current live resource usage and maximum limits for your account.
+
+        Usage
+        includes active and assigned instances.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not account_id:
+            raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
+        return await self._get(
+            path_template("/accounts/{account_id}/containers/usage", account_id=account_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=ResultWrapper[ContainerUsageResponse]._unwrapper,
+            ),
+            cast_to=cast(Type[ContainerUsageResponse], ResultWrapper[ContainerUsageResponse]),
+        )
+
 
 class ContainersResourceWithRawResponse:
     def __init__(self, containers: ContainersResource) -> None:
         self._containers = containers
+
+        self.usage = to_raw_response_wrapper(
+            containers.usage,
+        )
 
     @cached_property
     def applications(self) -> ApplicationsResourceWithRawResponse:
@@ -119,6 +216,10 @@ class AsyncContainersResourceWithRawResponse:
     def __init__(self, containers: AsyncContainersResource) -> None:
         self._containers = containers
 
+        self.usage = async_to_raw_response_wrapper(
+            containers.usage,
+        )
+
     @cached_property
     def applications(self) -> AsyncApplicationsResourceWithRawResponse:
         return AsyncApplicationsResourceWithRawResponse(self._containers.applications)
@@ -136,6 +237,10 @@ class ContainersResourceWithStreamingResponse:
     def __init__(self, containers: ContainersResource) -> None:
         self._containers = containers
 
+        self.usage = to_streamed_response_wrapper(
+            containers.usage,
+        )
+
     @cached_property
     def applications(self) -> ApplicationsResourceWithStreamingResponse:
         return ApplicationsResourceWithStreamingResponse(self._containers.applications)
@@ -152,6 +257,10 @@ class ContainersResourceWithStreamingResponse:
 class AsyncContainersResourceWithStreamingResponse:
     def __init__(self, containers: AsyncContainersResource) -> None:
         self._containers = containers
+
+        self.usage = async_to_streamed_response_wrapper(
+            containers.usage,
+        )
 
     @cached_property
     def applications(self) -> AsyncApplicationsResourceWithStreamingResponse:

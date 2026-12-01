@@ -70,6 +70,7 @@ class TotalTLSResource(SyncAPIResource):
               proxied A, AAAA, or CNAME record in your zone.
 
           certificate_authority: The Certificate Authority that Total TLS certificates will be issued through.
+              Not returned in responses when Total TLS is disabled.
 
           extra_headers: Send extra headers
 
@@ -123,6 +124,7 @@ class TotalTLSResource(SyncAPIResource):
               proxied A, AAAA, or CNAME record in your zone.
 
           certificate_authority: The Certificate Authority that Total TLS certificates will be issued through.
+              Not returned in responses when Total TLS is disabled.
 
           extra_headers: Send extra headers
 
@@ -236,6 +238,7 @@ class AsyncTotalTLSResource(AsyncAPIResource):
               proxied A, AAAA, or CNAME record in your zone.
 
           certificate_authority: The Certificate Authority that Total TLS certificates will be issued through.
+              Not returned in responses when Total TLS is disabled.
 
           extra_headers: Send extra headers
 
@@ -289,6 +292,7 @@ class AsyncTotalTLSResource(AsyncAPIResource):
               proxied A, AAAA, or CNAME record in your zone.
 
           certificate_authority: The Certificate Authority that Total TLS certificates will be issued through.
+              Not returned in responses when Total TLS is disabled.
 
           extra_headers: Send extra headers
 

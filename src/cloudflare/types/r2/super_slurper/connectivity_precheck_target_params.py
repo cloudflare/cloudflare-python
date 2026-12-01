@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from typing import Optional
 from typing_extensions import Literal, Required, Annotated, TypedDict
 
 from ...._utils import PropertyInfo
@@ -19,7 +20,7 @@ class ConnectivityPrecheckTargetParams(TypedDict, total=False):
 
     vendor: Required[Provider]
 
-    jurisdiction: Literal["default", "eu", "us", "fedramp"]
+    jurisdiction: Optional[Literal["default", "eu", "us", "fedramp"]]
 
 
 class Secret(TypedDict, total=False):

@@ -40,6 +40,12 @@ class FeedEditParams(TypedDict, total=False):
     poll_interval_s: int
     """New polling interval in seconds (60-86400). Omit to keep current value."""
 
+    tagging_enabled: bool
+    """When enabled, new articles from this feed are tagged automatically by AI.
+
+    Changes apply to articles processed afterwards. Omit to keep current value.
+    """
+
     title: Optional[str]
     """Override the feed's title.
 

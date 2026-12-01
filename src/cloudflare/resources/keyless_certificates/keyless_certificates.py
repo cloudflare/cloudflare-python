@@ -17,10 +17,14 @@ from ..._response import (
     async_to_streamed_response_wrapper,
 )
 from ..._wrappers import ResultWrapper
-from ...pagination import SyncSinglePage, AsyncSinglePage
+from ...pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
 from ..._base_client import AsyncPaginator, make_request_options
 from ...types.custom_hostnames import BundleMethod
-from ...types.keyless_certificates import keyless_certificate_edit_params, keyless_certificate_create_params
+from ...types.keyless_certificates import (
+    keyless_certificate_edit_params,
+    keyless_certificate_list_params,
+    keyless_certificate_create_params,
+)
 from ...types.custom_hostnames.bundle_method import BundleMethod
 from ...types.keyless_certificates.tunnel_param import TunnelParam
 from ...types.keyless_certificates.keyless_certificate import KeylessCertificate
@@ -126,18 +130,24 @@ class KeylessCertificatesResource(SyncAPIResource):
         self,
         *,
         zone_id: str,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> SyncSinglePage[KeylessCertificate]:
+    ) -> SyncV4PagePaginationArray[KeylessCertificate]:
         """
         List all Keyless SSL configurations for a given zone.
 
         Args:
           zone_id: Identifier.
+
+          page: Page number of Keyless SSL configurations, starting at 1.
+
+          per_page: Number of Keyless SSL configurations per page.
 
           extra_headers: Send extra headers
 
@@ -151,9 +161,19 @@ class KeylessCertificatesResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `zone_id` but received {zone_id!r}")
         return self._get_api_list(
             path_template("/zones/{zone_id}/keyless_certificates", zone_id=zone_id),
-            page=SyncSinglePage[KeylessCertificate],
+            page=SyncV4PagePaginationArray[KeylessCertificate],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    keyless_certificate_list_params.KeylessCertificateListParams,
+                ),
             ),
             model=KeylessCertificate,
         )
@@ -438,18 +458,24 @@ class AsyncKeylessCertificatesResource(AsyncAPIResource):
         self,
         *,
         zone_id: str,
+        page: int | Omit = omit,
+        per_page: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncPaginator[KeylessCertificate, AsyncSinglePage[KeylessCertificate]]:
+    ) -> AsyncPaginator[KeylessCertificate, AsyncV4PagePaginationArray[KeylessCertificate]]:
         """
         List all Keyless SSL configurations for a given zone.
 
         Args:
           zone_id: Identifier.
+
+          page: Page number of Keyless SSL configurations, starting at 1.
+
+          per_page: Number of Keyless SSL configurations per page.
 
           extra_headers: Send extra headers
 
@@ -463,9 +489,19 @@ class AsyncKeylessCertificatesResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `zone_id` but received {zone_id!r}")
         return self._get_api_list(
             path_template("/zones/{zone_id}/keyless_certificates", zone_id=zone_id),
-            page=AsyncSinglePage[KeylessCertificate],
+            page=AsyncV4PagePaginationArray[KeylessCertificate],
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "page": page,
+                        "per_page": per_page,
+                    },
+                    keyless_certificate_list_params.KeylessCertificateListParams,
+                ),
             ),
             model=KeylessCertificate,
         )

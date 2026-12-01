@@ -166,14 +166,8 @@ class SSL(BaseModel):
     certificate_authority: Optional[CertificateCA] = None
     """The Certificate Authority that will issue the certificate."""
 
-    custom_certificate: Optional[str] = None
-    """If a custom uploaded certificate is used."""
-
     custom_csr_id: Optional[str] = None
     """The identifier for the Custom CSR that was used."""
-
-    custom_key: Optional[str] = None
-    """The key for a custom uploaded certificate."""
 
     dcv_delegation_records: Optional[List[SsldcvDelegationRecord]] = None
     """DCV Delegation records for domain validation."""

@@ -348,9 +348,10 @@ Methods:
 Types:
 
 ```python
-from cloudflare.types.email_security import SubmissionListResponse
+from cloudflare.types.email_security import SubmissionCreateResponse, SubmissionListResponse
 ```
 
 Methods:
 
+- <code title="post /accounts/{account_id}/email-security/submissions">client.email_security.submissions.<a href="./src/cloudflare/resources/email_security/submissions.py">create</a>(\*, account_id, \*\*<a href="src/cloudflare/types/email_security/submission_create_params.py">params</a>) -> <a href="./src/cloudflare/types/email_security/submission_create_response.py">SubmissionCreateResponse</a></code>
 - <code title="get /accounts/{account_id}/email-security/submissions">client.email_security.submissions.<a href="./src/cloudflare/resources/email_security/submissions.py">list</a>(\*, account_id, \*\*<a href="src/cloudflare/types/email_security/submission_list_params.py">params</a>) -> <a href="./src/cloudflare/types/email_security/submission_list_response.py">SyncV4PagePaginationArray[SubmissionListResponse]</a></code>

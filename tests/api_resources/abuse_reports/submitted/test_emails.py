@@ -34,7 +34,7 @@ class TestEmails:
             report_id="report_id",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             page=0,
-            per_page=0,
+            per_page=1,
         )
         assert_matches_type(SyncV4PagePagination[EmailListResponse], email, path=["response"])
 
@@ -103,7 +103,7 @@ class TestAsyncEmails:
             report_id="report_id",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             page=0,
-            per_page=0,
+            per_page=1,
         )
         assert_matches_type(AsyncV4PagePagination[EmailListResponse], email, path=["response"])
 

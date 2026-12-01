@@ -70,6 +70,12 @@ class Warehouse(BaseModel):
     status: Literal["active", "inactive"]
     """Indicates the status of the catalog."""
 
+    catalog_uri: Optional[str] = None
+    """
+    Specifies the Iceberg REST catalog URI that clients use to connect to the
+    catalog.
+    """
+
     credential_status: Optional[Literal["present", "absent"]] = None
     """Shows the credential configuration status."""
 

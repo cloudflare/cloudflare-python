@@ -60,11 +60,6 @@ class WidgetsResource(SyncAPIResource):
         domains: SequenceNotStr[WidgetDomain],
         mode: Literal["non-interactive", "invisible", "managed"],
         name: str,
-        direction: Literal["asc", "desc"] | Omit = omit,
-        filter: str | Omit = omit,
-        order: Literal["id", "sitekey", "name", "created_on", "modified_on"] | Omit = omit,
-        page: float | Omit = omit,
-        per_page: float | Omit = omit,
         bot_fight_mode: bool | Omit = omit,
         clearance_level: Literal["no_clearance", "jschallenge", "managed", "interactive"] | Omit = omit,
         ephemeral_id: bool | Omit = omit,
@@ -88,25 +83,6 @@ class WidgetsResource(SyncAPIResource):
           name: Human readable widget name. Not unique. Cloudflare suggests that you set this to
               a meaningful string to make it easier to identify your widget, and where it is
               used.
-
-          direction: Direction to order widgets.
-
-          filter: Filter widgets by field. The `name` field uses case-insensitive substring
-              matching; `sitekey` uses exact matching. Format: `field:value`
-
-              Supported fields:
-
-              - `name` - Filter by widget name (e.g., `filter=name:login-form`)
-              - `sitekey` - Filter by sitekey (e.g., `filter=sitekey:0x4AAA`)
-
-              Returns 400 Bad Request if the field is unsupported or format is invalid. An
-              empty filter value returns all results.
-
-          order: Field to order widgets by.
-
-          page: Page number of paginated results.
-
-          per_page: Number of items per page.
 
           bot_fight_mode: If bot_fight_mode is set to `true`, Cloudflare issues computationally expensive
               challenges in response to malicious bots (ENT only).
@@ -150,16 +126,6 @@ class WidgetsResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform(
-                    {
-                        "direction": direction,
-                        "filter": filter,
-                        "order": order,
-                        "page": page,
-                        "per_page": per_page,
-                    },
-                    widget_create_params.WidgetCreateParams,
-                ),
                 post_parser=ResultWrapper[Optional[Widget]]._unwrapper,
             ),
             cast_to=cast(Type[Optional[Widget]], ResultWrapper[Widget]),
@@ -177,7 +143,6 @@ class WidgetsResource(SyncAPIResource):
         clearance_level: Literal["no_clearance", "jschallenge", "managed", "interactive"] | Omit = omit,
         ephemeral_id: bool | Omit = omit,
         offlabel: bool | Omit = omit,
-        region: Literal["world", "china"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -209,8 +174,6 @@ class WidgetsResource(SyncAPIResource):
 
           offlabel: Do not show any Cloudflare branding on the widget (ENT only).
 
-          region: Region where this widget can be used. This cannot be changed after creation.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -236,7 +199,6 @@ class WidgetsResource(SyncAPIResource):
                     "clearance_level": clearance_level,
                     "ephemeral_id": ephemeral_id,
                     "offlabel": offlabel,
-                    "region": region,
                 },
                 widget_update_params.WidgetUpdateParams,
             ),
@@ -503,11 +465,6 @@ class AsyncWidgetsResource(AsyncAPIResource):
         domains: SequenceNotStr[WidgetDomain],
         mode: Literal["non-interactive", "invisible", "managed"],
         name: str,
-        direction: Literal["asc", "desc"] | Omit = omit,
-        filter: str | Omit = omit,
-        order: Literal["id", "sitekey", "name", "created_on", "modified_on"] | Omit = omit,
-        page: float | Omit = omit,
-        per_page: float | Omit = omit,
         bot_fight_mode: bool | Omit = omit,
         clearance_level: Literal["no_clearance", "jschallenge", "managed", "interactive"] | Omit = omit,
         ephemeral_id: bool | Omit = omit,
@@ -531,25 +488,6 @@ class AsyncWidgetsResource(AsyncAPIResource):
           name: Human readable widget name. Not unique. Cloudflare suggests that you set this to
               a meaningful string to make it easier to identify your widget, and where it is
               used.
-
-          direction: Direction to order widgets.
-
-          filter: Filter widgets by field. The `name` field uses case-insensitive substring
-              matching; `sitekey` uses exact matching. Format: `field:value`
-
-              Supported fields:
-
-              - `name` - Filter by widget name (e.g., `filter=name:login-form`)
-              - `sitekey` - Filter by sitekey (e.g., `filter=sitekey:0x4AAA`)
-
-              Returns 400 Bad Request if the field is unsupported or format is invalid. An
-              empty filter value returns all results.
-
-          order: Field to order widgets by.
-
-          page: Page number of paginated results.
-
-          per_page: Number of items per page.
 
           bot_fight_mode: If bot_fight_mode is set to `true`, Cloudflare issues computationally expensive
               challenges in response to malicious bots (ENT only).
@@ -593,16 +531,6 @@ class AsyncWidgetsResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=await async_maybe_transform(
-                    {
-                        "direction": direction,
-                        "filter": filter,
-                        "order": order,
-                        "page": page,
-                        "per_page": per_page,
-                    },
-                    widget_create_params.WidgetCreateParams,
-                ),
                 post_parser=ResultWrapper[Optional[Widget]]._unwrapper,
             ),
             cast_to=cast(Type[Optional[Widget]], ResultWrapper[Widget]),
@@ -620,7 +548,6 @@ class AsyncWidgetsResource(AsyncAPIResource):
         clearance_level: Literal["no_clearance", "jschallenge", "managed", "interactive"] | Omit = omit,
         ephemeral_id: bool | Omit = omit,
         offlabel: bool | Omit = omit,
-        region: Literal["world", "china"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -652,8 +579,6 @@ class AsyncWidgetsResource(AsyncAPIResource):
 
           offlabel: Do not show any Cloudflare branding on the widget (ENT only).
 
-          region: Region where this widget can be used. This cannot be changed after creation.
-
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -679,7 +604,6 @@ class AsyncWidgetsResource(AsyncAPIResource):
                     "clearance_level": clearance_level,
                     "ephemeral_id": ephemeral_id,
                     "offlabel": offlabel,
-                    "region": region,
                 },
                 widget_update_params.WidgetUpdateParams,
             ),

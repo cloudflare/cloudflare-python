@@ -55,6 +55,7 @@ from .dnskey_record_param import DNSKEYRecordParam as DNSKEYRecordParam
 from .record_batch_params import RecordBatchParams as RecordBatchParams
 from .smimea_record_param import SMIMEARecordParam as SMIMEARecordParam
 from .record_create_params import RecordCreateParams as RecordCreateParams
+from .record_export_params import RecordExportParams as RecordExportParams
 from .record_import_params import RecordImportParams as RecordImportParams
 from .record_scan_response import RecordScanResponse as RecordScanResponse
 from .record_update_params import RecordUpdateParams as RecordUpdateParams

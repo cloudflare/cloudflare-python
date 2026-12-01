@@ -51,7 +51,7 @@ class VerificationResource(SyncAPIResource):
         certificate_pack_id: str,
         *,
         zone_id: str,
-        validation_method: Literal["http", "cname", "txt", "email"],
+        validation_method: Literal["http", "cname", "txt", "email"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -59,19 +59,32 @@ class VerificationResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[VerificationEditResponse]:
-        """Edit SSL validation method for a certificate pack.
-
-        A PATCH request will request
-        an immediate validation check on any certificate, and return the updated status.
-        If a validation method is provided, the validation will be immediately attempted
-        using that method.
+        """
+        Update the configured SSL validation method for a Universal SSL certificate
+        pack, or request another validation attempt for a pack in pending_validation.
+        This endpoint does not change the validation method for advanced certificates.
+        For an active certificate pack, a method-only update saves the method without
+        rerunning validation or replacing the active certificate. For a pack pending
+        validation, changing the method initializes validation using the requested
+        method. Cloudflare may select a different method during automatic renewal. Omit
+        validation_method, send an empty JSON object, or omit the request body to use
+        the current or default method. For a pack in pending_validation, keeping the
+        current method requests another validation attempt. Cloudflare may queue this
+        attempt rather than complete validation before returning. For an active pack, an
+        empty JSON object or a request without a body does not rerun DCV. The response
+        returns the current status and does not guarantee that validation has completed.
+        Available methods depend on the DNS setup and certificate authority. For Google
+        Trust Services, Let's Encrypt, and SSL.com, full DNS setups support txt only,
+        while partial DNS setups support txt or http. HTTP validation does not support
+        wildcard certificates. This endpoint allows four PATCH requests per zone per 60
+        seconds.
 
         Args:
           zone_id: Identifier.
 
           certificate_pack_id: Certificate Pack UUID.
 
-          validation_method: Desired validation method.
+          validation_method: SSL validation method.
 
           extra_headers: Send extra headers
 
@@ -175,7 +188,7 @@ class AsyncVerificationResource(AsyncAPIResource):
         certificate_pack_id: str,
         *,
         zone_id: str,
-        validation_method: Literal["http", "cname", "txt", "email"],
+        validation_method: Literal["http", "cname", "txt", "email"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -183,19 +196,32 @@ class AsyncVerificationResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> Optional[VerificationEditResponse]:
-        """Edit SSL validation method for a certificate pack.
-
-        A PATCH request will request
-        an immediate validation check on any certificate, and return the updated status.
-        If a validation method is provided, the validation will be immediately attempted
-        using that method.
+        """
+        Update the configured SSL validation method for a Universal SSL certificate
+        pack, or request another validation attempt for a pack in pending_validation.
+        This endpoint does not change the validation method for advanced certificates.
+        For an active certificate pack, a method-only update saves the method without
+        rerunning validation or replacing the active certificate. For a pack pending
+        validation, changing the method initializes validation using the requested
+        method. Cloudflare may select a different method during automatic renewal. Omit
+        validation_method, send an empty JSON object, or omit the request body to use
+        the current or default method. For a pack in pending_validation, keeping the
+        current method requests another validation attempt. Cloudflare may queue this
+        attempt rather than complete validation before returning. For an active pack, an
+        empty JSON object or a request without a body does not rerun DCV. The response
+        returns the current status and does not guarantee that validation has completed.
+        Available methods depend on the DNS setup and certificate authority. For Google
+        Trust Services, Let's Encrypt, and SSL.com, full DNS setups support txt only,
+        while partial DNS setups support txt or http. HTTP validation does not support
+        wildcard certificates. This endpoint allows four PATCH requests per zone per 60
+        seconds.
 
         Args:
           zone_id: Identifier.
 
           certificate_pack_id: Certificate Pack UUID.
 
-          validation_method: Desired validation method.
+          validation_method: SSL validation method.
 
           extra_headers: Send extra headers
 

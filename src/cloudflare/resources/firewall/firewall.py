@@ -44,6 +44,14 @@ from .access_rules import (
     AccessRulesResourceWithStreamingResponse,
     AsyncAccessRulesResourceWithStreamingResponse,
 )
+from .payload_logging import (
+    PayloadLoggingResource,
+    AsyncPayloadLoggingResource,
+    PayloadLoggingResourceWithRawResponse,
+    AsyncPayloadLoggingResourceWithRawResponse,
+    PayloadLoggingResourceWithStreamingResponse,
+    AsyncPayloadLoggingResourceWithStreamingResponse,
+)
 
 __all__ = ["FirewallResource", "AsyncFirewallResource"]
 
@@ -64,6 +72,10 @@ class FirewallResource(SyncAPIResource):
     @cached_property
     def ua_rules(self) -> UARulesResource:
         return UARulesResource(self._client)
+
+    @cached_property
+    def payload_logging(self) -> PayloadLoggingResource:
+        return PayloadLoggingResource(self._client)
 
     @cached_property
     def waf(self) -> WAFResource:
@@ -105,6 +117,10 @@ class AsyncFirewallResource(AsyncAPIResource):
     @cached_property
     def ua_rules(self) -> AsyncUARulesResource:
         return AsyncUARulesResource(self._client)
+
+    @cached_property
+    def payload_logging(self) -> AsyncPayloadLoggingResource:
+        return AsyncPayloadLoggingResource(self._client)
 
     @cached_property
     def waf(self) -> AsyncWAFResource:
@@ -151,6 +167,10 @@ class FirewallResourceWithRawResponse:
         return UARulesResourceWithRawResponse(self._firewall.ua_rules)
 
     @cached_property
+    def payload_logging(self) -> PayloadLoggingResourceWithRawResponse:
+        return PayloadLoggingResourceWithRawResponse(self._firewall.payload_logging)
+
+    @cached_property
     def waf(self) -> WAFResourceWithRawResponse:
         return WAFResourceWithRawResponse(self._firewall.waf)
 
@@ -174,6 +194,10 @@ class AsyncFirewallResourceWithRawResponse:
     @cached_property
     def ua_rules(self) -> AsyncUARulesResourceWithRawResponse:
         return AsyncUARulesResourceWithRawResponse(self._firewall.ua_rules)
+
+    @cached_property
+    def payload_logging(self) -> AsyncPayloadLoggingResourceWithRawResponse:
+        return AsyncPayloadLoggingResourceWithRawResponse(self._firewall.payload_logging)
 
     @cached_property
     def waf(self) -> AsyncWAFResourceWithRawResponse:
@@ -201,6 +225,10 @@ class FirewallResourceWithStreamingResponse:
         return UARulesResourceWithStreamingResponse(self._firewall.ua_rules)
 
     @cached_property
+    def payload_logging(self) -> PayloadLoggingResourceWithStreamingResponse:
+        return PayloadLoggingResourceWithStreamingResponse(self._firewall.payload_logging)
+
+    @cached_property
     def waf(self) -> WAFResourceWithStreamingResponse:
         return WAFResourceWithStreamingResponse(self._firewall.waf)
 
@@ -224,6 +252,10 @@ class AsyncFirewallResourceWithStreamingResponse:
     @cached_property
     def ua_rules(self) -> AsyncUARulesResourceWithStreamingResponse:
         return AsyncUARulesResourceWithStreamingResponse(self._firewall.ua_rules)
+
+    @cached_property
+    def payload_logging(self) -> AsyncPayloadLoggingResourceWithStreamingResponse:
+        return AsyncPayloadLoggingResourceWithStreamingResponse(self._firewall.payload_logging)
 
     @cached_property
     def waf(self) -> AsyncWAFResourceWithStreamingResponse:

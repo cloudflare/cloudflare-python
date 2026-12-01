@@ -14,26 +14,45 @@ class MatchGetParams(TypedDict, total=False):
     account_id: Required[str]
 
     query_id: Required[SequenceNotStr[str]]
-    """Query ID or comma-separated list of Query IDs.
+    """ID of a domain query, or a comma-separated list of domain query IDs.
 
-    When multiple IDs are provided, matches are deduplicated across queries and each
-    match includes a match_details array with per-match query metadata and dismissed
-    state.
+    When you pass several IDs, matches are deduplicated by domain and each match
+    includes a `match_details` array with per-query metadata and dismissed state.
     """
 
     domain_search: str
-    """Filter matches by domain name (substring match)"""
+    """Return only matches whose domain contains this text (case-insensitive)."""
 
     include_dismissed: str
+    """Set to `false` to exclude dismissed matches.
+
+    Dismissed matches are included when this is omitted or `true`.
+    """
 
     include_domain_id: str
+    """Set to `true` to include `domain_id` on each match.
+
+    Required to dismiss or undismiss a match. Defaults to `false`.
+    """
 
     limit: str
+    """Maximum number of matches to return. Defaults to 50."""
 
     offset: str
+    """Number of matches to skip, for pagination. Defaults to 0."""
 
     order: Literal["asc", "desc"]
-    """Sort order. Options: 'asc' (ascending) or 'desc' (descending)"""
+    """Sort direction: `asc` or `desc`.
+
+    Defaults to `desc`. For single-query requests, `asc` applies only when `orderBy`
+    is set.
+    """
 
     order_by: Annotated[Literal["domain", "first_seen", "registrar"], PropertyInfo(alias="orderBy")]
-    """Column to sort by. Options: 'domain', 'first_seen', or 'registrar'"""
+    """Field to sort by: `domain`, `first_seen`, or `registrar`.
+
+    Defaults to `first_seen`.
+    """
+
+    quality: Literal["high", "low"]
+    """Filter matches by quality. Options: 'high' or 'low'"""

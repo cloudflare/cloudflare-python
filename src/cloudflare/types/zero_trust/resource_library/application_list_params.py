@@ -84,8 +84,9 @@ class ApplicationListParams(TypedDict, total=False):
 
     Supported fields are name, id, human_id, category_id, application_type,
     application_confidence_score, and gen_ai_score. Supported directions are asc and
-    desc. Ignored when search is provided; results are ranked by relevance instead.
-    Also ignored when lookup is provided.
+    desc. name and application_type ignore the case of the letters A to Z, and ties
+    sort by id. Ignored when search is provided; results are ranked by relevance
+    instead. Also ignored when lookup is provided.
     """
 
     search: str

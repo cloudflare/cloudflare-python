@@ -177,6 +177,7 @@ class AIGatewayResource(SyncAPIResource):
         log_management_strategy: Optional[Literal["STOP_INSERTING", "DELETE_OLDEST"]] | Omit = omit,
         logpush: bool | Omit = omit,
         logpush_public_key: Optional[str] | Omit = omit,
+        multiprovider_enabled: bool | Omit = omit,
         otel: Optional[Iterable[ai_gateway_create_params.Otel]] | Omit = omit,
         rate_limiting_technique: Optional[Literal["fixed", "sliding"]] | Omit = omit,
         retry_backoff: Optional[Literal["constant", "linear", "exponential"]] | Omit = omit,
@@ -207,6 +208,12 @@ class AIGatewayResource(SyncAPIResource):
 
           byok_only: Requires customer-provided provider credentials and prevents fallback to Unified
               Billing.
+
+          multiprovider_enabled: Lets requests to a model use every provider that serves it. When off, a model
+              uses only the providers it launched with, so a provider added later receives
+              none of its traffic. A request that names providers (the
+              cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+              of them. Model aliases (custom/) are not restricted.
 
           retry_backoff: Backoff strategy for retry delays
 
@@ -251,6 +258,7 @@ class AIGatewayResource(SyncAPIResource):
                     "log_management_strategy": log_management_strategy,
                     "logpush": logpush,
                     "logpush_public_key": logpush_public_key,
+                    "multiprovider_enabled": multiprovider_enabled,
                     "otel": otel,
                     "rate_limiting_technique": rate_limiting_technique,
                     "retry_backoff": retry_backoff,
@@ -293,6 +301,7 @@ class AIGatewayResource(SyncAPIResource):
         log_management_strategy: Optional[Literal["STOP_INSERTING", "DELETE_OLDEST"]] | Omit = omit,
         logpush: bool | Omit = omit,
         logpush_public_key: Optional[str] | Omit = omit,
+        multiprovider_enabled: bool | Omit = omit,
         otel: Optional[Iterable[ai_gateway_update_params.Otel]] | Omit = omit,
         rate_limiting_technique: Optional[Literal["fixed", "sliding"]] | Omit = omit,
         retry_backoff: Optional[Literal["constant", "linear", "exponential"]] | Omit = omit,
@@ -312,7 +321,7 @@ class AIGatewayResource(SyncAPIResource):
     ) -> AIGatewayUpdateResponse:
         """
         Updates the configuration of an AI Gateway, such as its caching, rate limiting,
-        logging, and authentication settings.
+        spend limits, logging, and authentication settings.
 
         Args:
           id: Unique identifier of the AI Gateway within the account.
@@ -322,6 +331,12 @@ class AIGatewayResource(SyncAPIResource):
 
           byok_only: Requires customer-provided provider credentials and prevents fallback to Unified
               Billing.
+
+          multiprovider_enabled: Lets requests to a model use every provider that serves it. When off, a model
+              uses only the providers it launched with, so a provider added later receives
+              none of its traffic. A request that names providers (the
+              cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+              of them. Model aliases (custom/) are not restricted.
 
           retry_backoff: Backoff strategy for retry delays
 
@@ -367,6 +382,7 @@ class AIGatewayResource(SyncAPIResource):
                     "log_management_strategy": log_management_strategy,
                     "logpush": logpush,
                     "logpush_public_key": logpush_public_key,
+                    "multiprovider_enabled": multiprovider_enabled,
                     "otel": otel,
                     "rate_limiting_technique": rate_limiting_technique,
                     "retry_backoff": retry_backoff,
@@ -601,6 +617,7 @@ class AsyncAIGatewayResource(AsyncAPIResource):
         log_management_strategy: Optional[Literal["STOP_INSERTING", "DELETE_OLDEST"]] | Omit = omit,
         logpush: bool | Omit = omit,
         logpush_public_key: Optional[str] | Omit = omit,
+        multiprovider_enabled: bool | Omit = omit,
         otel: Optional[Iterable[ai_gateway_create_params.Otel]] | Omit = omit,
         rate_limiting_technique: Optional[Literal["fixed", "sliding"]] | Omit = omit,
         retry_backoff: Optional[Literal["constant", "linear", "exponential"]] | Omit = omit,
@@ -631,6 +648,12 @@ class AsyncAIGatewayResource(AsyncAPIResource):
 
           byok_only: Requires customer-provided provider credentials and prevents fallback to Unified
               Billing.
+
+          multiprovider_enabled: Lets requests to a model use every provider that serves it. When off, a model
+              uses only the providers it launched with, so a provider added later receives
+              none of its traffic. A request that names providers (the
+              cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+              of them. Model aliases (custom/) are not restricted.
 
           retry_backoff: Backoff strategy for retry delays
 
@@ -675,6 +698,7 @@ class AsyncAIGatewayResource(AsyncAPIResource):
                     "log_management_strategy": log_management_strategy,
                     "logpush": logpush,
                     "logpush_public_key": logpush_public_key,
+                    "multiprovider_enabled": multiprovider_enabled,
                     "otel": otel,
                     "rate_limiting_technique": rate_limiting_technique,
                     "retry_backoff": retry_backoff,
@@ -717,6 +741,7 @@ class AsyncAIGatewayResource(AsyncAPIResource):
         log_management_strategy: Optional[Literal["STOP_INSERTING", "DELETE_OLDEST"]] | Omit = omit,
         logpush: bool | Omit = omit,
         logpush_public_key: Optional[str] | Omit = omit,
+        multiprovider_enabled: bool | Omit = omit,
         otel: Optional[Iterable[ai_gateway_update_params.Otel]] | Omit = omit,
         rate_limiting_technique: Optional[Literal["fixed", "sliding"]] | Omit = omit,
         retry_backoff: Optional[Literal["constant", "linear", "exponential"]] | Omit = omit,
@@ -736,7 +761,7 @@ class AsyncAIGatewayResource(AsyncAPIResource):
     ) -> AIGatewayUpdateResponse:
         """
         Updates the configuration of an AI Gateway, such as its caching, rate limiting,
-        logging, and authentication settings.
+        spend limits, logging, and authentication settings.
 
         Args:
           id: Unique identifier of the AI Gateway within the account.
@@ -746,6 +771,12 @@ class AsyncAIGatewayResource(AsyncAPIResource):
 
           byok_only: Requires customer-provided provider credentials and prevents fallback to Unified
               Billing.
+
+          multiprovider_enabled: Lets requests to a model use every provider that serves it. When off, a model
+              uses only the providers it launched with, so a provider added later receives
+              none of its traffic. A request that names providers (the
+              cf-aig-allowed-providers header or routing.allowedProviders) can still use any
+              of them. Model aliases (custom/) are not restricted.
 
           retry_backoff: Backoff strategy for retry delays
 
@@ -791,6 +822,7 @@ class AsyncAIGatewayResource(AsyncAPIResource):
                     "log_management_strategy": log_management_strategy,
                     "logpush": logpush,
                     "logpush_public_key": logpush_public_key,
+                    "multiprovider_enabled": multiprovider_enabled,
                     "otel": otel,
                     "rate_limiting_technique": rate_limiting_technique,
                     "retry_backoff": retry_backoff,

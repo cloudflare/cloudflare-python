@@ -33,8 +33,7 @@ class TestWebhooks:
     def test_method_update_with_all_params(self, client: Cloudflare) -> None:
         webhook = client.stream.webhooks.update(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
-            body_notification_url_1="https://example.com",
-            body_notification_url_2="https://example.com",
+            notification_url="https://example.com",
         )
         assert_matches_type(Optional[WebhookUpdateResponse], webhook, path=["response"])
 
@@ -167,8 +166,7 @@ class TestAsyncWebhooks:
     async def test_method_update_with_all_params(self, async_client: AsyncCloudflare) -> None:
         webhook = await async_client.stream.webhooks.update(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
-            body_notification_url_1="https://example.com",
-            body_notification_url_2="https://example.com",
+            notification_url="https://example.com",
         )
         assert_matches_type(Optional[WebhookUpdateResponse], webhook, path=["response"])
 

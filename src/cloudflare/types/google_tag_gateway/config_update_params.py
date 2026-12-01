@@ -24,13 +24,17 @@ class ConfigUpdateParams(TypedDict, total=False):
     characters only (e.g. /metrics).
     """
 
-    hide_original_ip: Required[Annotated[bool, PropertyInfo(alias="hideOriginalIp")]]
-    """Hides the original client IP address from Google when enabled."""
-
     measurement_id: Required[Annotated[str, PropertyInfo(alias="measurementId")]]
     """Specify the Google Tag Manager container or measurement ID (e.g.
 
     GTM-XXXXXXX or G-XXXXXXXXXX).
+    """
+
+    hide_original_ip: Annotated[bool, PropertyInfo(alias="hideOriginalIp")]
+    """Deprecated.
+
+    This value is stored but has no effect on traffic. Optional in requests: if
+    omitted, the previously stored value is kept. Responses always include it.
     """
 
     set_up_tag: Annotated[Optional[bool], PropertyInfo(alias="setUpTag")]

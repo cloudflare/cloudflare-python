@@ -82,6 +82,7 @@ __all__ = [
     "ZonesWebmcpEnabled",
     "ZonesWebmcpMcpURL",
     "ZonesWebmcpPacks",
+    "ZonesAVIF",
 ]
 
 
@@ -800,7 +801,8 @@ class ZonesSchemasAutomaticPlatformOptimization(BaseModel):
 class ZonesSearchForAgents(BaseModel):
     """
     When enabled, Cloudflare provisions an AI Search instance for the zone
-    and exposes a /.well-known/ai-search endpoint that AI agents can query.
+    and exposes a /.well-known/search endpoint that AI agents can query.
+    Available on all plans.
     Markdown responses also receive an agent: YAML capability block advertising
     the search endpoint.
     """
@@ -1107,6 +1109,27 @@ class ZonesWebmcpPacks(BaseModel):
     """last time this setting was modified."""
 
 
+class ZonesAVIF(BaseModel):
+    """
+    When the client requesting the image supports the AVIF image codec, and AVIF offers a performance advantage over the original image format, Cloudflare will serve an AVIF version of the original image.
+    """
+
+    id: Literal["avif"]
+    """ID of the zone setting."""
+
+    value: Union[str, float, bool, List[str], object]
+    """Current value of the zone setting."""
+
+    editable: Optional[Literal[True, False]] = None
+    """
+    Whether or not this setting can be modified for this zone (based on your
+    Cloudflare plan level).
+    """
+
+    modified_on: Optional[datetime] = None
+    """last time this setting was modified."""
+
+
 SettingEditResponse: TypeAlias = Union[
     ZeroRTT,
     AdvancedDDoS,
@@ -1174,5 +1197,6 @@ SettingEditResponse: TypeAlias = Union[
     ZonesWebmcpMcpURL,
     ZonesWebmcpPacks,
     WebP,
+    ZonesAVIF,
     Websocket,
 ]

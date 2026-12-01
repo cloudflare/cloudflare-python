@@ -6,5 +6,6 @@ from .tunnel import Tunnel as Tunnel
 from .tunnel_param import TunnelParam as TunnelParam
 from .keyless_certificate import KeylessCertificate as KeylessCertificate
 from .keyless_certificate_edit_params import KeylessCertificateEditParams as KeylessCertificateEditParams
+from .keyless_certificate_list_params import KeylessCertificateListParams as KeylessCertificateListParams
 from .keyless_certificate_create_params import KeylessCertificateCreateParams as KeylessCertificateCreateParams
 from .keyless_certificate_delete_response import KeylessCertificateDeleteResponse as KeylessCertificateDeleteResponse

@@ -29,6 +29,7 @@ class TestDeviceType:
     def test_method_get_with_all_params(self, client: Cloudflare) -> None:
         device_type = client.radar.http.locations.device_type.get(
             device_type="DESKTOP",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             browser_family=["CHROME"],
@@ -90,6 +91,7 @@ class TestAsyncDeviceType:
     async def test_method_get_with_all_params(self, async_client: AsyncCloudflare) -> None:
         device_type = await async_client.radar.http.locations.device_type.get(
             device_type="DESKTOP",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             browser_family=["CHROME"],

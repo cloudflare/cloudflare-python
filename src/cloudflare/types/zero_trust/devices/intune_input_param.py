@@ -9,7 +9,16 @@ __all__ = ["IntuneInputParam"]
 
 class IntuneInputParam(TypedDict, total=False):
     compliance_status: Required[
-        Literal["compliant", "noncompliant", "unknown", "notapplicable", "ingraceperiod", "error"]
+        Literal[
+            "compliant",
+            "noncompliant",
+            "unknown",
+            "notapplicable",
+            "ingraceperiod",
+            "error",
+            "conflict",
+            "configmanager",
+        ]
     ]
     """Compliance Status."""
 

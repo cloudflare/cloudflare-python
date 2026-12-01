@@ -15,7 +15,7 @@ class Matcher(BaseModel):
     """Type of matcher."""
 
     field: Optional[Literal["to"]] = None
-    """Field for type matcher."""
+    """Field for type matcher. Required for `literal` matchers, and must be `to`."""
 
     value: Optional[str] = None
     """Value for matcher."""

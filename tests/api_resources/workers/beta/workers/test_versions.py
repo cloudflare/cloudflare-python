@@ -70,6 +70,7 @@ class TestVersions:
             compatibility_date="2021-01-01T00:00:00Z",
             compatibility_flags=["nodejs_compat"],
             containers=[{"class_name": "MyDurableObject"}],
+            env={"MY_ENV_VAR": {"type": "plain_text"}},
             exports={
                 "Admin": {
                     "type": "worker",
@@ -516,6 +517,7 @@ class TestAsyncVersions:
             compatibility_date="2021-01-01T00:00:00Z",
             compatibility_flags=["nodejs_compat"],
             containers=[{"class_name": "MyDurableObject"}],
+            env={"MY_ENV_VAR": {"type": "plain_text"}},
             exports={
                 "Admin": {
                     "type": "worker",

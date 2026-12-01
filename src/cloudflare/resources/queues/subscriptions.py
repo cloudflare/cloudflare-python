@@ -191,6 +191,7 @@ class SubscriptionsResource(SyncAPIResource):
         order: Literal["created_at", "name", "enabled", "source"] | Omit = omit,
         page: int | Omit = omit,
         per_page: int | Omit = omit,
+        queue_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -212,6 +213,8 @@ class SubscriptionsResource(SyncAPIResource):
           page: Page number for pagination
 
           per_page: Number of items per page
+
+          queue_id: Filter event subscriptions by destination queue ID.
 
           extra_headers: Send extra headers
 
@@ -237,6 +240,7 @@ class SubscriptionsResource(SyncAPIResource):
                         "order": order,
                         "page": page,
                         "per_page": per_page,
+                        "queue_id": queue_id,
                     },
                     subscription_list_params.SubscriptionListParams,
                 ),
@@ -502,6 +506,7 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
         order: Literal["created_at", "name", "enabled", "source"] | Omit = omit,
         page: int | Omit = omit,
         per_page: int | Omit = omit,
+        queue_id: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -523,6 +528,8 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
           page: Page number for pagination
 
           per_page: Number of items per page
+
+          queue_id: Filter event subscriptions by destination queue ID.
 
           extra_headers: Send extra headers
 
@@ -548,6 +555,7 @@ class AsyncSubscriptionsResource(AsyncAPIResource):
                         "order": order,
                         "page": page,
                         "per_page": per_page,
+                        "queue_id": queue_id,
                     },
                     subscription_list_params.SubscriptionListParams,
                 ),

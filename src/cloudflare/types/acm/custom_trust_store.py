@@ -1,5 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
+from typing import Optional
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -31,8 +32,11 @@ class CustomTrustStore(BaseModel):
     status: Literal["initializing", "pending_deployment", "active", "pending_deletion", "deleted", "expired"]
     """Status of the zone's custom SSL."""
 
-    updated_at: datetime
-    """When the certificate was last modified."""
-
     uploaded_on: datetime
     """When the certificate was uploaded to Cloudflare."""
+
+    updated_at: Optional[datetime] = None
+    """When the certificate was last modified.
+
+    Only returned when uploading a certificate.
+    """

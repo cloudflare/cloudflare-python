@@ -236,6 +236,9 @@ class ResourcesScriptRuntimeLimits(BaseModel):
     cpu_ms: Optional[int] = None
     """The amount of CPU time this Worker can use in milliseconds."""
 
+    subrequests: Optional[int] = None
+    """The number of subrequests this Worker can make per request."""
+
 
 class ResourcesScriptRuntime(BaseModel):
     """Runtime configuration for the Worker."""
@@ -248,7 +251,12 @@ class ResourcesScriptRuntime(BaseModel):
     """
 
     compatibility_flags: Optional[List[str]] = None
-    """Flags that enable or disable certain features in the Workers runtime."""
+    """
+    Lists the flags this version sets explicitly to enable or disable Workers
+    runtime features. Excludes behavior that `compatibility_date` enables. Responses
+    omit the field when the list is empty, so a missing field means the version sets
+    zero flags.
+    """
 
     exports: Optional[Dict[str, ResourcesScriptRuntimeExports]] = None
     """

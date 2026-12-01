@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import List, Optional
+from typing import List, Union, Optional
 from typing_extensions import Literal
 
 from ..._models import BaseModel
@@ -11,7 +11,7 @@ __all__ = ["RatePlan"]
 class RatePlan(BaseModel):
     """The rate plan applied to the subscription."""
 
-    id: Optional[
+    id: Union[
         Literal[
             "free",
             "lite",
@@ -23,7 +23,9 @@ class RatePlan(BaseModel):
             "partners_pro",
             "partners_business",
             "partners_enterprise",
-        ]
+        ],
+        str,
+        None,
     ] = None
     """The ID of the rate plan."""
 

@@ -49,6 +49,7 @@ class AsesResource(SyncAPIResource):
     def origin(
         self,
         *,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
         date_end: SequenceNotStr[Union[str, datetime]] | Omit = omit,
         date_range: SequenceNotStr[str] | Omit = omit,
@@ -130,6 +131,14 @@ class AsesResource(SyncAPIResource):
         determined by the client IP address.
 
         Args:
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
+
           continent: Filters results by continent. Specify a comma-separated list of alpha-2 codes.
               Prefix with `-` to exclude continents from results. For example, `-EU,NA`
               excludes results from EU, but includes results from NA.
@@ -193,6 +202,7 @@ class AsesResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "as_category": as_category,
                         "continent": continent,
                         "date_end": date_end,
                         "date_range": date_range,
@@ -237,6 +247,7 @@ class AsyncAsesResource(AsyncAPIResource):
     async def origin(
         self,
         *,
+        as_category: List[Literal["ACCESS_ISP", "HOSTING_CLOUD_CONTENT", "ORGANIZATION", "UNCLASSIFIED"]] | Omit = omit,
         continent: SequenceNotStr[str] | Omit = omit,
         date_end: SequenceNotStr[Union[str, datetime]] | Omit = omit,
         date_range: SequenceNotStr[str] | Omit = omit,
@@ -318,6 +329,14 @@ class AsyncAsesResource(AsyncAPIResource):
         determined by the client IP address.
 
         Args:
+          as_category:
+              Filters results by the inferred network type of the Autonomous System:
+              `ACCESS_ISP` (networks connecting end users, plus transit),
+              `HOSTING_CLOUD_CONTENT` (hosting providers, clouds and CDNs), `ORGANIZATION`
+              (enterprises, universities, governments, banks and IXP route servers), or
+              `UNCLASSIFIED` (the AS isn't classified, or the traffic couldn't be mapped to an
+              AS). In HTTP, only supported for date ranges starting on or after 2023-05-01.
+
           continent: Filters results by continent. Specify a comma-separated list of alpha-2 codes.
               Prefix with `-` to exclude continents from results. For example, `-EU,NA`
               excludes results from EU, but includes results from NA.
@@ -381,6 +400,7 @@ class AsyncAsesResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "as_category": as_category,
                         "continent": continent,
                         "date_end": date_end,
                         "date_range": date_range,

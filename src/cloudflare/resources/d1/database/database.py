@@ -190,6 +190,19 @@ class DatabaseResource(SyncAPIResource):
         self,
         *,
         account_id: str,
+        fields: List[
+            Literal[
+                "uuid",
+                "name",
+                "created_at",
+                "version",
+                "jurisdiction",
+                "num_tables",
+                "file_size",
+                "recommendation_count",
+            ]
+        ]
+        | Omit = omit,
         name: str | Omit = omit,
         page: float | Omit = omit,
         per_page: float | Omit = omit,
@@ -205,6 +218,9 @@ class DatabaseResource(SyncAPIResource):
 
         Args:
           account_id: Account identifier tag.
+
+          fields: Comma-separated list of fields to include for each database. When omitted, every
+              field except `recommendation_count` is returned.
 
           name: a database name to search for.
 
@@ -232,6 +248,7 @@ class DatabaseResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "fields": fields,
                         "name": name,
                         "page": page,
                         "per_page": per_page,
@@ -1068,6 +1085,19 @@ class AsyncDatabaseResource(AsyncAPIResource):
         self,
         *,
         account_id: str,
+        fields: List[
+            Literal[
+                "uuid",
+                "name",
+                "created_at",
+                "version",
+                "jurisdiction",
+                "num_tables",
+                "file_size",
+                "recommendation_count",
+            ]
+        ]
+        | Omit = omit,
         name: str | Omit = omit,
         page: float | Omit = omit,
         per_page: float | Omit = omit,
@@ -1083,6 +1113,9 @@ class AsyncDatabaseResource(AsyncAPIResource):
 
         Args:
           account_id: Account identifier tag.
+
+          fields: Comma-separated list of fields to include for each database. When omitted, every
+              field except `recommendation_count` is returned.
 
           name: a database name to search for.
 
@@ -1110,6 +1143,7 @@ class AsyncDatabaseResource(AsyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "fields": fields,
                         "name": name,
                         "page": page,
                         "per_page": per_page,

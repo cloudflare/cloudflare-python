@@ -265,7 +265,6 @@ class AccountsResource(SyncAPIResource):
         account_id: str,
         id: str,
         name: str,
-        type: Literal["standard", "enterprise"],
         managed_by: account_update_params.ManagedBy | Omit = omit,
         settings: account_update_params.Settings | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -284,7 +283,8 @@ class AccountsResource(SyncAPIResource):
 
           id: Identifier
 
-          name: Account name, limited to 65 UTF-8 bytes.
+          name: Account name. When creating or updating an account, the name is limited to 65
+              UTF-8 bytes.
 
           managed_by: Parent container details
 
@@ -306,7 +306,6 @@ class AccountsResource(SyncAPIResource):
                 {
                     "id": id,
                     "name": name,
-                    "type": type,
                     "managed_by": managed_by,
                     "settings": settings,
                 },
@@ -601,7 +600,6 @@ class AsyncAccountsResource(AsyncAPIResource):
         account_id: str,
         id: str,
         name: str,
-        type: Literal["standard", "enterprise"],
         managed_by: account_update_params.ManagedBy | Omit = omit,
         settings: account_update_params.Settings | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -620,7 +618,8 @@ class AsyncAccountsResource(AsyncAPIResource):
 
           id: Identifier
 
-          name: Account name, limited to 65 UTF-8 bytes.
+          name: Account name. When creating or updating an account, the name is limited to 65
+              UTF-8 bytes.
 
           managed_by: Parent container details
 
@@ -642,7 +641,6 @@ class AsyncAccountsResource(AsyncAPIResource):
                 {
                     "id": id,
                     "name": name,
-                    "type": type,
                     "managed_by": managed_by,
                     "settings": settings,
                 },

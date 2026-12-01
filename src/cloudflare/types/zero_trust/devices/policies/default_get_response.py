@@ -119,6 +119,12 @@ class DefaultGetResponse(BaseModel):
     reauthentication.
     """
 
+    enable_netbt: Optional[bool] = None
+    """
+    Determines whether NetBIOS over TCP/IP (NetBT) is enabled on the WARP tunnel
+    interface. (Windows only). NetBT is disabled by default for security reasons.
+    """
+
     enabled: Optional[bool] = None
     """Whether the policy will be applied to matching devices."""
 
@@ -143,6 +149,20 @@ class DefaultGetResponse(BaseModel):
 
     include: Optional[List[SplitTunnelInclude]] = None
     """List of routes included in the WARP client's tunnel."""
+
+    lan_allow_minutes: Optional[float] = None
+    """The amount of time in minutes a user is allowed access to their LAN.
+
+    A value of 0 will allow LAN access until the next WARP reconnection, such as a
+    reboot or a laptop waking from sleep. Note that this field is omitted from the
+    response if null or unset.
+    """
+
+    lan_allow_subnet_size: Optional[float] = None
+    """The size of the subnet for the local access network.
+
+    Note that this field is omitted from the response if null or unset.
+    """
 
     policy_id: Optional[str] = None
 

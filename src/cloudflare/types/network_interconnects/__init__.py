@@ -22,3 +22,6 @@ from .interconnect_create_params import InterconnectCreateParams as Interconnect
 from .interconnect_list_response import InterconnectListResponse as InterconnectListResponse
 from .interconnect_create_response import InterconnectCreateResponse as InterconnectCreateResponse
 from .interconnect_status_response import InterconnectStatusResponse as InterconnectStatusResponse
+from .interconnect_loa_default_name_response import (
+    InterconnectLOADefaultNameResponse as InterconnectLOADefaultNameResponse,
+)

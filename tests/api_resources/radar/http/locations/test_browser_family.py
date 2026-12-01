@@ -29,6 +29,7 @@ class TestBrowserFamily:
     def test_method_get_with_all_params(self, client: Cloudflare) -> None:
         browser_family = client.radar.http.locations.browser_family.get(
             browser_family="CHROME",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             continent=["string"],
@@ -90,6 +91,7 @@ class TestAsyncBrowserFamily:
     async def test_method_get_with_all_params(self, async_client: AsyncCloudflare) -> None:
         browser_family = await async_client.radar.http.locations.browser_family.get(
             browser_family="CHROME",
+            as_category=["ACCESS_ISP"],
             asn=["string"],
             bot_class=["LIKELY_AUTOMATED"],
             continent=["string"],

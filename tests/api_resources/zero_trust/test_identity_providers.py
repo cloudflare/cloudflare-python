@@ -1082,6 +1082,7 @@ class TestIdentityProviders:
                 "idp_public_certs": ["string"],
                 "issuer_url": "https://whoami.com",
                 "max_sso_url_length": 8192,
+                "metadata_url": "https://idp.example.com/FederationMetadata/2007-06/FederationMetadata.xml",
                 "sign_request": True,
                 "sso_target_url": "https://edgeaccess.org/idp/saml/login",
             },
@@ -2714,6 +2715,7 @@ class TestIdentityProviders:
                 "idp_public_certs": ["string"],
                 "issuer_url": "https://whoami.com",
                 "max_sso_url_length": 8192,
+                "metadata_url": "https://idp.example.com/FederationMetadata/2007-06/FederationMetadata.xml",
                 "sign_request": True,
                 "sso_target_url": "https://edgeaccess.org/idp/saml/login",
             },
@@ -3193,7 +3195,7 @@ class TestIdentityProviders:
         identity_provider = client.zero_trust.identity_providers.list(
             account_id="account_id",
             page=0,
-            per_page=1000,
+            per_page=1,
             scim_enabled="scim_enabled",
         )
         assert_matches_type(
@@ -4443,6 +4445,7 @@ class TestAsyncIdentityProviders:
                 "idp_public_certs": ["string"],
                 "issuer_url": "https://whoami.com",
                 "max_sso_url_length": 8192,
+                "metadata_url": "https://idp.example.com/FederationMetadata/2007-06/FederationMetadata.xml",
                 "sign_request": True,
                 "sso_target_url": "https://edgeaccess.org/idp/saml/login",
             },
@@ -6075,6 +6078,7 @@ class TestAsyncIdentityProviders:
                 "idp_public_certs": ["string"],
                 "issuer_url": "https://whoami.com",
                 "max_sso_url_length": 8192,
+                "metadata_url": "https://idp.example.com/FederationMetadata/2007-06/FederationMetadata.xml",
                 "sign_request": True,
                 "sso_target_url": "https://edgeaccess.org/idp/saml/login",
             },
@@ -6554,7 +6558,7 @@ class TestAsyncIdentityProviders:
         identity_provider = await async_client.zero_trust.identity_providers.list(
             account_id="account_id",
             page=0,
-            per_page=1000,
+            per_page=1,
             scim_enabled="scim_enabled",
         )
         assert_matches_type(

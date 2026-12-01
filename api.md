@@ -100,6 +100,20 @@ Methods:
 - <code title="post /accounts/{account_id}/analytics/query/data-security/findings/summary">client.analytics_query.data_security.findings.<a href="./src/cloudflare/resources/analytics_query/data_security/findings.py">summary</a>(\*, account_id, \*\*<a href="src/cloudflare/types/analytics_query/data_security/finding_summary_params.py">params</a>) -> <a href="./src/cloudflare/types/analytics_query/data_security/finding_summary_response.py">FindingSummaryResponse</a></code>
 - <code title="post /accounts/{account_id}/analytics/query/data-security/findings/timeseries">client.analytics_query.data_security.findings.<a href="./src/cloudflare/resources/analytics_query/data_security/findings.py">timeseries</a>(\*, account_id, \*\*<a href="src/cloudflare/types/analytics_query/data_security/finding_timeseries_params.py">params</a>) -> <a href="./src/cloudflare/types/analytics_query/data_security/finding_timeseries_response.py">FindingTimeseriesResponse</a></code>
 
+# AnalyticsEngine
+
+## Sql
+
+Types:
+
+```python
+from cloudflare.types.analytics_engine import SqlQueryResponse
+```
+
+Methods:
+
+- <code title="post /accounts/{account_id}/analytics_engine/sql">client.analytics_engine.sql.<a href="./src/cloudflare/resources/analytics_engine/sql.py">query</a>(\*, account_id, \*\*<a href="src/cloudflare/types/analytics_engine/sql_query_params.py">params</a>) -> <a href="./src/cloudflare/types/analytics_engine/sql_query_response.py">SqlQueryResponse</a></code>
+
 # [Argo](src/cloudflare/resources/argo/api.md)
 
 # [CertificateAuthorities](src/cloudflare/resources/certificate_authorities/api.md)

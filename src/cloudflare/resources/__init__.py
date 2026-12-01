@@ -8,6 +8,14 @@ from .analytics_query import (
     AnalyticsQueryResourceWithStreamingResponse,
     AsyncAnalyticsQueryResourceWithStreamingResponse,
 )
+from .analytics_engine import (
+    AnalyticsEngineResource,
+    AsyncAnalyticsEngineResource,
+    AnalyticsEngineResourceWithRawResponse,
+    AsyncAnalyticsEngineResourceWithRawResponse,
+    AnalyticsEngineResourceWithStreamingResponse,
+    AsyncAnalyticsEngineResourceWithStreamingResponse,
+)
 
 __all__ = [
     "AnalyticsQueryResource",
@@ -16,4 +24,10 @@ __all__ = [
     "AsyncAnalyticsQueryResourceWithRawResponse",
     "AnalyticsQueryResourceWithStreamingResponse",
     "AsyncAnalyticsQueryResourceWithStreamingResponse",
+    "AnalyticsEngineResource",
+    "AsyncAnalyticsEngineResource",
+    "AnalyticsEngineResourceWithRawResponse",
+    "AsyncAnalyticsEngineResourceWithRawResponse",
+    "AnalyticsEngineResourceWithStreamingResponse",
+    "AsyncAnalyticsEngineResourceWithStreamingResponse",
 ]

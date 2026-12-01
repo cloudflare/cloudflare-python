@@ -11,12 +11,6 @@ class OriginCACertificateListParams(TypedDict, total=False):
     zone_id: Required[str]
     """Identifier."""
 
-    limit: int
-    """Limit to the number of records returned."""
-
-    offset: int
-    """Offset the results."""
-
     page: float
     """Page number of paginated results."""
 

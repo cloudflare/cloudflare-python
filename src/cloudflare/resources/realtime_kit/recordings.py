@@ -257,8 +257,10 @@ class RecordingsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RecordingPauseResumeStopRecordingResponse:
-        """
-        Pause/Resume/Stop a given recording ID.
+        """Pause/Resume/Stop a given recording ID.
+
+        A recording can stay paused for a
+        maximum of 12 hours. After that, it automatically resumes and finishes.
 
         Args:
           account_id: The account identifier tag.
@@ -676,8 +678,10 @@ class AsyncRecordingsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> RecordingPauseResumeStopRecordingResponse:
-        """
-        Pause/Resume/Stop a given recording ID.
+        """Pause/Resume/Stop a given recording ID.
+
+        A recording can stay paused for a
+        maximum of 12 hours. After that, it automatically resumes and finishes.
 
         Args:
           account_id: The account identifier tag.

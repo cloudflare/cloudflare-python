@@ -9,7 +9,7 @@ import pytest
 
 from cloudflare import Cloudflare, AsyncCloudflare
 from tests.utils import assert_matches_type
-from cloudflare.pagination import SyncSinglePage, AsyncSinglePage
+from cloudflare.pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
 from cloudflare.types.origin_tls_client_auth import (
     ZoneCertificateGetResponse,
     ZoneCertificateListResponse,
@@ -74,7 +74,18 @@ class TestZoneCertificates:
         zone_certificate = client.origin_tls_client_auth.zone_certificates.list(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
         )
-        assert_matches_type(SyncSinglePage[ZoneCertificateListResponse], zone_certificate, path=["response"])
+        assert_matches_type(SyncV4PagePaginationArray[ZoneCertificateListResponse], zone_certificate, path=["response"])
+
+    @parametrize
+    def test_method_list_with_all_params(self, client: Cloudflare) -> None:
+        zone_certificate = client.origin_tls_client_auth.zone_certificates.list(
+            zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            limit=0,
+            offset=0,
+            page=1,
+            per_page=0,
+        )
+        assert_matches_type(SyncV4PagePaginationArray[ZoneCertificateListResponse], zone_certificate, path=["response"])
 
     @parametrize
     def test_raw_response_list(self, client: Cloudflare) -> None:
@@ -85,7 +96,7 @@ class TestZoneCertificates:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         zone_certificate = response.parse()
-        assert_matches_type(SyncSinglePage[ZoneCertificateListResponse], zone_certificate, path=["response"])
+        assert_matches_type(SyncV4PagePaginationArray[ZoneCertificateListResponse], zone_certificate, path=["response"])
 
     @parametrize
     def test_streaming_response_list(self, client: Cloudflare) -> None:
@@ -96,7 +107,9 @@ class TestZoneCertificates:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             zone_certificate = response.parse()
-            assert_matches_type(SyncSinglePage[ZoneCertificateListResponse], zone_certificate, path=["response"])
+            assert_matches_type(
+                SyncV4PagePaginationArray[ZoneCertificateListResponse], zone_certificate, path=["response"]
+            )
 
         assert cast(Any, response.is_closed) is True
 
@@ -260,7 +273,22 @@ class TestAsyncZoneCertificates:
         zone_certificate = await async_client.origin_tls_client_auth.zone_certificates.list(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
         )
-        assert_matches_type(AsyncSinglePage[ZoneCertificateListResponse], zone_certificate, path=["response"])
+        assert_matches_type(
+            AsyncV4PagePaginationArray[ZoneCertificateListResponse], zone_certificate, path=["response"]
+        )
+
+    @parametrize
+    async def test_method_list_with_all_params(self, async_client: AsyncCloudflare) -> None:
+        zone_certificate = await async_client.origin_tls_client_auth.zone_certificates.list(
+            zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            limit=0,
+            offset=0,
+            page=1,
+            per_page=0,
+        )
+        assert_matches_type(
+            AsyncV4PagePaginationArray[ZoneCertificateListResponse], zone_certificate, path=["response"]
+        )
 
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncCloudflare) -> None:
@@ -271,7 +299,9 @@ class TestAsyncZoneCertificates:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         zone_certificate = await response.parse()
-        assert_matches_type(AsyncSinglePage[ZoneCertificateListResponse], zone_certificate, path=["response"])
+        assert_matches_type(
+            AsyncV4PagePaginationArray[ZoneCertificateListResponse], zone_certificate, path=["response"]
+        )
 
     @parametrize
     async def test_streaming_response_list(self, async_client: AsyncCloudflare) -> None:
@@ -282,7 +312,9 @@ class TestAsyncZoneCertificates:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             zone_certificate = await response.parse()
-            assert_matches_type(AsyncSinglePage[ZoneCertificateListResponse], zone_certificate, path=["response"])
+            assert_matches_type(
+                AsyncV4PagePaginationArray[ZoneCertificateListResponse], zone_certificate, path=["response"]
+            )
 
         assert cast(Any, response.is_closed) is True
 

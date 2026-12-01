@@ -5,6 +5,7 @@ from __future__ import annotations
 from .queue import Queue as Queue
 from .consumer import Consumer as Consumer
 from .queue_edit_params import QueueEditParams as QueueEditParams
+from .queue_list_params import QueueListParams as QueueListParams
 from .message_ack_params import MessageAckParams as MessageAckParams
 from .purge_start_params import PurgeStartParams as PurgeStartParams
 from .message_peek_params import MessagePeekParams as MessagePeekParams

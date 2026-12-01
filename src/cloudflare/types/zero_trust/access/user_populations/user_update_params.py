@@ -28,4 +28,4 @@ class Operation(TypedDict, total=False):
 
     path: str
 
-    value: Union[Optional[str], float, bool, Iterable[object], Dict[str, object]]
+    value: Union[Optional[str], float, bool, SequenceNotStr[Union[str, bool, float, object]], Dict[str, object]]

@@ -149,6 +149,8 @@ class TestZoneTags:
     def test_method_delete(self, client: Cloudflare) -> None:
         zone_tag = client.resource_tagging.zone_tags.delete(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="zone",
         )
         assert zone_tag is None
 
@@ -156,6 +158,9 @@ class TestZoneTags:
     def test_method_delete_with_all_params(self, client: Cloudflare) -> None:
         zone_tag = client.resource_tagging.zone_tags.delete(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="zone",
+            access_application_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
             if_match='"v1:RBNvo1WzZ4oRRq0W9-hkng"',
         )
         assert zone_tag is None
@@ -164,6 +169,8 @@ class TestZoneTags:
     def test_raw_response_delete(self, client: Cloudflare) -> None:
         response = client.resource_tagging.zone_tags.with_raw_response.delete(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="zone",
         )
 
         assert response.is_closed is True
@@ -175,6 +182,8 @@ class TestZoneTags:
     def test_streaming_response_delete(self, client: Cloudflare) -> None:
         with client.resource_tagging.zone_tags.with_streaming_response.delete(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="zone",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -189,6 +198,8 @@ class TestZoneTags:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `zone_id` but received ''"):
             client.resource_tagging.zone_tags.with_raw_response.delete(
                 zone_id="",
+                resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+                resource_type="zone",
             )
 
     @parametrize
@@ -382,6 +393,8 @@ class TestAsyncZoneTags:
     async def test_method_delete(self, async_client: AsyncCloudflare) -> None:
         zone_tag = await async_client.resource_tagging.zone_tags.delete(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="zone",
         )
         assert zone_tag is None
 
@@ -389,6 +402,9 @@ class TestAsyncZoneTags:
     async def test_method_delete_with_all_params(self, async_client: AsyncCloudflare) -> None:
         zone_tag = await async_client.resource_tagging.zone_tags.delete(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="zone",
+            access_application_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
             if_match='"v1:RBNvo1WzZ4oRRq0W9-hkng"',
         )
         assert zone_tag is None
@@ -397,6 +413,8 @@ class TestAsyncZoneTags:
     async def test_raw_response_delete(self, async_client: AsyncCloudflare) -> None:
         response = await async_client.resource_tagging.zone_tags.with_raw_response.delete(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="zone",
         )
 
         assert response.is_closed is True
@@ -408,6 +426,8 @@ class TestAsyncZoneTags:
     async def test_streaming_response_delete(self, async_client: AsyncCloudflare) -> None:
         async with async_client.resource_tagging.zone_tags.with_streaming_response.delete(
             zone_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+            resource_type="zone",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -422,6 +442,8 @@ class TestAsyncZoneTags:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `zone_id` but received ''"):
             await async_client.resource_tagging.zone_tags.with_raw_response.delete(
                 zone_id="",
+                resource_id="023e105f4ecef8ad9ca31a8372d0c353",
+                resource_type="zone",
             )
 
     @parametrize

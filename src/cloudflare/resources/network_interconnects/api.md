@@ -30,6 +30,7 @@ from cloudflare.types.network_interconnects import (
     InterconnectCreateResponse,
     InterconnectListResponse,
     InterconnectGetResponse,
+    InterconnectLOADefaultNameResponse,
     InterconnectStatusResponse,
 )
 ```
@@ -41,6 +42,7 @@ Methods:
 - <code title="delete /accounts/{account_id}/cni/interconnects/{icon}">client.network_interconnects.interconnects.<a href="./src/cloudflare/resources/network_interconnects/interconnects.py">delete</a>(icon, \*, account_id) -> None</code>
 - <code title="get /accounts/{account_id}/cni/interconnects/{icon}">client.network_interconnects.interconnects.<a href="./src/cloudflare/resources/network_interconnects/interconnects.py">get</a>(icon, \*, account_id) -> <a href="./src/cloudflare/types/network_interconnects/interconnect_get_response.py">InterconnectGetResponse</a></code>
 - <code title="get /accounts/{account_id}/cni/interconnects/{icon}/loa">client.network_interconnects.interconnects.<a href="./src/cloudflare/resources/network_interconnects/interconnects.py">loa</a>(icon, \*, account_id, \*\*<a href="src/cloudflare/types/network_interconnects/interconnect_loa_params.py">params</a>) -> None</code>
+- <code title="get /accounts/{account_id}/cni/interconnects/{icon}/loa/default">client.network_interconnects.interconnects.<a href="./src/cloudflare/resources/network_interconnects/interconnects.py">loa_default_name</a>(icon, \*, account_id) -> <a href="./src/cloudflare/types/network_interconnects/interconnect_loa_default_name_response.py">InterconnectLOADefaultNameResponse</a></code>
 - <code title="get /accounts/{account_id}/cni/interconnects/{icon}/status">client.network_interconnects.interconnects.<a href="./src/cloudflare/resources/network_interconnects/interconnects.py">status</a>(icon, \*, account_id) -> <a href="./src/cloudflare/types/network_interconnects/interconnect_status_response.py">InterconnectStatusResponse</a></code>
 
 ## Settings

@@ -54,6 +54,7 @@ class CertificatesResource(SyncAPIResource):
         self,
         *,
         account_id: str,
+        region: str | Omit = omit,
         validity_period_days: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -67,6 +68,12 @@ class CertificatesResource(SyncAPIResource):
 
         Args:
           account_id: Specify the Cloudflare account identifier.
+
+          region: Pin the generated certificate authority's key material to one of the account's
+              selected Data Localization Suite regions. **Important**: This field is only
+              settable during certificate creation. Certificates become immutable after
+              creation - use the `/activate` and `/deactivate` endpoints to manage certificate
+              lifecycle.
 
           validity_period_days: Sets the certificate validity period in days (range: 1-10,950 days / ~30 years).
               Defaults to 1,825 days (5 years). **Important**: This field is only settable
@@ -86,7 +93,11 @@ class CertificatesResource(SyncAPIResource):
         return self._post(
             path_template("/accounts/{account_id}/gateway/certificates", account_id=account_id),
             body=maybe_transform(
-                {"validity_period_days": validity_period_days}, certificate_create_params.CertificateCreateParams
+                {
+                    "region": region,
+                    "validity_period_days": validity_period_days,
+                },
+                certificate_create_params.CertificateCreateParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers,
@@ -353,6 +364,7 @@ class AsyncCertificatesResource(AsyncAPIResource):
         self,
         *,
         account_id: str,
+        region: str | Omit = omit,
         validity_period_days: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -366,6 +378,12 @@ class AsyncCertificatesResource(AsyncAPIResource):
 
         Args:
           account_id: Specify the Cloudflare account identifier.
+
+          region: Pin the generated certificate authority's key material to one of the account's
+              selected Data Localization Suite regions. **Important**: This field is only
+              settable during certificate creation. Certificates become immutable after
+              creation - use the `/activate` and `/deactivate` endpoints to manage certificate
+              lifecycle.
 
           validity_period_days: Sets the certificate validity period in days (range: 1-10,950 days / ~30 years).
               Defaults to 1,825 days (5 years). **Important**: This field is only settable
@@ -385,7 +403,11 @@ class AsyncCertificatesResource(AsyncAPIResource):
         return await self._post(
             path_template("/accounts/{account_id}/gateway/certificates", account_id=account_id),
             body=await async_maybe_transform(
-                {"validity_period_days": validity_period_days}, certificate_create_params.CertificateCreateParams
+                {
+                    "region": region,
+                    "validity_period_days": validity_period_days,
+                },
+                certificate_create_params.CertificateCreateParams,
             ),
             options=make_request_options(
                 extra_headers=extra_headers,

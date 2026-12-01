@@ -120,6 +120,19 @@ Methods:
 - <code title="delete /accounts/{account_id}/browser-rendering/crawl/{job_id}">client.browser_rendering.crawl.<a href="./src/cloudflare/resources/browser_rendering/crawl.py">delete</a>(job_id, \*, account_id) -> <a href="./src/cloudflare/types/browser_rendering/crawl_delete_response.py">CrawlDeleteResponse</a></code>
 - <code title="get /accounts/{account_id}/browser-rendering/crawl/{job_id}">client.browser_rendering.crawl.<a href="./src/cloudflare/resources/browser_rendering/crawl.py">get</a>(job_id, \*, account_id, \*\*<a href="src/cloudflare/types/browser_rendering/crawl_get_params.py">params</a>) -> <a href="./src/cloudflare/types/browser_rendering/crawl_get_response.py">CrawlGetResponse</a></code>
 
+## Script
+
+Types:
+
+```python
+from cloudflare.types.browser_rendering import ScriptCreateResponse, ScriptExecuteResponse
+```
+
+Methods:
+
+- <code title="post /accounts/{account_id}/browser-rendering/script">client.browser_rendering.script.<a href="./src/cloudflare/resources/browser_rendering/script.py">create</a>(\*, account_id, \*\*<a href="src/cloudflare/types/browser_rendering/script_create_params.py">params</a>) -> <a href="./src/cloudflare/types/browser_rendering/script_create_response.py">ScriptCreateResponse</a></code>
+- <code title="post /accounts/{account_id}/browser-rendering/script/{session_id}">client.browser_rendering.script.<a href="./src/cloudflare/resources/browser_rendering/script.py">execute</a>(session_id, \*, account_id, \*\*<a href="src/cloudflare/types/browser_rendering/script_execute_params.py">params</a>) -> <a href="./src/cloudflare/types/browser_rendering/script_execute_response.py">ScriptExecuteResponse</a></code>
+
 ## Devtools
 
 ### Session

@@ -107,7 +107,7 @@ class CurrentConfiguration(BaseModel):
 
 
 class HealthErrorEvent(BaseModel):
-    """An event within a Placement or a Job."""
+    """An event within a Placement."""
 
     id: str
 
@@ -175,7 +175,7 @@ class HealthErrorEvent(BaseModel):
 
 class HealthError(BaseModel):
     event: HealthErrorEvent
-    """An event within a Placement or a Job."""
+    """An event within a Placement."""
 
     instance_id: str
     """

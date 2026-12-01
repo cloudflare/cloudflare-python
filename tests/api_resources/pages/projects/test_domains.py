@@ -9,7 +9,7 @@ import pytest
 
 from cloudflare import Cloudflare, AsyncCloudflare
 from tests.utils import assert_matches_type
-from cloudflare.pagination import SyncSinglePage, AsyncSinglePage
+from cloudflare.pagination import SyncV4PagePaginationArray, AsyncV4PagePaginationArray
 from cloudflare.types.pages.projects import (
     DomainGetResponse,
     DomainEditResponse,
@@ -82,7 +82,17 @@ class TestDomains:
             project_name="this-is-my-project-01",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
         )
-        assert_matches_type(SyncSinglePage[DomainListResponse], domain, path=["response"])
+        assert_matches_type(SyncV4PagePaginationArray[DomainListResponse], domain, path=["response"])
+
+    @parametrize
+    def test_method_list_with_all_params(self, client: Cloudflare) -> None:
+        domain = client.pages.projects.domains.list(
+            project_name="this-is-my-project-01",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            page=1,
+            per_page=1,
+        )
+        assert_matches_type(SyncV4PagePaginationArray[DomainListResponse], domain, path=["response"])
 
     @parametrize
     def test_raw_response_list(self, client: Cloudflare) -> None:
@@ -94,7 +104,7 @@ class TestDomains:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         domain = response.parse()
-        assert_matches_type(SyncSinglePage[DomainListResponse], domain, path=["response"])
+        assert_matches_type(SyncV4PagePaginationArray[DomainListResponse], domain, path=["response"])
 
     @parametrize
     def test_streaming_response_list(self, client: Cloudflare) -> None:
@@ -106,7 +116,7 @@ class TestDomains:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             domain = response.parse()
-            assert_matches_type(SyncSinglePage[DomainListResponse], domain, path=["response"])
+            assert_matches_type(SyncV4PagePaginationArray[DomainListResponse], domain, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -369,7 +379,17 @@ class TestAsyncDomains:
             project_name="this-is-my-project-01",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
         )
-        assert_matches_type(AsyncSinglePage[DomainListResponse], domain, path=["response"])
+        assert_matches_type(AsyncV4PagePaginationArray[DomainListResponse], domain, path=["response"])
+
+    @parametrize
+    async def test_method_list_with_all_params(self, async_client: AsyncCloudflare) -> None:
+        domain = await async_client.pages.projects.domains.list(
+            project_name="this-is-my-project-01",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            page=1,
+            per_page=1,
+        )
+        assert_matches_type(AsyncV4PagePaginationArray[DomainListResponse], domain, path=["response"])
 
     @parametrize
     async def test_raw_response_list(self, async_client: AsyncCloudflare) -> None:
@@ -381,7 +401,7 @@ class TestAsyncDomains:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         domain = await response.parse()
-        assert_matches_type(AsyncSinglePage[DomainListResponse], domain, path=["response"])
+        assert_matches_type(AsyncV4PagePaginationArray[DomainListResponse], domain, path=["response"])
 
     @parametrize
     async def test_streaming_response_list(self, async_client: AsyncCloudflare) -> None:
@@ -393,7 +413,7 @@ class TestAsyncDomains:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             domain = await response.parse()
-            assert_matches_type(AsyncSinglePage[DomainListResponse], domain, path=["response"])
+            assert_matches_type(AsyncV4PagePaginationArray[DomainListResponse], domain, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

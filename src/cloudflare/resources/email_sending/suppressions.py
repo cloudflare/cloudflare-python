@@ -75,8 +75,7 @@ class SuppressionsResource(SyncAPIResource):
         """
         Creates a suppression for every sending domain of the account (default) or for
         one sending domain (`scope.type = sending_domain`). Creating an existing active
-        suppression returns its identifier. If a mutable legacy zone-linked account row
-        already exists, it is promoted without changing its identifier.
+        suppression returns its identifier.
 
         Args:
           account_id: Cloudflare account ID.
@@ -142,8 +141,9 @@ class SuppressionsResource(SyncAPIResource):
     ) -> SyncCursorPagination[SuppressionListResponse]:
         """
         Lists every active Email Sending suppression owned by the account:
-        sending-domain suppressions first, then account-wide suppressions (including
-        legacy rows with internal zone memberships). Each group is newest first.
+        sending-domain suppressions and account-wide suppressions. Each scope is listed
+        newest first. The order between sending-domain and account-wide suppressions is
+        not fixed; use `scope_type` to list one scope.
 
         Args:
           account_id: Cloudflare account ID.
@@ -158,8 +158,8 @@ class SuppressionsResource(SyncAPIResource):
           reason: Filter to suppressions with this reason.
 
           scope_type: Filter by scope: `account` returns only account-wide suppressions,
-              `sending_domain` only sending-domain suppressions. Omit to list both,
-              sending-domain suppressions first.
+              `sending_domain` only sending-domain suppressions. Omit to list both; the order
+              between the two scopes is not fixed.
 
           scope_value: Exact sending-domain filter. Requires `scope_type=sending_domain`.
 
@@ -214,8 +214,8 @@ class SuppressionsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SuppressionDeleteResponse:
         """
-        Deletes the suppression, its note, and every legacy internal zone membership,
-        allowing future delivery attempts to the address.
+        Deletes the suppression and its note, allowing future delivery attempts to the
+        address.
 
         Args:
           account_id: Cloudflare account ID.
@@ -265,9 +265,9 @@ class SuppressionsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SuppressionEditResponse:
-        """
-        Updates expiry or advisory note fields without changing legacy internal zone
-        memberships. Scope cannot be changed.
+        """Updates expiry or advisory note fields.
+
+        Scope cannot be changed.
 
         Args:
           account_id: Cloudflare account ID.
@@ -453,8 +453,7 @@ class AsyncSuppressionsResource(AsyncAPIResource):
         """
         Creates a suppression for every sending domain of the account (default) or for
         one sending domain (`scope.type = sending_domain`). Creating an existing active
-        suppression returns its identifier. If a mutable legacy zone-linked account row
-        already exists, it is promoted without changing its identifier.
+        suppression returns its identifier.
 
         Args:
           account_id: Cloudflare account ID.
@@ -520,8 +519,9 @@ class AsyncSuppressionsResource(AsyncAPIResource):
     ) -> AsyncPaginator[SuppressionListResponse, AsyncCursorPagination[SuppressionListResponse]]:
         """
         Lists every active Email Sending suppression owned by the account:
-        sending-domain suppressions first, then account-wide suppressions (including
-        legacy rows with internal zone memberships). Each group is newest first.
+        sending-domain suppressions and account-wide suppressions. Each scope is listed
+        newest first. The order between sending-domain and account-wide suppressions is
+        not fixed; use `scope_type` to list one scope.
 
         Args:
           account_id: Cloudflare account ID.
@@ -536,8 +536,8 @@ class AsyncSuppressionsResource(AsyncAPIResource):
           reason: Filter to suppressions with this reason.
 
           scope_type: Filter by scope: `account` returns only account-wide suppressions,
-              `sending_domain` only sending-domain suppressions. Omit to list both,
-              sending-domain suppressions first.
+              `sending_domain` only sending-domain suppressions. Omit to list both; the order
+              between the two scopes is not fixed.
 
           scope_value: Exact sending-domain filter. Requires `scope_type=sending_domain`.
 
@@ -592,8 +592,8 @@ class AsyncSuppressionsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SuppressionDeleteResponse:
         """
-        Deletes the suppression, its note, and every legacy internal zone membership,
-        allowing future delivery attempts to the address.
+        Deletes the suppression and its note, allowing future delivery attempts to the
+        address.
 
         Args:
           account_id: Cloudflare account ID.
@@ -643,9 +643,9 @@ class AsyncSuppressionsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SuppressionEditResponse:
-        """
-        Updates expiry or advisory note fields without changing legacy internal zone
-        memberships. Scope cannot be changed.
+        """Updates expiry or advisory note fields.
+
+        Scope cannot be changed.
 
         Args:
           account_id: Cloudflare account ID.

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing_extensions import Literal, Required, TypedDict
+from typing_extensions import Required, TypedDict
 
 __all__ = ["AccountUpdateParams", "ManagedBy", "Settings"]
 
@@ -15,9 +15,10 @@ class AccountUpdateParams(TypedDict, total=False):
     """Identifier"""
 
     name: Required[str]
-    """Account name, limited to 65 UTF-8 bytes."""
+    """Account name.
 
-    type: Required[Literal["standard", "enterprise"]]
+    When creating or updating an account, the name is limited to 65 UTF-8 bytes.
+    """
 
     managed_by: ManagedBy
     """Parent container details"""

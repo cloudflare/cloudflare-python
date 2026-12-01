@@ -17,7 +17,14 @@ class MTLSCertificateCreateResponse(BaseModel):
     """Indicates whether the certificate is a CA or leaf certificate."""
 
     certificates: Optional[str] = None
-    """The uploaded root CA certificate."""
+    """The uploaded root CA certificate.
+
+    Responses return the certificates as Cloudflare stores them, re-encoded as PEM,
+    not byte for byte as uploaded. Each certificate block ends with a newline,
+    base64 lines are wrapped at 64 characters, text between blocks is dropped, and a
+    chain may be reordered. Compare certificates by their decoded content rather
+    than as strings.
+    """
 
     expires_on: Optional[datetime] = None
     """When the certificate expires."""

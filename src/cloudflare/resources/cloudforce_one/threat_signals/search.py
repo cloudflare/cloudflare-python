@@ -7,7 +7,7 @@ from typing_extensions import Literal
 
 import httpx
 
-from ...._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
+from ...._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ...._utils import path_template, maybe_transform, async_maybe_transform
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
@@ -50,7 +50,7 @@ class SearchResource(SyncAPIResource):
         *,
         account_id: str,
         query: str,
-        feed_id: str | Omit = omit,
+        feed_id: SequenceNotStr[str] | Omit = omit,
         max_results: Union[Literal[""], str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -66,7 +66,8 @@ class SearchResource(SyncAPIResource):
         Args:
           query: Keyword and semantic article-search text, from 1 to 1000 characters.
 
-          feed_id: Optional feed UUID that restricts results to articles from that feed.
+          feed_id: Optional repeatable feed UUID filter, up to 40 feeds. Results come only from
+              articles in the selected feeds.
 
           max_results: Maximum search matches to request, an integer from 1 to 50. Defaults to 20 when
               omitted or empty; multiple matches from one article can produce fewer returned
@@ -128,7 +129,7 @@ class AsyncSearchResource(AsyncAPIResource):
         *,
         account_id: str,
         query: str,
-        feed_id: str | Omit = omit,
+        feed_id: SequenceNotStr[str] | Omit = omit,
         max_results: Union[Literal[""], str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -144,7 +145,8 @@ class AsyncSearchResource(AsyncAPIResource):
         Args:
           query: Keyword and semantic article-search text, from 1 to 1000 characters.
 
-          feed_id: Optional feed UUID that restricts results to articles from that feed.
+          feed_id: Optional repeatable feed UUID filter, up to 40 feeds. Results come only from
+              articles in the selected feeds.
 
           max_results: Maximum search matches to request, an integer from 1 to 50. Defaults to 20 when
               omitted or empty; multiple matches from one article can produce fewer returned

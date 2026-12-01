@@ -10,7 +10,10 @@ import pytest
 from cloudflare import Cloudflare, AsyncCloudflare
 from tests.utils import assert_matches_type
 from cloudflare.pagination import SyncSinglePage, AsyncSinglePage
-from cloudflare.types.zero_trust.casb import ApplicationGetResponse, ApplicationListResponse
+from cloudflare.types.zero_trust.casb import (
+    ApplicationGetResponse,
+    ApplicationListResponse,
+)
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -29,7 +32,7 @@ class TestApplications:
     def test_method_list_with_all_params(self, client: Cloudflare) -> None:
         application = client.zero_trust.casb.applications.list(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
-            environment="environment",
+            environment="fedramp",
             page=0,
             page_size=0,
         )
@@ -71,6 +74,15 @@ class TestApplications:
         application = client.zero_trust.casb.applications.get(
             application_id="ANTHROPIC",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+        assert_matches_type(ApplicationGetResponse, application, path=["response"])
+
+    @parametrize
+    def test_method_get_with_all_params(self, client: Cloudflare) -> None:
+        application = client.zero_trust.casb.applications.get(
+            application_id="ANTHROPIC",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            environment="fedramp",
         )
         assert_matches_type(ApplicationGetResponse, application, path=["response"])
 
@@ -125,7 +137,7 @@ class TestAsyncApplications:
     async def test_method_list_with_all_params(self, async_client: AsyncCloudflare) -> None:
         application = await async_client.zero_trust.casb.applications.list(
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
-            environment="environment",
+            environment="fedramp",
             page=0,
             page_size=0,
         )
@@ -167,6 +179,15 @@ class TestAsyncApplications:
         application = await async_client.zero_trust.casb.applications.get(
             application_id="ANTHROPIC",
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
+        )
+        assert_matches_type(ApplicationGetResponse, application, path=["response"])
+
+    @parametrize
+    async def test_method_get_with_all_params(self, async_client: AsyncCloudflare) -> None:
+        application = await async_client.zero_trust.casb.applications.get(
+            application_id="ANTHROPIC",
+            account_id="023e105f4ecef8ad9ca31a8372d0c353",
+            environment="fedramp",
         )
         assert_matches_type(ApplicationGetResponse, application, path=["response"])
 

@@ -50,6 +50,7 @@ class BulksResource(SyncAPIResource):
         account_id: str,
         domain: SequenceNotStr[str] | Omit = omit,
         include_ranking: bool | Omit = omit,
+        skip_dns: bool | Omit = omit,
         skip_ranking: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -79,6 +80,11 @@ class BulksResource(SyncAPIResource):
               Set to `true` to opt in. This parameter replaces the deprecated `skip_ranking`
               (see below).
 
+          skip_dns: Skip the DNS resolution-history lookup for faster responses. Defaults to
+              `false`. Set to `true` if you only need categorization data; no DNS resolution
+              history is returned for any domain. Matches the `skip_dns` parameter on
+              `/intel/domain`.
+
           skip_ranking: **Deprecated.** Previously controlled whether the ranking lookup was skipped
               (defaulted to `false`, meaning ranking ran). The endpoint's default behavior is
               being flipped — ranking is now opt-in via `include_ranking=true` — and this
@@ -106,6 +112,7 @@ class BulksResource(SyncAPIResource):
                     {
                         "domain": domain,
                         "include_ranking": include_ranking,
+                        "skip_dns": skip_dns,
                         "skip_ranking": skip_ranking,
                     },
                     bulk_get_params.BulkGetParams,
@@ -142,6 +149,7 @@ class AsyncBulksResource(AsyncAPIResource):
         account_id: str,
         domain: SequenceNotStr[str] | Omit = omit,
         include_ranking: bool | Omit = omit,
+        skip_dns: bool | Omit = omit,
         skip_ranking: bool | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -171,6 +179,11 @@ class AsyncBulksResource(AsyncAPIResource):
               Set to `true` to opt in. This parameter replaces the deprecated `skip_ranking`
               (see below).
 
+          skip_dns: Skip the DNS resolution-history lookup for faster responses. Defaults to
+              `false`. Set to `true` if you only need categorization data; no DNS resolution
+              history is returned for any domain. Matches the `skip_dns` parameter on
+              `/intel/domain`.
+
           skip_ranking: **Deprecated.** Previously controlled whether the ranking lookup was skipped
               (defaulted to `false`, meaning ranking ran). The endpoint's default behavior is
               being flipped — ranking is now opt-in via `include_ranking=true` — and this
@@ -198,6 +211,7 @@ class AsyncBulksResource(AsyncAPIResource):
                     {
                         "domain": domain,
                         "include_ranking": include_ranking,
+                        "skip_dns": skip_dns,
                         "skip_ranking": skip_ranking,
                     },
                     bulk_get_params.BulkGetParams,

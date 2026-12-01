@@ -18,9 +18,12 @@ __all__ = [
     "DataRecordingConfigStorageConfigUnionMember1",
     "DataRecordingConfigStorageConfigUnionMember2",
     "DataRecordingConfigStorageConfigUnionMember3",
+    "DataRecordingConfigStorageConfigUnionMember4",
+    "DataRecordingConfigStorageConfigUnionMember5",
     "DataRecordingConfigVideoConfig",
     "DataRecordingConfigVideoConfigWatermark",
     "DataRecordingConfigVideoConfigWatermarkSize",
+    "DataSip",
     "Paging",
 ]
 
@@ -57,6 +60,12 @@ class DataRecordingConfigRealtimekitBucketConfig(BaseModel):
 
 
 class DataRecordingConfigStorageConfigUnionMember0(BaseModel):
+    account_id: Optional[str] = None
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
     auth_method: Optional[Literal["KEY", "PASSWORD"]] = None
     """Authentication method used for "sftp" type storage medium"""
 
@@ -86,6 +95,14 @@ class DataRecordingConfigStorageConfigUnionMember1(BaseModel):
 
     region: object
 
+    secret: object
+
+    account_id: Optional[str] = None
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
     auth_method: Optional[Literal["KEY", "PASSWORD"]] = None
     """Authentication method used for "sftp" type storage medium"""
 
@@ -101,13 +118,51 @@ class DataRecordingConfigStorageConfigUnionMember1(BaseModel):
     port: Optional[float] = None
     """SSH destination server port for SFTP type storage medium"""
 
-    type: Optional[Literal["aws", "azure", "digitalocean"]] = None
+    type: Optional[Literal["aws"]] = None
 
     username: Optional[str] = None
     """SSH destination server username for SFTP type storage medium"""
 
 
 class DataRecordingConfigStorageConfigUnionMember2(BaseModel):
+    access_key: object
+
+    region: object
+
+    account_id: Optional[str] = None
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
+    auth_method: Optional[Literal["KEY", "PASSWORD"]] = None
+    """Authentication method used for "sftp" type storage medium"""
+
+    bucket: Optional[str] = None
+    """Name of the storage medium's bucket."""
+
+    host: Optional[str] = None
+    """SSH destination server host for SFTP type storage medium"""
+
+    path: Optional[str] = None
+    """Path relative to the bucket root at which the recording will be placed."""
+
+    port: Optional[float] = None
+    """SSH destination server port for SFTP type storage medium"""
+
+    type: Optional[Literal["azure", "digitalocean"]] = None
+
+    username: Optional[str] = None
+    """SSH destination server username for SFTP type storage medium"""
+
+
+class DataRecordingConfigStorageConfigUnionMember3(BaseModel):
+    account_id: Optional[str] = None
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
     auth_method: Optional[Literal["KEY"]] = None
 
     bucket: Optional[str] = None
@@ -125,14 +180,20 @@ class DataRecordingConfigStorageConfigUnionMember2(BaseModel):
     region: Optional[str] = None
     """Region of the storage medium."""
 
-    type: Optional[Literal["aws", "azure", "digitalocean", "gcs", "sftp"]] = None
+    type: Optional[Literal["aws", "azure", "digitalocean", "gcs", "sftp", "cloudflare"]] = None
     """Type of storage media."""
 
     username: Optional[str] = None
     """SSH destination server username for SFTP type storage medium"""
 
 
-class DataRecordingConfigStorageConfigUnionMember3(BaseModel):
+class DataRecordingConfigStorageConfigUnionMember4(BaseModel):
+    account_id: Optional[str] = None
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
     auth_method: Optional[Literal["PASSWORD"]] = None
 
     bucket: Optional[str] = None
@@ -150,8 +211,39 @@ class DataRecordingConfigStorageConfigUnionMember3(BaseModel):
     region: Optional[str] = None
     """Region of the storage medium."""
 
-    type: Optional[Literal["aws", "azure", "digitalocean", "gcs", "sftp"]] = None
+    type: Optional[Literal["aws", "azure", "digitalocean", "gcs", "sftp", "cloudflare"]] = None
     """Type of storage media."""
+
+    username: Optional[str] = None
+    """SSH destination server username for SFTP type storage medium"""
+
+
+class DataRecordingConfigStorageConfigUnionMember5(BaseModel):
+    account_id: str
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
+    auth_method: Optional[Literal["KEY", "PASSWORD"]] = None
+    """Authentication method used for "sftp" type storage medium"""
+
+    bucket: Optional[str] = None
+    """Name of the storage medium's bucket."""
+
+    host: Optional[str] = None
+    """SSH destination server host for SFTP type storage medium"""
+
+    path: Optional[str] = None
+    """Path relative to the bucket root at which the recording will be placed."""
+
+    port: Optional[float] = None
+    """SSH destination server port for SFTP type storage medium"""
+
+    region: Optional[str] = None
+    """Region of the storage medium."""
+
+    type: Optional[Literal["cloudflare"]] = None
 
     username: Optional[str] = None
     """SSH destination server username for SFTP type storage medium"""
@@ -162,6 +254,8 @@ DataRecordingConfigStorageConfig: TypeAlias = Union[
     DataRecordingConfigStorageConfigUnionMember1,
     DataRecordingConfigStorageConfigUnionMember2,
     DataRecordingConfigStorageConfigUnionMember3,
+    DataRecordingConfigStorageConfigUnionMember4,
+    DataRecordingConfigStorageConfigUnionMember5,
     None,
 ]
 
@@ -233,6 +327,19 @@ class DataRecordingConfig(BaseModel):
     video_config: Optional[DataRecordingConfigVideoConfig] = None
 
 
+class DataSip(BaseModel):
+    """SIP dial-in details. `null` if SIP is not enabled for the meeting."""
+
+    password: str
+    """Password for SIP digest authentication. Keep it secret."""
+
+    sip_uri: str
+    """SIP URI to dial. Configure it in your SIP provider or PBX."""
+
+    username: str
+    """Username for SIP digest authentication."""
+
+
 class Data(BaseModel):
     id: str
     """ID of the meeting."""
@@ -267,6 +374,9 @@ class Data(BaseModel):
     Time in seconds, for which a session remains active, after the last participant
     has left the meeting.
     """
+
+    sip: Optional[DataSip] = None
+    """SIP dial-in details. `null` if SIP is not enabled for the meeting."""
 
     status: Optional[Literal["ACTIVE", "INACTIVE"]] = None
     """Whether the meeting is `ACTIVE` or `INACTIVE`.

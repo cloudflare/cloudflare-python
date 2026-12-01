@@ -15,6 +15,7 @@ class UserListParams(TypedDict, total=False):
     """Page number of results."""
 
     per_page: int
+    """Number of results per page."""
 
     status: Literal["success", "fail", "error"]
     """Filter users by their policy evaluation status."""

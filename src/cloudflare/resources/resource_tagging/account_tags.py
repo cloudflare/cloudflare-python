@@ -19,7 +19,7 @@ from ..._response import (
 )
 from ..._wrappers import ResultWrapper
 from ..._base_client import make_request_options
-from ...types.resource_tagging import account_tag_get_params, account_tag_update_params
+from ...types.resource_tagging import account_tag_get_params, account_tag_delete_params, account_tag_update_params
 from ...types.resource_tagging.account_tag_get_response import AccountTagGetResponse
 from ...types.resource_tagging.account_tag_update_response import AccountTagUpdateResponse
 
@@ -107,6 +107,7 @@ class AccountTagsResource(SyncAPIResource):
             "ai_search_namespace",
             "alerting_policy",
             "alerting_webhook",
+            "app_library_application",
             "cloudflared_tunnel",
             "cws_deployment",
             "cws_policy",
@@ -187,6 +188,7 @@ class AccountTagsResource(SyncAPIResource):
             "ai_search_namespace",
             "alerting_policy",
             "alerting_webhook",
+            "app_library_application",
             "cloudflared_tunnel",
             "cws_deployment",
             "cws_policy",
@@ -255,6 +257,46 @@ class AccountTagsResource(SyncAPIResource):
         self,
         *,
         account_id: str,
+        resource_id: str,
+        resource_type: Literal[
+            "access_application",
+            "access_group",
+            "access_service_token",
+            "account",
+            "account_ruleset",
+            "ai_gateway",
+            "ai_search_instance",
+            "ai_search_namespace",
+            "alerting_policy",
+            "alerting_webhook",
+            "app_library_application",
+            "cloudflared_tunnel",
+            "cws_deployment",
+            "cws_policy",
+            "cws_policy_set",
+            "cws_workload",
+            "d1_database",
+            "device",
+            "durable_object_namespace",
+            "gateway_list",
+            "gateway_rule",
+            "image",
+            "infrastructure_target",
+            "kv_namespace",
+            "load_balancer_monitor",
+            "load_balancer_pool",
+            "namespace_worker",
+            "pages_project",
+            "queue",
+            "r2_bucket",
+            "resource_share",
+            "stream_live_input",
+            "stream_video",
+            "vectorize_index",
+            "worker",
+            "worker_version",
+        ],
+        worker_id: str | Omit = omit,
         if_match: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -268,6 +310,12 @@ class AccountTagsResource(SyncAPIResource):
 
         Args:
           account_id: Identifier.
+
+          resource_id: The ID of the resource to remove tags from.
+
+          resource_type: The type of the resource.
+
+          worker_id: Worker identifier. Required for worker_version resources.
 
           extra_headers: Send extra headers
 
@@ -284,7 +332,18 @@ class AccountTagsResource(SyncAPIResource):
         return self._delete(
             path_template("/accounts/{account_id}/tags", account_id=account_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "resource_id": resource_id,
+                        "resource_type": resource_type,
+                        "worker_id": worker_id,
+                    },
+                    account_tag_delete_params.AccountTagDeleteParams,
+                ),
             ),
             cast_to=NoneType,
         )
@@ -305,6 +364,7 @@ class AccountTagsResource(SyncAPIResource):
             "ai_search_namespace",
             "alerting_policy",
             "alerting_webhook",
+            "app_library_application",
             "cloudflared_tunnel",
             "cws_deployment",
             "cws_policy",
@@ -468,6 +528,7 @@ class AsyncAccountTagsResource(AsyncAPIResource):
             "ai_search_namespace",
             "alerting_policy",
             "alerting_webhook",
+            "app_library_application",
             "cloudflared_tunnel",
             "cws_deployment",
             "cws_policy",
@@ -548,6 +609,7 @@ class AsyncAccountTagsResource(AsyncAPIResource):
             "ai_search_namespace",
             "alerting_policy",
             "alerting_webhook",
+            "app_library_application",
             "cloudflared_tunnel",
             "cws_deployment",
             "cws_policy",
@@ -616,6 +678,46 @@ class AsyncAccountTagsResource(AsyncAPIResource):
         self,
         *,
         account_id: str,
+        resource_id: str,
+        resource_type: Literal[
+            "access_application",
+            "access_group",
+            "access_service_token",
+            "account",
+            "account_ruleset",
+            "ai_gateway",
+            "ai_search_instance",
+            "ai_search_namespace",
+            "alerting_policy",
+            "alerting_webhook",
+            "app_library_application",
+            "cloudflared_tunnel",
+            "cws_deployment",
+            "cws_policy",
+            "cws_policy_set",
+            "cws_workload",
+            "d1_database",
+            "device",
+            "durable_object_namespace",
+            "gateway_list",
+            "gateway_rule",
+            "image",
+            "infrastructure_target",
+            "kv_namespace",
+            "load_balancer_monitor",
+            "load_balancer_pool",
+            "namespace_worker",
+            "pages_project",
+            "queue",
+            "r2_bucket",
+            "resource_share",
+            "stream_live_input",
+            "stream_video",
+            "vectorize_index",
+            "worker",
+            "worker_version",
+        ],
+        worker_id: str | Omit = omit,
         if_match: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -629,6 +731,12 @@ class AsyncAccountTagsResource(AsyncAPIResource):
 
         Args:
           account_id: Identifier.
+
+          resource_id: The ID of the resource to remove tags from.
+
+          resource_type: The type of the resource.
+
+          worker_id: Worker identifier. Required for worker_version resources.
 
           extra_headers: Send extra headers
 
@@ -645,7 +753,18 @@ class AsyncAccountTagsResource(AsyncAPIResource):
         return await self._delete(
             path_template("/accounts/{account_id}/tags", account_id=account_id),
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "resource_id": resource_id,
+                        "resource_type": resource_type,
+                        "worker_id": worker_id,
+                    },
+                    account_tag_delete_params.AccountTagDeleteParams,
+                ),
             ),
             cast_to=NoneType,
         )
@@ -666,6 +785,7 @@ class AsyncAccountTagsResource(AsyncAPIResource):
             "ai_search_namespace",
             "alerting_policy",
             "alerting_webhook",
+            "app_library_application",
             "cloudflared_tunnel",
             "cws_deployment",
             "cws_policy",

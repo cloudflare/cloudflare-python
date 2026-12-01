@@ -92,6 +92,8 @@ class StreamsResource(SyncAPIResource):
           retention_seconds: Sets the record retention period from 1 hour (3600 seconds) to 30 days (2592000
               seconds), inclusive.
 
+          worker_binding: Configures whether Workers bindings can produce records to the stream.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -154,6 +156,8 @@ class StreamsResource(SyncAPIResource):
 
           retention_seconds: Sets the record retention period from 1 hour (3600 seconds) to 30 days (2592000
               seconds), inclusive.
+
+          worker_binding: Configures whether Workers bindings can produce records to the stream.
 
           extra_headers: Send extra headers
 
@@ -386,6 +390,8 @@ class AsyncStreamsResource(AsyncAPIResource):
           retention_seconds: Sets the record retention period from 1 hour (3600 seconds) to 30 days (2592000
               seconds), inclusive.
 
+          worker_binding: Configures whether Workers bindings can produce records to the stream.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -448,6 +454,8 @@ class AsyncStreamsResource(AsyncAPIResource):
 
           retention_seconds: Sets the record retention period from 1 hour (3600 seconds) to 30 days (2592000
               seconds), inclusive.
+
+          worker_binding: Configures whether Workers bindings can produce records to the stream.
 
           extra_headers: Send extra headers
 

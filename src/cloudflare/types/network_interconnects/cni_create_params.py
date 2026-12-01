@@ -21,7 +21,13 @@ class CNICreateParams(TypedDict, total=False):
 
     magic: Required[Magic]
 
-    bgp: BGP
+    bgp: Optional[BGP]
+    """BGP Control settings.
+
+    For GCP CNIs, omitting this field or setting it to null enables BGP with the
+    Google ASN and AdvertiseOnly mode by default. For other CNI types, omission or
+    null leaves BGP disabled.
+    """
 
 
 class Magic(TypedDict, total=False):
@@ -33,6 +39,11 @@ class Magic(TypedDict, total=False):
 
 
 class BGP(TypedDict, total=False):
+    """BGP Control settings.
+
+    For GCP CNIs, omitting this field or setting it to null enables BGP with the Google ASN and AdvertiseOnly mode by default. For other CNI types, omission or null leaves BGP disabled.
+    """
+
     customer_asn: Required[int]
     """ASN used on the customer end of the BGP session"""
 

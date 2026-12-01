@@ -39,6 +39,7 @@ class TestMatches:
             offset="offset",
             order="asc",
             order_by="domain",
+            quality="high",
         )
         assert_matches_type(MatchGetResponse, match, path=["response"])
 
@@ -107,6 +108,7 @@ class TestAsyncMatches:
             offset="offset",
             order="asc",
             order_by="domain",
+            quality="high",
         )
         assert_matches_type(MatchGetResponse, match, path=["response"])
 

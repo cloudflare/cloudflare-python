@@ -66,6 +66,7 @@ class AuthMethodsResource(SyncAPIResource):
         ],
         *,
         account_id: str,
+        environment: Literal["fedramp", "standard"] | Omit = omit,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -81,6 +82,11 @@ class AuthMethodsResource(SyncAPIResource):
         credentials are required before calling POST /v2/integrations.
 
         Args:
+          environment: Environment to request (standard, fedramp). The result follows the account's
+              FedRAMP entitlement: FedRAMP-enabled accounts always receive FedRAMP
+              applications and other accounts receive standard applications. Any other
+              non-empty value returns 400.
+
           page: A page number within the paginated result set.
 
           page_size: Number of results to return per page.
@@ -111,6 +117,7 @@ class AuthMethodsResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "environment": environment,
                         "page": page,
                         "page_size": page_size,
                     },
@@ -163,6 +170,7 @@ class AsyncAuthMethodsResource(AsyncAPIResource):
         ],
         *,
         account_id: str,
+        environment: Literal["fedramp", "standard"] | Omit = omit,
         page: int | Omit = omit,
         page_size: int | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -178,6 +186,11 @@ class AsyncAuthMethodsResource(AsyncAPIResource):
         credentials are required before calling POST /v2/integrations.
 
         Args:
+          environment: Environment to request (standard, fedramp). The result follows the account's
+              FedRAMP entitlement: FedRAMP-enabled accounts always receive FedRAMP
+              applications and other accounts receive standard applications. Any other
+              non-empty value returns 400.
+
           page: A page number within the paginated result set.
 
           page_size: Number of results to return per page.
@@ -208,6 +221,7 @@ class AsyncAuthMethodsResource(AsyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "environment": environment,
                         "page": page,
                         "page_size": page_size,
                     },

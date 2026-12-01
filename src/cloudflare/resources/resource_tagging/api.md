@@ -21,7 +21,7 @@ from cloudflare.types.resource_tagging import AccountTagUpdateResponse, AccountT
 Methods:
 
 - <code title="put /accounts/{account_id}/tags">client.resource_tagging.account_tags.<a href="./src/cloudflare/resources/resource_tagging/account_tags.py">update</a>(\*, account_id, \*\*<a href="src/cloudflare/types/resource_tagging/account_tag_update_params.py">params</a>) -> <a href="./src/cloudflare/types/resource_tagging/account_tag_update_response.py">Optional[AccountTagUpdateResponse]</a></code>
-- <code title="delete /accounts/{account_id}/tags">client.resource_tagging.account_tags.<a href="./src/cloudflare/resources/resource_tagging/account_tags.py">delete</a>(\*, account_id) -> None</code>
+- <code title="delete /accounts/{account_id}/tags">client.resource_tagging.account_tags.<a href="./src/cloudflare/resources/resource_tagging/account_tags.py">delete</a>(\*, account_id, \*\*<a href="src/cloudflare/types/resource_tagging/account_tag_delete_params.py">params</a>) -> None</code>
 - <code title="get /accounts/{account_id}/tags">client.resource_tagging.account_tags.<a href="./src/cloudflare/resources/resource_tagging/account_tags.py">get</a>(\*, account_id, \*\*<a href="src/cloudflare/types/resource_tagging/account_tag_get_params.py">params</a>) -> <a href="./src/cloudflare/types/resource_tagging/account_tag_get_response.py">Optional[AccountTagGetResponse]</a></code>
 
 ## ZoneTags
@@ -35,7 +35,7 @@ from cloudflare.types.resource_tagging import ZoneTagUpdateResponse, ZoneTagGetR
 Methods:
 
 - <code title="put /zones/{zone_id}/tags">client.resource_tagging.zone_tags.<a href="./src/cloudflare/resources/resource_tagging/zone_tags.py">update</a>(\*, zone_id, \*\*<a href="src/cloudflare/types/resource_tagging/zone_tag_update_params.py">params</a>) -> <a href="./src/cloudflare/types/resource_tagging/zone_tag_update_response.py">Optional[ZoneTagUpdateResponse]</a></code>
-- <code title="delete /zones/{zone_id}/tags">client.resource_tagging.zone_tags.<a href="./src/cloudflare/resources/resource_tagging/zone_tags.py">delete</a>(\*, zone_id) -> None</code>
+- <code title="delete /zones/{zone_id}/tags">client.resource_tagging.zone_tags.<a href="./src/cloudflare/resources/resource_tagging/zone_tags.py">delete</a>(\*, zone_id, \*\*<a href="src/cloudflare/types/resource_tagging/zone_tag_delete_params.py">params</a>) -> None</code>
 - <code title="get /zones/{zone_id}/tags">client.resource_tagging.zone_tags.<a href="./src/cloudflare/resources/resource_tagging/zone_tags.py">get</a>(\*, zone_id, \*\*<a href="src/cloudflare/types/resource_tagging/zone_tag_get_params.py">params</a>) -> <a href="./src/cloudflare/types/resource_tagging/zone_tag_get_response.py">Optional[ZoneTagGetResponse]</a></code>
 
 ## Keys

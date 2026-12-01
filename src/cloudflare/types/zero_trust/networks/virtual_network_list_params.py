@@ -37,3 +37,9 @@ class VirtualNetworkListParams(TypedDict, total=False):
 
     name: str
     """A user-friendly name for the virtual network."""
+
+    page: int
+    """Page number of paginated results, starting at 1. Defaults to 1."""
+
+    per_page: int
+    """Number of virtual networks per page, up to 1000. Defaults to 1000."""

@@ -22,18 +22,10 @@ from ...._utils import extract_files, path_template, maybe_transform, strip_not_
 from ...._compat import cached_property
 from ...._resource import SyncAPIResource, AsyncAPIResource
 from ...._response import (
-    BinaryAPIResponse,
-    AsyncBinaryAPIResponse,
-    StreamedBinaryAPIResponse,
-    AsyncStreamedBinaryAPIResponse,
     to_raw_response_wrapper,
     to_streamed_response_wrapper,
     async_to_raw_response_wrapper,
-    to_custom_raw_response_wrapper,
     async_to_streamed_response_wrapper,
-    to_custom_streamed_response_wrapper,
-    async_to_custom_raw_response_wrapper,
-    async_to_custom_streamed_response_wrapper,
 )
 from ...._wrappers import ResultWrapper
 from ...._base_client import make_request_options
@@ -160,7 +152,7 @@ class ContentResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> BinaryAPIResponse:
+    ) -> str:
         """
         Fetch Worker script content only.
 
@@ -181,7 +173,7 @@ class ContentResource(SyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         if not script_name:
             raise ValueError(f"Expected a non-empty value for `script_name` but received {script_name!r}")
-        extra_headers = {"Accept": "string", **(extra_headers or {})}
+        extra_headers = {"Accept": "application/javascript", **(extra_headers or {})}
         return self._get(
             path_template(
                 "/accounts/{account_id}/workers/scripts/{script_name}/content/v2",
@@ -191,7 +183,7 @@ class ContentResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=BinaryAPIResponse,
+            cast_to=str,
         )
 
 
@@ -312,7 +304,7 @@ class AsyncContentResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> AsyncBinaryAPIResponse:
+    ) -> str:
         """
         Fetch Worker script content only.
 
@@ -333,7 +325,7 @@ class AsyncContentResource(AsyncAPIResource):
             raise ValueError(f"Expected a non-empty value for `account_id` but received {account_id!r}")
         if not script_name:
             raise ValueError(f"Expected a non-empty value for `script_name` but received {script_name!r}")
-        extra_headers = {"Accept": "string", **(extra_headers or {})}
+        extra_headers = {"Accept": "application/javascript", **(extra_headers or {})}
         return await self._get(
             path_template(
                 "/accounts/{account_id}/workers/scripts/{script_name}/content/v2",
@@ -343,7 +335,7 @@ class AsyncContentResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=AsyncBinaryAPIResponse,
+            cast_to=str,
         )
 
 
@@ -354,9 +346,8 @@ class ContentResourceWithRawResponse:
         self.update = to_raw_response_wrapper(
             content.update,
         )
-        self.get = to_custom_raw_response_wrapper(
+        self.get = to_raw_response_wrapper(
             content.get,
-            BinaryAPIResponse,
         )
 
 
@@ -367,9 +358,8 @@ class AsyncContentResourceWithRawResponse:
         self.update = async_to_raw_response_wrapper(
             content.update,
         )
-        self.get = async_to_custom_raw_response_wrapper(
+        self.get = async_to_raw_response_wrapper(
             content.get,
-            AsyncBinaryAPIResponse,
         )
 
 
@@ -380,9 +370,8 @@ class ContentResourceWithStreamingResponse:
         self.update = to_streamed_response_wrapper(
             content.update,
         )
-        self.get = to_custom_streamed_response_wrapper(
+        self.get = to_streamed_response_wrapper(
             content.get,
-            StreamedBinaryAPIResponse,
         )
 
 
@@ -393,7 +382,6 @@ class AsyncContentResourceWithStreamingResponse:
         self.update = async_to_streamed_response_wrapper(
             content.update,
         )
-        self.get = async_to_custom_streamed_response_wrapper(
+        self.get = async_to_streamed_response_wrapper(
             content.get,
-            AsyncStreamedBinaryAPIResponse,
         )

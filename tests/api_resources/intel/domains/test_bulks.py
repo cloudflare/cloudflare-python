@@ -30,6 +30,7 @@ class TestBulks:
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             domain=["string"],
             include_ranking=True,
+            skip_dns=True,
             skip_ranking=True,
         )
         assert_matches_type(Optional[BulkGetResponse], bulk, path=["response"])
@@ -84,6 +85,7 @@ class TestAsyncBulks:
             account_id="023e105f4ecef8ad9ca31a8372d0c353",
             domain=["string"],
             include_ranking=True,
+            skip_dns=True,
             skip_ranking=True,
         )
         assert_matches_type(Optional[BulkGetResponse], bulk, path=["response"])

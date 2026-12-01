@@ -61,8 +61,9 @@ class CategoriesResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncCursorPaginationAfter[CategoryListResponse]:
         """
-        List the categories available for classifying applications, ordered by name.
-        Results are paginated by `offset` or `cursor`.
+        List the categories available for classifying applications, ordered by name,
+        ignoring the case of the letters A to Z. Results are paginated by `offset` or
+        `cursor`.
 
         Args:
           cursor: Opaque value from `result_info.cursor` of the previous response. Returns the
@@ -181,8 +182,9 @@ class AsyncCategoriesResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[CategoryListResponse, AsyncCursorPaginationAfter[CategoryListResponse]]:
         """
-        List the categories available for classifying applications, ordered by name.
-        Results are paginated by `offset` or `cursor`.
+        List the categories available for classifying applications, ordered by name,
+        ignoring the case of the letters A to Z. Results are paginated by `offset` or
+        `cursor`.
 
         Args:
           cursor: Opaque value from `result_info.cursor` of the previous response. Returns the

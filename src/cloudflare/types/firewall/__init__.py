@@ -14,6 +14,7 @@ from .ipv6_configuration import IPV6Configuration as IPV6Configuration
 from .rule_create_params import RuleCreateParams as RuleCreateParams
 from .rule_update_params import RuleUpdateParams as RuleUpdateParams
 from .configuration_param import ConfigurationParam as ConfigurationParam
+from .payload_logging_key import PayloadLoggingKey as PayloadLoggingKey
 from .ua_rule_list_params import UARuleListParams as UARuleListParams
 from .lockdown_list_params import LockdownListParams as LockdownListParams
 from .ua_rule_get_response import UARuleGetResponse as UARuleGetResponse
@@ -43,6 +44,7 @@ from .access_rule_delete_response import AccessRuleDeleteResponse as AccessRuleD
 from .country_configuration_param import CountryConfigurationParam as CountryConfigurationParam
 from .lockdown_cidr_configuration import LockdownCIDRConfiguration as LockdownCIDRConfiguration
 from .access_rule_ip_configuration import AccessRuleIPConfiguration as AccessRuleIPConfiguration
+from .payload_logging_update_params import PayloadLoggingUpdateParams as PayloadLoggingUpdateParams
 from .access_rule_cidr_configuration import AccessRuleCIDRConfiguration as AccessRuleCIDRConfiguration
 from .lockdown_ip_configuration_param import LockdownIPConfigurationParam as LockdownIPConfigurationParam
 from .lockdown_cidr_configuration_param import LockdownCIDRConfigurationParam as LockdownCIDRConfigurationParam

@@ -23,6 +23,7 @@ __all__ = [
     "RetrievalOptions",
     "RetrievalOptionsBoostBy",
     "SourceParams",
+    "SourceParamsD1",
     "SourceParamsWebCrawler",
     "SourceParamsWebCrawlerDiscoverOptions",
     "SourceParamsWebCrawlerParseOptions",
@@ -50,6 +51,17 @@ class IndexMethod(BaseModel):
 
 
 class IndexingOptions(BaseModel):
+    file_summary: Optional[bool] = None
+    """
+    Generates a per-file summary, topics, and keywords during indexing for text
+    files and media transcripts of at least three chunks. The summary and keywords
+    are stored as the item's context metadata (a context you set is kept), and the
+    topics are added to chunk context headers where they fit. Best effort: a file
+    whose summary fails is indexed without one. The model calls are billed to your
+    account through the instance's AI Gateway. Changing this triggers a full
+    re-index. Defaults to false.
+    """
+
     keyword_tokenizer: Optional[Literal["porter", "trigram"]] = None
     """Tokenizer used for keyword search indexing.
 
@@ -186,6 +198,32 @@ class RetrievalOptions(BaseModel):
     """
 
 
+class SourceParamsD1(BaseModel):
+    """D1 source configuration.
+
+    Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, `<id>.md`; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them.
+    """
+
+    query: str
+    """Read-only SELECT query run against the D1 database.
+
+    It must return an `id` column that uniquely identifies each row. Columns named
+    `title` and `content` set the document title and body, and up to 5 `meta_*`
+    columns become filterable custom metadata; any other column is indexed as a
+    labelled field. Every sync reads the full result, up to 100,000 rows, with the
+    instance's token, and those reads count against your D1 usage. Leading and
+    trailing whitespace is trimmed before the query is stored.
+    """
+
+    template: Optional[Literal["labelled", "content_only", "key_value", "json"]] = None
+    """
+    How each row is rendered into the indexed document: labelled renders the title,
+    the labelled fields, then the content; content_only renders the title and
+    content (labelled fields only when there is no content); key_value renders every
+    column as name: value; json renders every column as a JSON object.
+    """
+
+
 class SourceParamsWebCrawlerDiscoverOptions(BaseModel):
     """
     Options for parse_type 'discover', where Browser Run discovers URLs through link following and sitemaps. Ignored for 'sitemap'.
@@ -234,6 +272,14 @@ class SourceParamsWebCrawlerParseOptionsContentSelector(BaseModel):
 
 
 class SourceParamsWebCrawlerParseOptions(BaseModel):
+    browser_rendering_wait_until: Optional[Literal["load", "domcontentloaded", "networkidle0", "networkidle2"]] = None
+    """Page load event Browser Rendering waits for before capturing content.
+
+    Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for
+    pages that keep network connections open and never reach network idle. Ignored
+    when `use_browser_rendering` is false.
+    """
+
     content_selector: Optional[List[SourceParamsWebCrawlerParseOptionsContentSelector]] = None
     """
     List of path-to-selector mappings for extracting specific content from crawled
@@ -279,6 +325,15 @@ class SourceParamsWebCrawler(BaseModel):
 
 
 class SourceParams(BaseModel):
+    d1: Optional[SourceParamsD1] = None
+    """D1 source configuration.
+
+    Required when creating a d1 instance and ignored for other types. For d1,
+    include_items and exclude_items match each row's item key, `<id>.md`; a
+    submitted source_params replaces both lists (an omitted list is cleared), so
+    omit source_params to keep them.
+    """
+
     exclude_items: Optional[List[str]] = None
     """List of path patterns to exclude.
 
@@ -395,6 +450,11 @@ class InstanceReadResponse(BaseModel):
     """Minimum similarity score a chunk must reach to be returned. Defaults to 0.4."""
 
     source: Optional[str] = None
+    """
+    The R2 bucket name for r2, the website URL for web-crawler, or the D1 database
+    ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1
+    Read permission. The d1 database cannot be changed after creation.
+    """
 
     source_params: Optional[SourceParams] = None
 
@@ -409,10 +469,11 @@ class InstanceReadResponse(BaseModel):
 
     token_id: Optional[str] = None
 
-    type: Optional[Literal["r2", "web-crawler"]] = None
+    type: Optional[Literal["r2", "web-crawler", "d1"]] = None
     """Source type.
 
     When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and
     existing R2 bucket names infer r2. A missing or blank source without a type uses
-    managed upload-only storage.
+    managed upload-only storage. d1 is never inferred; it indexes the rows returned
+    by source_params.d1.query.
     """

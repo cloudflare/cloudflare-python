@@ -72,22 +72,24 @@ class BotsResource(SyncAPIResource):
         self,
         *,
         bot_category: Literal[
+            "ACADEMIC_RESEARCH",
+            "ADVERTISING_AND_MARKETING",
+            "AI_ASSISTANT",
+            "AI_CRAWLER",
+            "COMMERCE",
+            "FEED_FETCHER",
+            "MONITORING_AND_ANALYTICS",
+            "OTHER",
+            "PAGE_PREVIEW",
             "SEARCH_ENGINE_CRAWLER",
             "SEARCH_ENGINE_OPTIMIZATION",
-            "MONITORING_AND_ANALYTICS",
-            "ADVERTISING_AND_MARKETING",
-            "SOCIAL_MEDIA_MARKETING",
-            "PAGE_PREVIEW",
-            "ACADEMIC_RESEARCH",
             "SECURITY",
             "ACCESSIBILITY",
-            "WEBHOOKS",
-            "FEED_FETCHER",
-            "AI_CRAWLER",
             "AGGREGATOR",
-            "AI_ASSISTANT",
             "AI_SEARCH",
             "ARCHIVER",
+            "SOCIAL_MEDIA_MARKETING",
+            "WEBHOOKS",
         ]
         | Omit = omit,
         bot_operator: str | Omit = omit,
@@ -103,11 +105,14 @@ class BotsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BotListResponse:
-        """
-        Retrieves a list of bots.
+        """Retrieves a list of bots.
 
         Args:
           bot_category: Filters results by bot category.
+
+        `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+              `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+              categories that match only that exact category.
 
           bot_operator: Filters results by bot operator.
 
@@ -205,22 +210,24 @@ class BotsResource(SyncAPIResource):
         bot: SequenceNotStr[str] | Omit = omit,
         bot_category: List[
             Literal[
+                "ACADEMIC_RESEARCH",
+                "ADVERTISING_AND_MARKETING",
+                "AI_ASSISTANT",
+                "AI_CRAWLER",
+                "COMMERCE",
+                "FEED_FETCHER",
+                "MONITORING_AND_ANALYTICS",
+                "OTHER",
+                "PAGE_PREVIEW",
                 "SEARCH_ENGINE_CRAWLER",
                 "SEARCH_ENGINE_OPTIMIZATION",
-                "MONITORING_AND_ANALYTICS",
-                "ADVERTISING_AND_MARKETING",
-                "SOCIAL_MEDIA_MARKETING",
-                "PAGE_PREVIEW",
-                "ACADEMIC_RESEARCH",
                 "SECURITY",
                 "ACCESSIBILITY",
-                "WEBHOOKS",
-                "FEED_FETCHER",
-                "AI_CRAWLER",
                 "AGGREGATOR",
-                "AI_ASSISTANT",
                 "AI_SEARCH",
                 "ARCHIVER",
+                "SOCIAL_MEDIA_MARKETING",
+                "WEBHOOKS",
             ]
         ]
         | Omit = omit,
@@ -256,7 +263,9 @@ class BotsResource(SyncAPIResource):
 
           bot: Filters results by bot name.
 
-          bot_category: Filters results by bot category.
+          bot_category: Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+              `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+              categories that match only that exact category.
 
           bot_kind: Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent
               distinction is being removed.
@@ -355,22 +364,24 @@ class BotsResource(SyncAPIResource):
         bot: SequenceNotStr[str] | Omit = omit,
         bot_category: List[
             Literal[
+                "ACADEMIC_RESEARCH",
+                "ADVERTISING_AND_MARKETING",
+                "AI_ASSISTANT",
+                "AI_CRAWLER",
+                "COMMERCE",
+                "FEED_FETCHER",
+                "MONITORING_AND_ANALYTICS",
+                "OTHER",
+                "PAGE_PREVIEW",
                 "SEARCH_ENGINE_CRAWLER",
                 "SEARCH_ENGINE_OPTIMIZATION",
-                "MONITORING_AND_ANALYTICS",
-                "ADVERTISING_AND_MARKETING",
-                "SOCIAL_MEDIA_MARKETING",
-                "PAGE_PREVIEW",
-                "ACADEMIC_RESEARCH",
                 "SECURITY",
                 "ACCESSIBILITY",
-                "WEBHOOKS",
-                "FEED_FETCHER",
-                "AI_CRAWLER",
                 "AGGREGATOR",
-                "AI_ASSISTANT",
                 "AI_SEARCH",
                 "ARCHIVER",
+                "SOCIAL_MEDIA_MARKETING",
+                "WEBHOOKS",
             ]
         ]
         | Omit = omit,
@@ -409,7 +420,9 @@ class BotsResource(SyncAPIResource):
 
           bot: Filters results by bot name.
 
-          bot_category: Filters results by bot category.
+          bot_category: Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+              `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+              categories that match only that exact category.
 
           bot_kind: Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent
               distinction is being removed.
@@ -502,22 +515,24 @@ class BotsResource(SyncAPIResource):
         bot: SequenceNotStr[str] | Omit = omit,
         bot_category: List[
             Literal[
+                "ACADEMIC_RESEARCH",
+                "ADVERTISING_AND_MARKETING",
+                "AI_ASSISTANT",
+                "AI_CRAWLER",
+                "COMMERCE",
+                "FEED_FETCHER",
+                "MONITORING_AND_ANALYTICS",
+                "OTHER",
+                "PAGE_PREVIEW",
                 "SEARCH_ENGINE_CRAWLER",
                 "SEARCH_ENGINE_OPTIMIZATION",
-                "MONITORING_AND_ANALYTICS",
-                "ADVERTISING_AND_MARKETING",
-                "SOCIAL_MEDIA_MARKETING",
-                "PAGE_PREVIEW",
-                "ACADEMIC_RESEARCH",
                 "SECURITY",
                 "ACCESSIBILITY",
-                "WEBHOOKS",
-                "FEED_FETCHER",
-                "AI_CRAWLER",
                 "AGGREGATOR",
-                "AI_ASSISTANT",
                 "AI_SEARCH",
                 "ARCHIVER",
+                "SOCIAL_MEDIA_MARKETING",
+                "WEBHOOKS",
             ]
         ]
         | Omit = omit,
@@ -560,7 +575,9 @@ class BotsResource(SyncAPIResource):
 
           bot: Filters results by bot name.
 
-          bot_category: Filters results by bot category.
+          bot_category: Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+              `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+              categories that match only that exact category.
 
           bot_kind: Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent
               distinction is being removed.
@@ -681,22 +698,24 @@ class AsyncBotsResource(AsyncAPIResource):
         self,
         *,
         bot_category: Literal[
+            "ACADEMIC_RESEARCH",
+            "ADVERTISING_AND_MARKETING",
+            "AI_ASSISTANT",
+            "AI_CRAWLER",
+            "COMMERCE",
+            "FEED_FETCHER",
+            "MONITORING_AND_ANALYTICS",
+            "OTHER",
+            "PAGE_PREVIEW",
             "SEARCH_ENGINE_CRAWLER",
             "SEARCH_ENGINE_OPTIMIZATION",
-            "MONITORING_AND_ANALYTICS",
-            "ADVERTISING_AND_MARKETING",
-            "SOCIAL_MEDIA_MARKETING",
-            "PAGE_PREVIEW",
-            "ACADEMIC_RESEARCH",
             "SECURITY",
             "ACCESSIBILITY",
-            "WEBHOOKS",
-            "FEED_FETCHER",
-            "AI_CRAWLER",
             "AGGREGATOR",
-            "AI_ASSISTANT",
             "AI_SEARCH",
             "ARCHIVER",
+            "SOCIAL_MEDIA_MARKETING",
+            "WEBHOOKS",
         ]
         | Omit = omit,
         bot_operator: str | Omit = omit,
@@ -712,11 +731,14 @@ class AsyncBotsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> BotListResponse:
-        """
-        Retrieves a list of bots.
+        """Retrieves a list of bots.
 
         Args:
           bot_category: Filters results by bot category.
+
+        `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+              `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+              categories that match only that exact category.
 
           bot_operator: Filters results by bot operator.
 
@@ -814,22 +836,24 @@ class AsyncBotsResource(AsyncAPIResource):
         bot: SequenceNotStr[str] | Omit = omit,
         bot_category: List[
             Literal[
+                "ACADEMIC_RESEARCH",
+                "ADVERTISING_AND_MARKETING",
+                "AI_ASSISTANT",
+                "AI_CRAWLER",
+                "COMMERCE",
+                "FEED_FETCHER",
+                "MONITORING_AND_ANALYTICS",
+                "OTHER",
+                "PAGE_PREVIEW",
                 "SEARCH_ENGINE_CRAWLER",
                 "SEARCH_ENGINE_OPTIMIZATION",
-                "MONITORING_AND_ANALYTICS",
-                "ADVERTISING_AND_MARKETING",
-                "SOCIAL_MEDIA_MARKETING",
-                "PAGE_PREVIEW",
-                "ACADEMIC_RESEARCH",
                 "SECURITY",
                 "ACCESSIBILITY",
-                "WEBHOOKS",
-                "FEED_FETCHER",
-                "AI_CRAWLER",
                 "AGGREGATOR",
-                "AI_ASSISTANT",
                 "AI_SEARCH",
                 "ARCHIVER",
+                "SOCIAL_MEDIA_MARKETING",
+                "WEBHOOKS",
             ]
         ]
         | Omit = omit,
@@ -865,7 +889,9 @@ class AsyncBotsResource(AsyncAPIResource):
 
           bot: Filters results by bot name.
 
-          bot_category: Filters results by bot category.
+          bot_category: Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+              `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+              categories that match only that exact category.
 
           bot_kind: Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent
               distinction is being removed.
@@ -964,22 +990,24 @@ class AsyncBotsResource(AsyncAPIResource):
         bot: SequenceNotStr[str] | Omit = omit,
         bot_category: List[
             Literal[
+                "ACADEMIC_RESEARCH",
+                "ADVERTISING_AND_MARKETING",
+                "AI_ASSISTANT",
+                "AI_CRAWLER",
+                "COMMERCE",
+                "FEED_FETCHER",
+                "MONITORING_AND_ANALYTICS",
+                "OTHER",
+                "PAGE_PREVIEW",
                 "SEARCH_ENGINE_CRAWLER",
                 "SEARCH_ENGINE_OPTIMIZATION",
-                "MONITORING_AND_ANALYTICS",
-                "ADVERTISING_AND_MARKETING",
-                "SOCIAL_MEDIA_MARKETING",
-                "PAGE_PREVIEW",
-                "ACADEMIC_RESEARCH",
                 "SECURITY",
                 "ACCESSIBILITY",
-                "WEBHOOKS",
-                "FEED_FETCHER",
-                "AI_CRAWLER",
                 "AGGREGATOR",
-                "AI_ASSISTANT",
                 "AI_SEARCH",
                 "ARCHIVER",
+                "SOCIAL_MEDIA_MARKETING",
+                "WEBHOOKS",
             ]
         ]
         | Omit = omit,
@@ -1018,7 +1046,9 @@ class AsyncBotsResource(AsyncAPIResource):
 
           bot: Filters results by bot name.
 
-          bot_category: Filters results by bot category.
+          bot_category: Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+              `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+              categories that match only that exact category.
 
           bot_kind: Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent
               distinction is being removed.
@@ -1111,22 +1141,24 @@ class AsyncBotsResource(AsyncAPIResource):
         bot: SequenceNotStr[str] | Omit = omit,
         bot_category: List[
             Literal[
+                "ACADEMIC_RESEARCH",
+                "ADVERTISING_AND_MARKETING",
+                "AI_ASSISTANT",
+                "AI_CRAWLER",
+                "COMMERCE",
+                "FEED_FETCHER",
+                "MONITORING_AND_ANALYTICS",
+                "OTHER",
+                "PAGE_PREVIEW",
                 "SEARCH_ENGINE_CRAWLER",
                 "SEARCH_ENGINE_OPTIMIZATION",
-                "MONITORING_AND_ANALYTICS",
-                "ADVERTISING_AND_MARKETING",
-                "SOCIAL_MEDIA_MARKETING",
-                "PAGE_PREVIEW",
-                "ACADEMIC_RESEARCH",
                 "SECURITY",
                 "ACCESSIBILITY",
-                "WEBHOOKS",
-                "FEED_FETCHER",
-                "AI_CRAWLER",
                 "AGGREGATOR",
-                "AI_ASSISTANT",
                 "AI_SEARCH",
                 "ARCHIVER",
+                "SOCIAL_MEDIA_MARKETING",
+                "WEBHOOKS",
             ]
         ]
         | Omit = omit,
@@ -1169,7 +1201,9 @@ class AsyncBotsResource(AsyncAPIResource):
 
           bot: Filters results by bot name.
 
-          bot_category: Filters results by bot category.
+          bot_category: Filters results by bot category. `ACCESSIBILITY`, `AGGREGATOR`, `AI_SEARCH`,
+              `ARCHIVER`, `SOCIAL_MEDIA_MARKETING` and `WEBHOOKS` are deprecated legacy
+              categories that match only that exact category.
 
           bot_kind: Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent
               distinction is being removed.

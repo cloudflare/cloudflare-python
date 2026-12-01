@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Union
 from datetime import datetime
-from typing_extensions import Required, Annotated, TypedDict
+from typing_extensions import Literal, Required, Annotated, TypedDict
 
 from ..._types import SequenceNotStr
 from ..._utils import PropertyInfo
@@ -34,6 +34,13 @@ class DirectUploadCreateParams(TypedDict, total=False):
 
     creator: str
     """A user-defined identifier for the media creator."""
+
+    encoding_mode: Annotated[Literal["default", "previewFirst"], PropertyInfo(alias="encodingMode")]
+    """
+    Specifies whether to generate a preview rendition before the standard encoding
+    ladder. `default` generates only the standard encoding ladder. `previewFirst`
+    generates a preview rendition first.
+    """
 
     expiry: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
     """The date and time after upload when videos will not be accepted."""

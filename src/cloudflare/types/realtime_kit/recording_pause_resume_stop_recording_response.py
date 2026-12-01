@@ -20,6 +20,8 @@ __all__ = [
     "DataStorageConfigUnionMember1",
     "DataStorageConfigUnionMember2",
     "DataStorageConfigUnionMember3",
+    "DataStorageConfigUnionMember4",
+    "DataStorageConfigUnionMember5",
 ]
 
 
@@ -72,6 +74,12 @@ class DataStopReason(BaseModel):
 
 
 class DataStorageConfigUnionMember0(BaseModel):
+    account_id: Optional[str] = None
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
     auth_method: Optional[Literal["KEY", "PASSWORD"]] = None
     """Authentication method used for "sftp" type storage medium"""
 
@@ -101,6 +109,14 @@ class DataStorageConfigUnionMember1(BaseModel):
 
     region: object
 
+    secret: object
+
+    account_id: Optional[str] = None
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
     auth_method: Optional[Literal["KEY", "PASSWORD"]] = None
     """Authentication method used for "sftp" type storage medium"""
 
@@ -116,13 +132,51 @@ class DataStorageConfigUnionMember1(BaseModel):
     port: Optional[float] = None
     """SSH destination server port for SFTP type storage medium"""
 
-    type: Optional[Literal["aws", "azure", "digitalocean"]] = None
+    type: Optional[Literal["aws"]] = None
 
     username: Optional[str] = None
     """SSH destination server username for SFTP type storage medium"""
 
 
 class DataStorageConfigUnionMember2(BaseModel):
+    access_key: object
+
+    region: object
+
+    account_id: Optional[str] = None
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
+    auth_method: Optional[Literal["KEY", "PASSWORD"]] = None
+    """Authentication method used for "sftp" type storage medium"""
+
+    bucket: Optional[str] = None
+    """Name of the storage medium's bucket."""
+
+    host: Optional[str] = None
+    """SSH destination server host for SFTP type storage medium"""
+
+    path: Optional[str] = None
+    """Path relative to the bucket root at which the recording will be placed."""
+
+    port: Optional[float] = None
+    """SSH destination server port for SFTP type storage medium"""
+
+    type: Optional[Literal["azure", "digitalocean"]] = None
+
+    username: Optional[str] = None
+    """SSH destination server username for SFTP type storage medium"""
+
+
+class DataStorageConfigUnionMember3(BaseModel):
+    account_id: Optional[str] = None
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
     auth_method: Optional[Literal["KEY"]] = None
 
     bucket: Optional[str] = None
@@ -140,14 +194,20 @@ class DataStorageConfigUnionMember2(BaseModel):
     region: Optional[str] = None
     """Region of the storage medium."""
 
-    type: Optional[Literal["aws", "azure", "digitalocean", "gcs", "sftp"]] = None
+    type: Optional[Literal["aws", "azure", "digitalocean", "gcs", "sftp", "cloudflare"]] = None
     """Type of storage media."""
 
     username: Optional[str] = None
     """SSH destination server username for SFTP type storage medium"""
 
 
-class DataStorageConfigUnionMember3(BaseModel):
+class DataStorageConfigUnionMember4(BaseModel):
+    account_id: Optional[str] = None
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
     auth_method: Optional[Literal["PASSWORD"]] = None
 
     bucket: Optional[str] = None
@@ -165,8 +225,39 @@ class DataStorageConfigUnionMember3(BaseModel):
     region: Optional[str] = None
     """Region of the storage medium."""
 
-    type: Optional[Literal["aws", "azure", "digitalocean", "gcs", "sftp"]] = None
+    type: Optional[Literal["aws", "azure", "digitalocean", "gcs", "sftp", "cloudflare"]] = None
     """Type of storage media."""
+
+    username: Optional[str] = None
+    """SSH destination server username for SFTP type storage medium"""
+
+
+class DataStorageConfigUnionMember5(BaseModel):
+    account_id: str
+    """Cloudflare account ID, a 32-character hexadecimal string.
+
+    Required for `cloudflare` storage.
+    """
+
+    auth_method: Optional[Literal["KEY", "PASSWORD"]] = None
+    """Authentication method used for "sftp" type storage medium"""
+
+    bucket: Optional[str] = None
+    """Name of the storage medium's bucket."""
+
+    host: Optional[str] = None
+    """SSH destination server host for SFTP type storage medium"""
+
+    path: Optional[str] = None
+    """Path relative to the bucket root at which the recording will be placed."""
+
+    port: Optional[float] = None
+    """SSH destination server port for SFTP type storage medium"""
+
+    region: Optional[str] = None
+    """Region of the storage medium."""
+
+    type: Optional[Literal["cloudflare"]] = None
 
     username: Optional[str] = None
     """SSH destination server username for SFTP type storage medium"""
@@ -177,6 +268,8 @@ DataStorageConfig: TypeAlias = Union[
     DataStorageConfigUnionMember1,
     DataStorageConfigUnionMember2,
     DataStorageConfigUnionMember3,
+    DataStorageConfigUnionMember4,
+    DataStorageConfigUnionMember5,
     None,
 ]
 

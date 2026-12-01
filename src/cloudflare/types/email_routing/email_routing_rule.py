@@ -21,7 +21,10 @@ class EmailRoutingRule(BaseModel):
     """Routing rule status."""
 
     matchers: Optional[List[Matcher]] = None
-    """Matching patterns to forward to your actions."""
+    """Matching patterns to forward to your actions.
+
+    Creating or updating a rule requires exactly one matcher.
+    """
 
     name: Optional[str] = None
     """Routing rule name."""
