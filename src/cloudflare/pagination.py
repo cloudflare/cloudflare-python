@@ -137,6 +137,8 @@ class CursorPaginationResultInfo(BaseModel):
 
     cursor: Optional[str] = None
 
+    next_cursor: Optional[str] = None
+
     per_page: Optional[int] = None
 
 
@@ -155,8 +157,7 @@ class SyncCursorPagination(BaseSyncPage[_T], BasePage[_T], Generic[_T]):
     def next_page_info(self) -> Optional[PageInfo]:
         cursor = None
         if self.result_info is not None:
-            if self.result_info.cursor is not None:
-                cursor = self.result_info.cursor
+            cursor = self.result_info.cursor or self.result_info.next_cursor
         if not cursor:
             return None
 
@@ -178,8 +179,7 @@ class AsyncCursorPagination(BaseAsyncPage[_T], BasePage[_T], Generic[_T]):
     def next_page_info(self) -> Optional[PageInfo]:
         cursor = None
         if self.result_info is not None:
-            if self.result_info.cursor is not None:
-                cursor = self.result_info.cursor
+            cursor = self.result_info.cursor or self.result_info.next_cursor
         if not cursor:
             return None
 
