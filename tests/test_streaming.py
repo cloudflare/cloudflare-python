@@ -106,6 +106,33 @@ async def test_multiple_events_with_data(sync: bool, client: Cloudflare, async_c
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("sync", [True, False], ids=["sync", "async"])
+@pytest.mark.parametrize(
+    "between, expected_id",
+    [(b"\n\n", "1"), (b": keepalive\n\n", "1"), (b"id: 2\n\n", "2")],
+)
+async def test_event_id_without_data(
+    sync: bool, between: bytes, expected_id: str, client: Cloudflare, async_client: AsyncCloudflare
+) -> None:
+    def body() -> Iterator[bytes]:
+        yield b'id: 1\ndata: {"value":1}\n\n'
+        yield between
+        yield b'data: {"value":2}\n\n'
+
+    iterator = make_event_iterator(content=body(), sync=sync, client=client, async_client=async_client)
+
+    first = await iter_next(iterator)
+    assert first.id == "1"
+    assert first.json() == {"value": 1}
+
+    second = await iter_next(iterator)
+    assert second.id == expected_id
+    assert second.json() == {"value": 2}
+
+    await assert_empty_iter(iterator)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("sync", [True, False], ids=["sync", "async"])
 async def test_multiple_data_lines_with_empty_line(
     sync: bool, client: Cloudflare, async_client: AsyncCloudflare
 ) -> None:
